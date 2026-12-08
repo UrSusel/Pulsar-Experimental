@@ -84,6 +84,15 @@ def audit(platform: str, archive: Path) -> None:
     check(f"[{platform}] pliki aplikacji na miejscu", not missing, ", ".join(missing))
 
     html = files.get("resources/index.html", b"").decode("utf-8", "replace")
+    check(f"[{platform}] bundled dashboard uses translucent glass panels",
+          "rgba(18,25,36,.68),rgba(10,14,21,.64)" in html
+          and "rgba(18,26,37,.66),rgba(8,14,22,.64)" in html,
+          "center and now-playing surfaces are transparent")
+    check(f"[{platform}] bundled center scrollbar track is transparent",
+          "home-dashboard::-webkit-scrollbar-track" in html
+          and "scrollbar-color:rgba(235,243,255,.22) transparent" in html
+          and "background-color:transparent !important;box-shadow:none !important" in html,
+          "transparent WebKit and native scrollbar tracks")
     adapter_tag = '<script src="cloud-sync.js"></script>'
     engine_tag = '<script src="drive-sync.js"></script>'
     check(f"[{platform}] index.html wczytuje oba pliki warstwy",

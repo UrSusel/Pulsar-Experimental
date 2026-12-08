@@ -101,6 +101,16 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: settings opener prevents the outside-click handler from immediately dismissing the settings panel`);
   assert.match(html, /\.dash-sidebar\s*\{[^}]*backdrop-filter:blur\(/,
     `${platform}: the playlist rail uses translucent glass styling`);
+  assert.match(html, /background: linear-gradient\(145deg,rgba\(18,25,36,\.68\),rgba\(10,14,21,\.64\)\)/,
+    `${platform}: the center dashboard panel remains visibly translucent over the ambient background`);
+  assert.match(html, /background:linear-gradient\(160deg,rgba\(18,26,37,\.66\),rgba\(8,14,22,\.64\)\)/,
+    `${platform}: the now-playing rail uses translucent glass rather than an opaque fill`);
+  assert.match(html, /background:rgba\(8,12,18,\.74\);box-shadow:0 16px 42px/,
+    `${platform}: the playback footer allows the background to show through`);
+  assert.match(html, /\.home-dashboard \{ display:block;[^}]*scrollbar-color:rgba\(235,243,255,\.22\) transparent/,
+    `${platform}: the main dashboard scrollbar uses a transparent native track`);
+  assert.match(html, /\.home-dashboard::-webkit-scrollbar-track[^}]*background-color:transparent !important/,
+    `${platform}: the main dashboard scrollbar track is forcibly transparent in WebKit`);
   assert.match(html, /::-webkit-scrollbar-track[^}]*background:transparent/,
     `${platform}: dashboard scrollbar tracks have no opaque background`);
   assert.match(html, /body\.dashboard-shell:not\(\.retro-mode\):not\(\.fullscreen-mode\) \.home-dashboard \{[^}]*overflow-y:auto/,
