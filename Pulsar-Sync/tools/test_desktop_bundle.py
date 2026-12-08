@@ -88,6 +88,9 @@ def audit(platform: str, archive: Path) -> None:
           "rgba(18,25,36,.68),rgba(10,14,21,.64)" in html
           and "rgba(18,26,37,.66),rgba(8,14,22,.64)" in html,
           "center and now-playing surfaces are transparent")
+    check(f"[{platform}] bundled sticky header does not expose scrolled content",
+          "background:linear-gradient(rgba(14,20,29,.98),rgba(14,20,29,.96))" in html,
+          "opaque sticky header background")
     check(f"[{platform}] bundled center scrollbar track is transparent",
           "home-dashboard::-webkit-scrollbar-track" in html
           and "scrollbar-color:rgba(235,243,255,.22) transparent" in html
