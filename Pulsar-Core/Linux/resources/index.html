@@ -1820,8 +1820,8 @@
   body.retro-mode[data-retro-layout="compact"] .vol-bar { height:5px; background:#10131b; border:1px solid #566071; }
   body.retro-mode[data-retro-layout="compact"] .vol-bar .seek-fill { background:linear-gradient(90deg,#48e96d,#52c8f0); }
   body.retro-mode[data-retro-layout="compact"] .bb-right > .icon-btn:not(#libraryBtn):not(#settingsBtn):not(#retroBgBtn):not(#ambientStyleBtn) { display:none; }
-  body.retro-mode[data-retro-layout="compact"] .bb-right > #libraryBtn,
-  body.retro-mode[data-retro-layout="compact"] .bb-right > #settingsBtn { position:absolute; z-index:3; top:22px; width:24px; height:22px; }
+  body.retro-mode[data-retro-layout="compact"] .bb-right > #libraryBtn { display:grid;position:absolute;z-index:3;top:22px;width:24px;height:22px; }
+  body.retro-mode[data-retro-layout="compact"] .bb-right > #settingsBtn { display:grid;position:absolute;z-index:3;top:22px;width:24px;height:22px; }
   body.retro-mode[data-retro-layout="compact"] .bb-right > #libraryBtn { right:8px; }
   body.retro-mode[data-retro-layout="compact"] .bb-right > #settingsBtn { right:35px; }
   #retroBgBtn[hidden] { display:none !important; }

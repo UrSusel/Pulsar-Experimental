@@ -97,6 +97,8 @@ def check(platform: str) -> None:
             f"{platform}: retro layout options are not persisted")
     require("body.retro-mode[data-retro-layout=\"compact\"] .library-panel { position:fixed; top:211px;" in source,
             f"{platform}: Compact Retro playlist is not compactly docked under its player")
+    require('body.retro-mode[data-retro-layout="compact"] .bb-right > #settingsBtn { display:grid;position:absolute;' in source,
+            f"{platform}: Compact Retro keeps the settings gear visible despite the dashboard's regular-layout hide rule")
     require(".bb-left { grid-column:1; grid-row:1; gap:7px; min-width:0; padding-right:114px; }" in source and
             "body.retro-mode[data-retro-layout=\"compact\"] .bb-meta { flex:1 1 0; width:0; min-width:0; }" in source,
             f"{platform}: Compact Retro track title does not reserve space for the top-right buttons")
