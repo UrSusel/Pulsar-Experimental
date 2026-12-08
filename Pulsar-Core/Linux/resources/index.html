@@ -2044,6 +2044,84 @@
   .dash-eq-bars i { display:block;width:2px;height:5px;border-radius:2px;background:#62d9d0;animation:dashEq .75s ease-in-out infinite alternate; }
   .dash-eq-bars i:nth-child(2){height:11px;animation-delay:.2s}.dash-eq-bars i:nth-child(3){height:7px;animation-delay:.38s}.dash-eq-bars i:nth-child(4){height:12px;animation-delay:.12s}.dash-eq-bars i:nth-child(5){height:6px;animation-delay:.5s}
   @keyframes dashEq { to { transform:scaleY(.45);opacity:.55; } }
+  .dash-sidebar { position:fixed;left:12px;top:12px;bottom:calc(var(--barh) + 22px);width:var(--dash-rail);z-index:21;display:none;flex-direction:column;gap:14px;padding:17px 12px 12px;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:18px;background:linear-gradient(155deg,rgba(32,43,59,.46),rgba(9,15,24,.58));box-shadow:0 20px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(34px) saturate(1.35);-webkit-backdrop-filter:blur(34px) saturate(1.35); }
+  .dash-sidebar-brand { display:flex;align-items:center;gap:9px;padding:0 7px 7px;font-size:14px;font-weight:800; }
+  .dash-sidebar-brand>button { display:none;margin-left:auto;border:0;background:transparent;color:inherit;font-size:23px; }
+  .dash-sidebar-nav { display:grid;gap:4px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.09); }
+  .dash-nav-item { display:flex;align-items:center;gap:11px;min-height:40px;padding:0 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:rgba(238,244,255,.68);text-align:left;font:inherit;font-size:12px;font-weight:650;cursor:pointer; }
+  .dash-nav-item>span:first-child { width:18px;text-align:center;font-size:17px; }
+  .dash-nav-item:hover { background:rgba(255,255,255,.075);color:#fff; }
+  .dash-nav-item.active { border-color:rgba(255,255,255,.08);background:linear-gradient(110deg,rgba(128,190,255,.17),rgba(255,255,255,.055));color:#fff;box-shadow:inset 2px 0 #9ddaff; }
+  .dash-sidebar-section { display:flex;align-items:center;justify-content:space-between;padding:0 8px;color:rgba(222,233,249,.48);font-size:9px;font-weight:850;letter-spacing:.15em; }
+  .dash-sidebar-section button { width:26px;height:26px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.055);color:#eaf6ff;font-size:17px;cursor:pointer; }
+  .dash-sidebar-playlists { display:grid;gap:3px;overflow:auto;min-height:0;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent; }
+  .dash-playlist-link { display:flex;align-items:center;gap:9px;min-width:0;padding:7px;border:1px solid transparent;border-radius:9px;background:transparent;color:rgba(239,245,255,.68);text-align:left;cursor:pointer; }
+  .dash-playlist-link:hover,.dash-playlist-link.active { border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.08);color:#fff; }
+  .dash-playlist-link img { flex:0 0 34px;width:34px;height:34px;border-radius:7px;object-fit:cover;background:rgba(255,255,255,.08); }
+  .dash-playlist-link span { display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+  .dash-playlist-link strong { display:block;font-size:11px;font-weight:700; }
+  .dash-playlist-link small { display:block;margin-top:3px;color:rgba(233,241,252,.43);font-size:9px; }
+  .dash-menu-btn { display:none;width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.06);color:#fff;font-size:15px; }
+  .dash-header-control { display:none;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.065);color:#f2f6ff;font-size:17px;cursor:pointer; }
+  .dash-now-actions { display:flex;align-items:center;gap:5px; }
+  .dash-now-actions .dash-now-queue { border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.075);backdrop-filter:blur(12px); }
+  .dash-center-page { min-height:100%;padding:24px clamp(18px,4vw,42px) 32px; }
+  .dash-center-page[hidden] { display:none !important; }
+  .dash-center-head { display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:5px 0 22px; }
+  .dash-center-head h1 { margin-top:6px;font-size:clamp(25px,3vw,36px);letter-spacing:-.05em; }
+  .dash-center-actions { display:flex;align-items:center;gap:8px; }
+  .dash-center-actions button { min-height:35px;padding:0 12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.07);color:#eef6ff;cursor:pointer; }
+  .dash-center-list { display:grid;gap:6px; }
+  .dash-center-track { display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:8px 12px;border:1px solid transparent;border-radius:11px;background:rgba(255,255,255,.025);color:#f5f7fb;text-align:left;cursor:pointer; }
+  .dash-center-track:hover { border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.075); }
+  .dash-center-track img { width:42px;height:42px;object-fit:cover;border-radius:8px; }
+  .dash-center-track strong,.dash-center-track small { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+  .dash-center-track strong { font-size:12px; }
+  .dash-center-track small { margin-top:4px;color:rgba(237,243,253,.52);font-size:10px; }
+  .dash-center-track .dash-track-number { color:rgba(237,243,253,.42);font-size:10px; }
+  .dash-center-album { display:flex;align-items:center;gap:13px;width:100%;padding:10px;border:1px solid rgba(255,255,255,.055);border-radius:12px;background:rgba(255,255,255,.035);color:#f5f7fb;text-align:left;cursor:pointer; }
+  .dash-center-album:hover { background:rgba(255,255,255,.08); }
+  .dash-center-album img { width:60px;height:60px;object-fit:cover;border-radius:9px; }
+  .dash-center-album strong,.dash-center-album small { display:block; }
+  .dash-center-album small { margin-top:5px;color:rgba(237,243,253,.53);font-size:10px; }
+  .dash-center-empty { padding:32px 18px;border:1px dashed rgba(255,255,255,.14);border-radius:14px;color:rgba(238,244,255,.56);text-align:center; }
+  .dash-lyrics-stage { position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;overflow:auto;padding:32px 18px 50px;background:radial-gradient(ellipse at 30% 28%,rgba(159,79,183,.3),transparent 54%),linear-gradient(135deg,rgba(48,29,56,.55),rgba(11,15,24,.64));backdrop-filter:blur(32px) saturate(1.28);-webkit-backdrop-filter:blur(32px) saturate(1.28); }
+  body.lyrics-focus-mode .dash-lyrics-stage { display:flex !important; }
+  body.lyrics-focus-mode .dash-sidebar,body.lyrics-focus-mode .dashboard-nowplaying,body.lyrics-focus-mode .library-panel,body.lyrics-focus-mode .bottombar { display:none !important; }
+  body.lyrics-focus-mode .player { z-index:80;inset:0 !important;background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;overflow:visible !important; }
+  body.lyrics-focus-mode .home-dashboard { overflow:visible !important; }
+  .dash-stage-toolbar { position:sticky;top:0;z-index:2;display:flex;gap:7px;margin:0 auto 32px;padding:7px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(12,14,22,.42);box-shadow:0 12px 40px rgba(0,0,0,.22);backdrop-filter:blur(24px); }
+  .dash-stage-toolbar button { display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:rgba(247,243,255,.76);font-size:19px;cursor:pointer; }
+  .dash-stage-toolbar button:hover { background:rgba(255,255,255,.11);color:#fff; }
+  .dash-stage-track { width:min(760px,78vw);margin:0 auto 24px;color:rgba(244,239,255,.56);font-size:11px;letter-spacing:.12em;text-transform:uppercase; }
+  .dash-stage-track small { display:block;margin-top:6px;font-size:10px;letter-spacing:.04em;text-transform:none; }
+  .dash-stage-lines { width:min(760px,78vw);max-height:calc(100vh - 180px);overflow:auto;color:rgba(247,241,255,.38);font-size:clamp(22px,4.2vw,44px);font-weight:760;line-height:1.48;scrollbar-width:none; }
+  .dash-stage-lines::-webkit-scrollbar { display:none; }
+  .dash-stage-line { margin:0 0 22px;transition:color .25s,opacity .25s,transform .25s; }
+  .dash-stage-line.active { color:#fff;transform:translateX(2px);text-shadow:0 0 24px rgba(236,175,255,.24); }
+  .dash-stage-lines p { color:rgba(247,241,255,.55);font-size:15px;font-weight:500; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-sidebar { display:flex; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel { backdrop-filter:blur(30px) saturate(1.3);-webkit-backdrop-filter:blur(30px) saturate(1.3);background:linear-gradient(150deg,rgba(37,47,63,.65),rgba(8,14,23,.74));border-color:rgba(255,255,255,.13); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .queue-panel,
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .sm-dialog { border-color:rgba(255,255,255,.15);background:linear-gradient(145deg,rgba(34,43,60,.75),rgba(9,14,23,.78));box-shadow:0 26px 90px rgba(0,0,0,.46),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(34px) saturate(1.35);-webkit-backdrop-filter:blur(34px) saturate(1.35); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .settings-menu { background:rgba(4,7,12,.34);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .home-dashboard::-webkit-scrollbar,
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-sidebar-playlists::-webkit-scrollbar,
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dashboard-nowplaying::-webkit-scrollbar { width:7px;background:transparent; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .home-dashboard::-webkit-scrollbar-track,
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-sidebar-playlists::-webkit-scrollbar-track,
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dashboard-nowplaying::-webkit-scrollbar-track { background:transparent; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .home-dashboard::-webkit-scrollbar-thumb,
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-sidebar-playlists::-webkit-scrollbar-thumb,
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dashboard-nowplaying::-webkit-scrollbar-thumb { border:2px solid transparent;border-radius:9px;background:rgba(235,243,255,.22);background-clip:padding-box; }
+  body.dashboard-shell:not(.retro-mode) .library-panel,
+  body.dashboard-shell:not(.retro-mode) .queue-panel,
+  body.dashboard-shell:not(.retro-mode) .sm-dialog { scrollbar-color:rgba(255,255,255,.22) transparent; }
+  body.dashboard-shell:not(.retro-mode) .library-panel::-webkit-scrollbar-track,
+  body.dashboard-shell:not(.retro-mode) .queue-panel::-webkit-scrollbar-track,
+  body.dashboard-shell:not(.retro-mode) .sm-dialog::-webkit-scrollbar-track { background:transparent !important; }
+  body.lyrics-focus-mode #queuePanel,
+  body.lyrics-focus-mode .settings-menu { z-index:110; }
   .home-dashboard { display:none; }
   body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .home-dashboard { display:block; width:100%;height:100%;min-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin; }
   .dash-topbar { position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:15px 24px 12px;background:linear-gradient(rgba(14,20,29,.97),rgba(14,20,29,.84),transparent);backdrop-filter:blur(15px); }
@@ -2111,6 +2189,7 @@
   body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-settings-btn { display:grid; }
   body.dashboard-shell.fullscreen-mode .dashboard-nowplaying,
   body.dashboard-shell.fullscreen-mode .home-dashboard { display:none !important; }
+  body.dashboard-shell.fullscreen-mode.lyrics-focus-mode .home-dashboard { display:block !important;position:fixed;inset:0;height:100%; }
   body.dashboard-shell.fullscreen-mode .player { inset:0; }
   body.dashboard-shell.fullscreen-mode .library-panel { display:none; }
   body.dashboard-shell .bb-right #settingsBtn { display:none; }
@@ -2123,6 +2202,7 @@
   }
   @media (max-width:930px) {
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) { --dash-now:0px; }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-header-control { display:grid; }
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dashboard-nowplaying { display:none; }
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .player { right:12px; }
     body.dashboard-shell.lib-open:not(.retro-mode):not(.fullscreen-mode) .player { left:calc(var(--dash-rail) + 24px); }
@@ -2130,6 +2210,16 @@
   }
   @media (max-width:680px) {
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) { --dash-rail:0px;--barh:76px; }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-sidebar { display:none;left:8px;top:8px;bottom:90px;width:min(310px,calc(100vw - 16px)); }
+    body.dashboard-shell.dash-nav-open:not(.retro-mode):not(.fullscreen-mode) .dash-sidebar { display:flex; }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-sidebar-brand>button { display:block; }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-menu-btn { display:grid;place-items:center; }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-brand { display:none; }
+    .dash-center-page { padding:16px 14px 25px; }
+    .dash-center-track { grid-template-columns:38px minmax(0,1fr) auto;padding:7px;gap:8px; }
+    .dash-center-track img { width:36px;height:36px; }
+    .dash-stage-lines,.dash-stage-track { width:min(760px,90vw); }
+    .dash-stage-toolbar { margin-bottom:26px; }
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel { left:8px;top:8px;bottom:90px;width:min(330px,calc(100vw - 16px)); }
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .player,
     body.dashboard-shell.lib-open:not(.retro-mode):not(.fullscreen-mode) .player { left:8px;right:8px;top:8px;bottom:90px; }
@@ -2167,15 +2257,29 @@
   <canvas class="ambient-3d-canvas" id="ambient3dCanvas" aria-hidden="true"></canvas>
   <div class="vignette"></div>
 
+  <aside class="dash-sidebar" id="dashSidebar" aria-label="Nawigacja biblioteki">
+    <div class="dash-sidebar-brand"><span class="dash-brand-mark">✦</span><span>Pulsar</span><button id="dashSidebarClose" type="button" aria-label="Zamknij nawigację">×</button></div>
+    <nav class="dash-sidebar-nav" aria-label="Widoki biblioteki">
+      <button class="dash-nav-item active" id="dashSidebarHome" type="button" data-dash-view="home"><span>⌂</span><span data-i18n="Strona główna">Strona główna</span></button>
+      <button class="dash-nav-item" id="dashSidebarTracks" type="button" data-dash-view="tracks"><span>♫</span><span data-i18n="Wszystkie utwory">Wszystkie utwory</span></button>
+      <button class="dash-nav-item" id="dashSidebarAlbums" type="button" data-dash-view="playlists"><span>▧</span><span data-i18n="Playlisty">Playlisty</span></button>
+      <button class="dash-nav-item" id="dashSidebarMore" type="button" data-library-view="net"><span>⌕</span><span data-i18n="Więcej biblioteki">Więcej biblioteki</span></button>
+    </nav>
+    <div class="dash-sidebar-section"><span data-i18n="TWOJE PLAYLISTY">TWOJE PLAYLISTY</span><button id="dashSidebarAddPlaylist" type="button" title="Nowa playlista" aria-label="Nowa playlista">＋</button></div>
+    <div class="dash-sidebar-playlists" id="dashSidebarPlaylists"></div>
+  </aside>
+
   <main class="player">
     <section class="home-dashboard" id="homeDashboard" aria-label="Ekran główny Pulsara">
       <header class="dash-topbar">
         <div class="dash-brand"><span class="dash-brand-mark">✦</span><span>Pulsar</span></div>
+        <button class="dash-menu-btn" id="dashMenuBtn" type="button" aria-label="Otwórz playlisty">☰</button>
         <div class="dash-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg><input id="dashSearch" type="search" placeholder="Szukaj w swojej bibliotece" aria-label="Szukaj w swojej bibliotece" autocomplete="off"></div>
         <button class="dash-top-action" id="dashAddBtn" type="button"><span>＋</span><span data-i18n="Dodaj muzykę">Dodaj muzykę</span></button>
-        <button class="dash-settings-btn" id="dashSettingsBtn" type="button" aria-label="Ustawienia" title="Ustawienia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 3.1-.2-.1a1.7 1.7 0 0 0-1.9.2l-.1.1h-3.6l-.1-.2a1.7 1.7 0 0 0-1.6-1.1 1.7 1.7 0 0 0-1.1.4l-.1.1-3.1-1.8.1-.2a1.7 1.7 0 0 0-.2-1.9l-.1-.1v-3.6l.2-.1a1.7 1.7 0 0 0 1.1-1.6 1.7 1.7 0 0 0-.4-1.1l-.1-.1 1.8-3.1.2.1a1.7 1.7 0 0 0 1.9-.2l.1-.1h3.6l.1.2a1.7 1.7 0 0 0 1.6 1.1 1.7 1.7 0 0 0 1.1-.4l.1-.1 3.1 1.8-.1.2a1.7 1.7 0 0 0 .2 1.9l.1.1z"/></svg></button>
+        <button class="dash-header-control" id="dashHeaderFullscreenBtn" type="button" title="Pełny ekran" aria-label="Pełny ekran">⛶</button>
+        <button class="dash-header-control" id="dashHeaderSettingsBtn" type="button" title="Ustawienia" aria-label="Ustawienia">⚙</button>
       </header>
-      <div class="dash-content">
+      <div class="dash-content" id="dashHomeContent">
         <div class="dash-greeting"><p class="dash-eyebrow" id="dashLibraryCount">YOUR MUSIC · 0 TRACKS</p><h1 data-i18n="Your sound, your universe">Your sound, your universe</h1><p data-i18n="A home for every track in your collection.">A home for every track in your collection.</p></div>
         <section class="dash-feature" id="dashFeature">
           <img class="dash-feature-art" id="dashFeatureArt" alt="">
@@ -2189,6 +2293,15 @@
         <div class="dash-empty" id="dashEmpty" hidden><span class="dash-empty-icon">♫</span><h2 data-i18n="Start with your music">Start with your music</h2><p data-i18n="Add a folder or drop audio files here. Your collection stays on this device.">Add a folder or drop audio files here. Your collection stays on this device.</p><button class="dash-top-action" id="dashEmptyAdd" type="button">＋ <span data-i18n="Add music">Add music</span></button></div>
         <footer class="dash-footer"><span>PULSAR · MADE FOR YOUR MUSIC</span><span id="dashFooterTrackCount"></span></footer>
       </div>
+      <section class="dash-center-page" id="dashCenterPage" hidden>
+        <header class="dash-center-head"><div><p class="dash-section-kicker" id="dashCenterEyebrow">YOUR LIBRARY</p><h1 id="dashCenterTitle">Your music</h1></div><div class="dash-center-actions"><button id="dashCenterBack" type="button" aria-label="Wróć">←</button><button id="dashCenterPlayAll" type="button" data-i18n="Odtwórz wszystko">Odtwórz wszystko</button></div></header>
+        <div class="dash-center-list" id="dashCenterList"></div>
+      </section>
+      <section class="dash-lyrics-stage" id="dashLyricsStage" aria-label="Teksty utworu" hidden>
+        <div class="dash-stage-toolbar"><button id="dashStageFullscreen" type="button" aria-label="Pełny ekran" title="Pełny ekran">⛶</button><button id="dashStageQueue" type="button" aria-label="Kolejka" title="Kolejka">☷</button><button id="dashStageSettings" type="button" aria-label="Ustawienia" title="Ustawienia">⚙</button><button id="dashStageClose" type="button" aria-label="Zamknij tekst">×</button></div>
+        <div class="dash-stage-track"><span id="dashStageTrackTitle"></span><small id="dashStageTrackArtist"></small></div>
+        <div class="dash-stage-lines" id="dashLyricsStageLines"><p data-i18n="Szukam tekstu…">Szukam tekstu…</p></div>
+      </section>
     </section>
     <div class="cover-display-stack" id="coverDisplayStack">
     <div class="cover-wrap reactive" id="coverWrap">
@@ -2298,10 +2411,10 @@
   </div>
 
   <aside class="dashboard-nowplaying" id="dashboardNowPlaying" aria-label="Now playing">
-    <div class="dash-now-head"><span class="dash-now-live"><i></i><span data-i18n="NOW PLAYING">NOW PLAYING</span></span><button class="dash-now-queue" id="dashQueueBtn" type="button" title="Queue" aria-label="Queue">☷</button></div>
+    <div class="dash-now-head"><span class="dash-now-live"><i></i><span data-i18n="NOW PLAYING">NOW PLAYING</span></span><div class="dash-now-actions"><button class="dash-now-queue" id="dashFullscreenBtn" type="button" title="Pełny ekran" aria-label="Pełny ekran">⛶</button><button class="dash-now-queue" id="dashQueueBtn" type="button" title="Kolejka odtwarzania" aria-label="Kolejka odtwarzania">☷</button><button class="dash-now-queue" id="dashSettingsBtn" type="button" title="Ustawienia" aria-label="Ustawienia">⚙</button></div></div>
     <div class="dash-now-art-wrap"><img id="dashNowCover" alt=""></div>
     <div class="dash-now-meta"><div><p class="dash-now-label" data-i18n="CURRENT TRACK">CURRENT TRACK</p><h2 id="dashNowTitle">Nothing playing yet</h2><p id="dashNowArtist">Choose a track from your library</p></div><button class="dash-now-fav" id="dashNowFav" type="button" aria-label="Favorite current track" title="Favorite">♡</button></div>
-    <div class="dash-lyrics-card"><div class="dash-lyrics-head"><div><span class="dash-lyrics-icon">♫</span><strong data-i18n="Lyrics">Lyrics</strong></div><button id="dashLyricsBtn" type="button" data-i18n="Open lyrics">Open lyrics</button></div><div class="dash-lyrics-preview" id="dashLyricsPreview"><span data-i18n="Lyrics will appear here while you listen.">Lyrics will appear here while you listen.</span></div><div class="dash-lyrics-glow"></div></div>
+    <div class="dash-lyrics-card"><div class="dash-lyrics-head"><div><span class="dash-lyrics-icon">♫</span><strong data-i18n="Lyrics">Lyrics</strong></div><button id="dashLyricsBtn" type="button" data-i18n="Otwórz tekst">Otwórz tekst</button></div><div class="dash-lyrics-preview" id="dashLyricsPreview"><span data-i18n="Lyrics will appear here while you listen.">Lyrics will appear here while you listen.</span></div><div class="dash-lyrics-glow"></div></div>
     <div class="dash-now-footer"><span class="dash-eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="LOCAL LIBRARY">LOCAL LIBRARY</span><span class="dash-now-quality">PULSAR</span></div>
   </aside>
 
@@ -3488,7 +3601,34 @@
     'Your music will show up here.': { en: 'Your music will show up here.', es: 'Tu música aparecerá aquí.' },
     'Browse your library': { en: 'Browse your library', es: 'Explorar tu biblioteca' },
     'Twoja muzyka': { en: 'Your music', es: 'Tu música' },
-    'Szukaj w swojej bibliotece': { en: 'Search your library', es: 'Buscar en tu biblioteca' }
+    'Szukaj w swojej bibliotece': { en: 'Search your library', es: 'Buscar en tu biblioteca' },
+    'Strona główna': { en: 'Home', es: 'Inicio' },
+    'Wszystkie utwory': { en: 'All tracks', es: 'Todas las canciones' },
+    'Playlisty': { en: 'Playlists', es: 'Listas de reproducción' },
+    'TWOJE PLAYLISTY': { en: 'YOUR PLAYLISTS', es: 'TUS LISTAS' },
+    'Nowa playlista': { en: 'New playlist', es: 'Nueva lista' },
+    'Brak playlist': { en: 'No playlists yet', es: 'Aún no hay listas' },
+    'Brak utworów': { en: 'No tracks found', es: 'No se encontraron canciones' },
+    'Odtwórz wszystko': { en: 'Play all', es: 'Reproducir todo' },
+    'PLAYLIST': { en: 'PLAYLIST', es: 'LISTA' },
+    'Otwórz tekst': { en: 'Open lyrics', es: 'Abrir letras' },
+    'Zamknij tekst': { en: 'Close lyrics', es: 'Cerrar letras' },
+    'Pełny ekran': { en: 'Fullscreen', es: 'Pantalla completa' },
+    'Kolejka odtwarzania': { en: 'Play queue', es: 'Cola de reproducción' },
+    'Otwórz playlisty': { en: 'Open playlists', es: 'Abrir listas' },
+    'Więcej biblioteki': { en: 'More library', es: 'Más biblioteca' },
+    'Zamknij nawigację': { en: 'Close navigation', es: 'Cerrar navegación' },
+    'Witamy w nowym Pulsarze': { en: 'Welcome to the new Pulsar', es: 'Te damos la bienvenida al nuevo Pulsar' },
+    'Nowy ekran główny łączy bibliotekę, playlisty i odtwarzacz. Wszystkie elementy zostają lokalne; kliknij Dalej, aby poznać układ.': { en: 'The new home brings together your library, playlists, and player. Everything stays on this device; continue to explore the layout.', es: 'La nueva pantalla reúne tu biblioteca, listas y reproductor. Todo permanece en este dispositivo; sigue para conocer el diseño.' },
+    'Szybkie playlisty': { en: 'Quick playlists', es: 'Listas rápidas' },
+    'Po lewej masz stronę główną, wszystkie utwory i swoje playlisty. Wybierz playlistę, a jej utwory pojawią się na środku.': { en: 'Home, all tracks, and your playlists are on the left. Choose a playlist to show its tracks in the center.', es: 'Inicio, todas las canciones y tus listas están a la izquierda. Elige una lista para ver sus canciones en el centro.' },
+    'Dodaj folder lub pliki przyciskiem w górnym pasku. Pulsar nie przenosi ani nie usuwa oryginałów.': { en: 'Add a folder or audio files with the button in the top bar. Pulsar never moves or deletes your originals.', es: 'Añade una carpeta o archivos de audio desde el botón superior. Pulsar no mueve ni elimina los originales.' },
+    'Wybierz tę pozycję po lewej, aby przeglądać całą muzykę pośrodku. Użyj wyszukiwarki u góry, aby szybko zawęzić listę.': { en: 'Choose this item on the left to browse all your music in the center. Use the top search to narrow the list.', es: 'Elige esta opción a la izquierda para ver toda tu música en el centro. Usa la búsqueda superior para filtrar.' },
+    'Twoje playlisty są zawsze pod ręką w lewym panelu. Kliknij jedną, aby zobaczyć jej utwory na środkowym ekranie; utwórz kolejną przyciskiem plus.': { en: 'Your playlists stay handy in the left rail. Select one to see its tracks in the center, or create one with the plus button.', es: 'Tus listas están siempre a mano en la barra izquierda. Elige una para ver sus canciones en el centro o crea otra con el botón más.' },
+    'Przycisk pełnego ekranu znajduje się obok kolejki i ustawień. Naciśnij Esc lub kliknij ponownie, aby wrócić.': { en: 'Fullscreen is beside Queue and Settings. Press Esc or click it again to return.', es: 'Pantalla completa está junto a Cola y Ajustes. Pulsa Esc o haz clic de nuevo para volver.' },
+    'Otwórz kolejkę z prawego górnego rogu obok pełnego ekranu i ustawień.': { en: 'Open the queue from the upper-right controls, beside fullscreen and settings.', es: 'Abre la cola desde los controles superiores derechos, junto a pantalla completa y ajustes.' },
+    'Podgląd tekstu jest zawsze widoczny przy aktualnym utworze. Przycisk Otwórz tekst pokazuje lyrics na środku jako osobny, czytelny ekran.': { en: 'A lyrics preview is always shown beside the current track. Open lyrics to focus the center screen on the words.', es: 'La vista previa de la letra siempre aparece junto a la canción actual. Abre la letra para verla sola en el centro.' },
+    'Koło zębate w prawym górnym rogu otwiera ustawienia. Za nim znajdziesz język, wygląd, dźwięk i pozostałe opcje.': { en: 'The gear in the upper-right opens Settings, with language, appearance, sound, and more.', es: 'El engranaje superior derecho abre Ajustes: idioma, aspecto, sonido y más.' }
   };
   var I18N_LANG_NAMES = { pl: 'Polski', en: 'English', es: 'Español' };
   var __tr = t; // alias — użyteczny w zakresie z lokalnym „t” (utwór)
@@ -4705,10 +4845,10 @@
       }
       if (tracks.length) {
         if (folderBtn) folderBtn.classList.remove('attention');
-        // Wznawianie: ostatni utwór + pozycja (bez autostartu)
+        // Po starcie ładujemy najnowszy utwór bez autostartu; zachowujemy pozycję tylko gdy dotyczy właśnie jego.
         const rs = readResumePos();
-        let startIdx = 0;
-        if (rs){ const i = tracks.findIndex(x => x.id === rs.id); if (i >= 0) startIdx = i; }
+        let startIdx = newestTrackIndex(tracks);
+        if (startIdx < 0) startIdx = 0;
         // …i album, z którego leciała kolejka (tylko jeśli nadal istnieje i zawiera ten utwór)
         try {
           const aid = localStorage.getItem('playerActiveAlbum');
@@ -5256,10 +5396,10 @@
     const dupes = lastAddDupes;
     if (added){
       rebuildQueue();
-      if (currentIndex < 0) loadTrack(tracks.length - added, { autoplay: false });
+      if (currentIndex < 0) loadTrack(newestTrackIndex(tracks), { autoplay: false });
     }
     renderLibrary();
-    openLibrary();
+    if(added){dashboardFilter='';if(dashSearchEl)dashSearchEl.value='';setDashboardView('tracks');}
     if (added && dupes) showToast(t('Dodano nowe utwory: ') + added + t(' (pominięto już obecne: ') + dupes + ')');
     else if (added) showToast(t('Dodano nowe utwory: ') + added);
     else if (dupes) showToast(t('Te utwory są już w bibliotece'));
@@ -5463,6 +5603,31 @@
     renderDashboard();
   }
 
+  let dashboardView='home', dashboardAlbumId='', dashboardFilter='';
+  function normalizedAddedAt(track){
+    let value=Number(track&&track.addedAt)||0;
+    if(value>0&&value<100000000000)value*=1000; // tolerate legacy Unix-second values
+    return Number.isFinite(value)?value:0;
+  }
+  function newestTrackIndex(list){
+    const source=Array.isArray(list)?list:tracks;
+    let best=-1,bestAt=-1;
+    source.forEach(function(track,index){const at=normalizedAddedAt(track);if(at>bestAt||(at===bestAt&&index>best)){best=index;bestAt=at;}});
+    return best;
+  }
+  function recentTrackEntries(){
+    return tracks.map((track,index)=>({track:track,index:index})).sort((a,b)=>
+      normalizedAddedAt(b.track)-normalizedAddedAt(a.track)||b.index-a.index);
+  }
+  function setDashboardView(view,albumId){
+    dashboardView=view||'home';
+    dashboardAlbumId=albumId||'';
+    document.body.classList.remove('dash-nav-open');
+    renderDashboard();
+  }
+  function dashboardAlbums(){
+    return [likedAlbum()].concat(albums.slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)));
+  }
   function renderDashboard(){
     const featureArt=document.getElementById('dashFeatureArt');
     const featureTitle=document.getElementById('dashFeatureTitle');
@@ -5473,8 +5638,7 @@
     const quickGrid=document.getElementById('dashQuickGrid');
     const empty=document.getElementById('dashEmpty');
     if(!featureArt||!recentGrid||!albumGrid||!quickGrid)return;
-    const byNewest=tracks.map((track,index)=>({track,index})).sort((a,b)=>
-      (Number(b.track.addedAt)||0)-(Number(a.track.addedAt)||0)||b.index-a.index);
+    const byNewest=recentTrackEntries();
     const count=document.getElementById('dashLibraryCount');
     if(count)count.textContent=t('Twoja muzyka').toUpperCase()+' · '+pluralTracks(tracks.length).toUpperCase();
     const footerCount=document.getElementById('dashFooterTrackCount');
@@ -5494,22 +5658,67 @@
       featureArtist.textContent=t('Add a folder or drop audio files here. Your collection stays on this device.');
       featurePlay.removeAttribute('data-track-index');
     }
-    const quickAlbums=[likedAlbum()].concat(albums.slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,3));
+    const quickAlbums=dashboardAlbums().slice(0,4);
     quickGrid.innerHTML=quickAlbums.map(function(album){
       const indices=albumIndices(album),idx=indices.length?indices[0]:-1;
-      let art=album.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);
-      return '<button class="dash-quick-card" type="button" data-album-id="'+escapeHtml(album.id)+'" title="'+escapeHtml(album.name)+'"><img src="'+escapeHtml(art)+'" alt=""><span>'+escapeHtml(album.name)+'</span>'+(idx>-1?'<span class="dash-quick-play" data-track-index="'+idx+'" aria-label="Play">▶</span>':'')+'</button>';
+      const art=album.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);
+      return '<button class="dash-quick-card" type="button" data-album-id="'+escapeHtml(album.id)+'" title="'+escapeHtml(album.name)+'"><img src="'+escapeHtml(art)+'" alt=""><span>'+escapeHtml(album.name)+'</span>'+(idx>-1?'<span class="dash-quick-play" aria-hidden="true">▶</span>':'')+'</button>';
     }).join('');
     recentGrid.innerHTML=byNewest.slice(0,5).map(function(item){
       return '<button class="dash-track-card" type="button" data-track-index="'+item.index+'"><img src="'+escapeHtml(coverUrlOf(item.track))+'" alt=""><strong>'+escapeHtml(item.track.title||t('Bez tytułu'))+'</strong><small>'+escapeHtml(txArtist(item.track.artist||''))+'</small></button>';
     }).join('');
-    const collectionAlbums=albums.slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,5);
+    const collectionAlbums=dashboardAlbums().slice(0,5);
     albumGrid.innerHTML=collectionAlbums.map(function(album){
       const indices=albumIndices(album),idx=indices.length?indices[0]:-1;
-      const art=idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER;
+      const art=album.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);
       return '<button class="dash-track-card" type="button" data-album-id="'+escapeHtml(album.id)+'"><img src="'+escapeHtml(art)+'" alt=""><strong>'+escapeHtml(album.name||t('Album'))+'</strong><small>'+pluralTracks(indices.length)+'</small></button>';
     }).join('');
+    renderDashboardSidebar();
+    renderDashboardCenter();
     syncDashboardNowPlaying();
+  }
+  function renderDashboardSidebar(){
+    const host=document.getElementById('dashSidebarPlaylists');
+    if(!host)return;
+    const list=dashboardAlbums();
+    host.innerHTML=list.map(function(album){
+      const indices=albumIndices(album),idx=indices.length?indices[0]:-1;
+      const art=album.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);
+      const active=dashboardView==='album'&&dashboardAlbumId===album.id?' active':'';
+      return '<button class="dash-playlist-link'+active+'" type="button" data-album-id="'+escapeHtml(album.id)+'"><img src="'+escapeHtml(art)+'" alt=""><span><strong>'+escapeHtml(album.name||t('Album'))+'</strong><small>'+pluralTracks(indices.length)+'</small></span></button>';
+    }).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Brak playlist'))+'</p>';
+    document.querySelectorAll('.dash-nav-item[data-dash-view]').forEach(function(button){button.classList.toggle('active',button.dataset.dashView===dashboardView||button.dataset.dashView==='playlists'&&dashboardView==='album');});
+  }
+  function renderDashboardCenter(){
+    const home=document.getElementById('dashHomeContent'),page=document.getElementById('dashCenterPage'),list=document.getElementById('dashCenterList');
+    const title=document.getElementById('dashCenterTitle'),eyebrow=document.getElementById('dashCenterEyebrow'),playAll=document.getElementById('dashCenterPlayAll');
+    if(!home||!page||!list)return;
+    const showHome=dashboardView==='home';
+    home.hidden=!showHome;
+    page.hidden=showHome;
+    if(showHome)return;
+    list.innerHTML='';
+    let entries=[];
+    let album=null;
+    if(dashboardView==='tracks'){
+      title.textContent=t('Wszystkie utwory');eyebrow.textContent=t('Twoja muzyka').toUpperCase();
+      const filter=String(dashboardFilter||'').trim().toLowerCase();
+      entries=recentTrackEntries().filter(function(item){const track=item.track;const hay=((track.title||'')+' '+(track.artist||'')+' '+(track.album||'')+' '+(track.folder||'')).toLowerCase();return !filter||hay.indexOf(filter)!==-1;});
+      playAll.hidden=false;playAll.disabled=!entries.length;
+      list.innerHTML=entries.map(function(item,index){return '<button class="dash-center-track" type="button" data-track-index="'+item.index+'"><span class="dash-track-number">'+(index+1)+'</span><img src="'+escapeHtml(coverUrlOf(item.track))+'" alt=""><span><strong>'+escapeHtml(item.track.title||t('Bez tytułu'))+'</strong><small>'+escapeHtml(txArtist(item.track.artist||''))+'</small></span><span class="dash-center-duration">'+escapeHtml(item.track.duration||'')+'</span></button>';}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Brak utworów'))+'</p>';
+    }else if(dashboardView==='playlists'){
+      title.textContent=t('Playlisty');eyebrow.textContent=t('YOUR COLLECTION');playAll.hidden=true;
+      const all=dashboardAlbums();
+      list.innerHTML=all.map(function(item){const indices=albumIndices(item),idx=indices.length?indices[0]:-1;const art=item.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);return '<button class="dash-center-album" type="button" data-album-id="'+escapeHtml(item.id)+'"><img src="'+escapeHtml(art)+'" alt=""><span><strong>'+escapeHtml(item.name||t('Album'))+'</strong><small>'+pluralTracks(indices.length)+'</small></span></button>';}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Brak playlist'))+'</p>';
+    }else{
+      album=dashboardAlbumId===LIKED_ID?likedAlbum():albumById(dashboardAlbumId);
+      if(!album){dashboardView='playlists';renderDashboardSidebar();renderDashboardCenter();return;}
+      title.textContent=album.name||t('Album');eyebrow.textContent=t('PLAYLIST');
+      entries=albumIndices(album).map(function(index){return {track:tracks[index],index:index};});
+      playAll.hidden=false;playAll.disabled=!entries.length;
+      const idx=entries.length?entries[0].index:-1,art=album.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);
+      list.innerHTML='<div class="dash-center-album dash-center-album-hero"><img src="'+escapeHtml(art)+'" alt=""><span><strong>'+escapeHtml(album.name||t('Album'))+'</strong><small>'+pluralTracks(entries.length)+'</small></span></div>'+entries.map(function(item,index){return '<button class="dash-center-track" type="button" data-track-index="'+item.index+'"><span class="dash-track-number">'+(index+1)+'</span><img src="'+escapeHtml(coverUrlOf(item.track))+'" alt=""><span><strong>'+escapeHtml(item.track.title||t('Bez tytułu'))+'</strong><small>'+escapeHtml(txArtist(item.track.artist||''))+'</small></span><span></span></button>';}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Album jest pusty.'))+'</p>';
+    }
   }
   function syncDashboardNowPlaying(){
     const titleEl=document.getElementById('dashNowTitle'),artistEl=document.getElementById('dashNowArtist'),coverEl=document.getElementById('dashNowCover'),favBtn=document.getElementById('dashNowFav');
@@ -5520,42 +5729,119 @@
     coverEl.src=track?(activeOnlineTrack?activeOnlineTrack.coverUrl:coverUrlOf(track)):DEFAULT_COVER;
     const isFav=!!(track&&!activeOnlineTrack&&track.fav);
     if(favBtn){favBtn.textContent=isFav?'♥':'♡';favBtn.classList.toggle('active',isFav);favBtn.disabled=!track||!!activeOnlineTrack;}
-    const lyrics=document.getElementById('dashLyricsPreview');
-    if(lyrics){
-      const source=lyricsBox?String(lyricsBox.innerText||lyricsBox.textContent||'').trim():'';
-      const clean=source.replace(/\s+/g,' ').trim();
-      lyrics.textContent=clean||t('Lyrics will appear here while you listen.');
+    const stageTitle=document.getElementById('dashStageTrackTitle'),stageArtist=document.getElementById('dashStageTrackArtist');
+    if(stageTitle)stageTitle.textContent=track?(track.title||t('Utwór z YouTube')):t('Nothing playing yet');
+    if(stageArtist)stageArtist.textContent=track?txArtist(track.artist||''):t('Choose a track from your library');
+    renderDashboardLyricsPreview();
+    if(document.body.classList.contains('lyrics-focus-mode'))renderDashboardLyricsStage();
+  }
+  function renderDashboardLyricsPreview(){
+    const preview=document.getElementById('dashLyricsPreview');
+    if(!preview)return;
+    const current=activeOnlineTrack||(currentIndex>-1?tracks[currentIndex]:null);
+    if(!current){preview.textContent=t('Choose a track from your library');return;}
+    if(!lyricsData){preview.textContent=t('Szukam tekstu…');return;}
+    let lines=[];
+    if(lyricsData.synced&&lyricsData.synced.length){
+      const now=Number(audio&&audio.currentTime)||0;let start=lyricsData.synced.findIndex(function(line){return line.t>now;});
+      start=start<0?Math.max(0,lyricsData.synced.length-1):Math.max(0,start-1);
+      lines=lyricsData.synced.slice(start,start+4).map(function(line){return line.txt;});
+    }else if(lyricsData.plain)lines=lyricsData.plain.slice(0,4);
+    preview.textContent=lines.join('\n')||t('Brak tekstu dla tego utworu');
+  }
+  function renderDashboardLyricsStage(){
+    const host=document.getElementById('dashLyricsStageLines');
+    if(!host||!document.body.classList.contains('lyrics-focus-mode'))return;
+    if(!lyricsData){host.innerHTML='<p>'+escapeHtml(t('Szukam tekstu…'))+'</p>';return;}
+    const lines=lyricsData.synced||lyricsData.plain||[];
+    if(!lines.length){host.innerHTML='<p>'+escapeHtml(t('Brak tekstu dla tego utworu'))+'</p>';return;}
+    host.innerHTML=lines.map(function(line,index){const text=typeof line==='string'?line:line.txt;return '<p class="dash-stage-line" data-stage-index="'+index+'">'+escapeHtml(text)+'</p>';}).join('');
+    host.querySelectorAll('.dash-stage-line[data-stage-index]').forEach(function(el){el.addEventListener('click',function(){const idx=Number(el.dataset.stageIndex);if(lyricsData&&lyricsData.synced&&lyricsData.synced[idx]){audio.currentTime=lyricsData.synced[idx].t;updateDashboardLyricsProgress();}});});
+    updateDashboardLyricsProgress();
+  }
+  function updateDashboardLyricsProgress(){
+    const host=document.getElementById('dashLyricsStageLines');
+    if(!host||!lyricsData||!lyricsData.synced||!document.body.classList.contains('lyrics-focus-mode'))return;
+    const now=Number(audio&&audio.currentTime)||0;let active=-1;
+    for(let i=0;i<lyricsData.synced.length;i++){if(lyricsData.synced[i].t<=now+.05)active=i;else break;}
+    if(host.dataset.activeIndex===String(active))return;
+    host.dataset.activeIndex=String(active);
+    host.querySelectorAll('.dash-stage-line').forEach(function(el){el.classList.toggle('active',Number(el.dataset.stageIndex)===active);});
+    const current=active>=0?host.querySelector('.dash-stage-line[data-stage-index="'+active+'"]'):null;
+    if(current&&document.body.classList.contains('lyrics-focus-mode'))try{current.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}
+  }
+  function setDashboardLyricsFocus(on){
+    const active=!!on;
+    document.body.classList.toggle('lyrics-focus-mode',active);
+    const button=document.getElementById('dashLyricsBtn');
+    if(button){button.classList.toggle('active',active);button.textContent=t(active?'Zamknij tekst':'Otwórz tekst');}
+    if(active){
+      const track=activeOnlineTrack||(currentIndex>-1?tracks[currentIndex]:null);
+      if(track&&!lyricsData)refreshLyrics(track);
+      renderDashboardLyricsStage();
     }
   }
   const dashboardEl=document.getElementById('homeDashboard');
   if(dashboardEl)dashboardEl.addEventListener('click',function(event){
+    const playAll=event.target.closest('#dashCenterPlayAll');
+    if(playAll){
+      if(dashboardView==='album'){const album=dashboardAlbumId===LIKED_ID?likedAlbum():albumById(dashboardAlbumId);if(album)playAlbumFrom(album,false);}
+      else {const entries=recentTrackEntries();if(entries.length){activeAlbumId=null;queue=entries.map(function(item){return item.index;});loadTrack(queue[0],{autoplay:true});}}
+      return;
+    }
     const play=event.target.closest('[data-track-index]');
     if(play){event.preventDefault();event.stopPropagation();const index=Number(play.dataset.trackIndex);if(Number.isInteger(index)&&tracks[index])loadTrack(index,{autoplay:true});return;}
     const albumCard=event.target.closest('[data-album-id]');
-    if(albumCard){const id=albumCard.dataset.albumId;if(id){setLibView('albums');openAlbumId=id;openLibrary();renderLibrary();}return;}
+    if(albumCard){const id=albumCard.dataset.albumId;if(id)setDashboardView('album',id);return;}
   });
+  const dashSidebar=document.getElementById('dashSidebar');
+  if(dashSidebar)dashSidebar.addEventListener('click',function(event){
+    const legacyView=event.target.closest('[data-library-view]');
+    if(legacyView){setLibView(legacyView.dataset.libraryView);openAlbumId=null;openLibrary();return;}
+    const view=event.target.closest('[data-dash-view]');
+    if(view){setDashboardView(view.dataset.dashView);return;}
+    const album=event.target.closest('[data-album-id]');
+    if(album){setDashboardView('album',album.dataset.albumId);return;}
+  });
+  const dashMenuBtn=document.getElementById('dashMenuBtn'),dashSidebarClose=document.getElementById('dashSidebarClose');
+  if(dashMenuBtn)dashMenuBtn.addEventListener('click',function(){document.body.classList.toggle('dash-nav-open');});
+  if(dashSidebarClose)dashSidebarClose.addEventListener('click',function(){document.body.classList.remove('dash-nav-open');});
   const dashSearchEl=document.getElementById('dashSearch');
-  if(dashSearchEl)dashSearchEl.addEventListener('input',function(){
-    const value=String(dashSearchEl.value||'');
-    if(libSearchEl)libSearchEl.value=value;
-    if(value){setLibView('tracks');openAlbumId=null;openLibrary();}
-    renderLibrary();
-  });
+  if(dashSearchEl)dashSearchEl.addEventListener('input',function(){dashboardFilter=String(dashSearchEl.value||'');setDashboardView('tracks');});
   const dashAddBtn=document.getElementById('dashAddBtn'),dashEmptyAdd=document.getElementById('dashEmptyAdd');
   [dashAddBtn,dashEmptyAdd].forEach(function(button){if(button)button.addEventListener('click',function(){if(addMusicBtn)addMusicBtn.click();});});
   const dashSettingsBtn=document.getElementById('dashSettingsBtn');
   if(dashSettingsBtn)dashSettingsBtn.addEventListener('click',function(){settingsBtn.click();});
   const dashQueueBtn=document.getElementById('dashQueueBtn');
   if(dashQueueBtn)dashQueueBtn.addEventListener('click',function(){queueBtn.click();});
+  const dashFullscreenBtn=document.getElementById('dashFullscreenBtn');
+  if(dashFullscreenBtn)dashFullscreenBtn.addEventListener('click',function(){setFullscreen(!document.body.classList.contains('fullscreen-mode'));});
+  const dashHeaderFullscreenBtn=document.getElementById('dashHeaderFullscreenBtn');
+  if(dashHeaderFullscreenBtn)dashHeaderFullscreenBtn.addEventListener('click',function(){setFullscreen(!document.body.classList.contains('fullscreen-mode'));});
+  const dashHeaderSettingsBtn=document.getElementById('dashHeaderSettingsBtn');
+  if(dashHeaderSettingsBtn)dashHeaderSettingsBtn.addEventListener('click',function(){settingsBtn.click();});
   const dashLyricsBtn=document.getElementById('dashLyricsBtn');
-  if(dashLyricsBtn)dashLyricsBtn.addEventListener('click',function(){lyricsBtn.click();});
+  if(dashLyricsBtn)dashLyricsBtn.addEventListener('click',function(){setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'));});
+  const dashStageClose=document.getElementById('dashStageClose');
+  if(dashStageClose)dashStageClose.addEventListener('click',function(){setDashboardLyricsFocus(false);if(document.body.classList.contains('fullscreen-mode'))setFullscreen(false);});
+  const dashStageFullscreen=document.getElementById('dashStageFullscreen');
+  if(dashStageFullscreen)dashStageFullscreen.addEventListener('click',function(){setFullscreen(!document.body.classList.contains('fullscreen-mode'));});
+  const dashStageQueue=document.getElementById('dashStageQueue');
+  if(dashStageQueue)dashStageQueue.addEventListener('click',function(){queueBtn.click();});
+  const dashStageSettings=document.getElementById('dashStageSettings');
+  if(dashStageSettings)dashStageSettings.addEventListener('click',function(){settingsBtn.click();});
+  const dashSidebarAddPlaylist=document.getElementById('dashSidebarAddPlaylist');
+  if(dashSidebarAddPlaylist)dashSidebarAddPlaylist.addEventListener('click',function(){setLibView('albums');openAlbumId=null;openLibrary();if(newAlbumBtn)newAlbumBtn.click();});
   const dashFeatureBrowse=document.getElementById('dashFeatureBrowse');
-  if(dashFeatureBrowse)dashFeatureBrowse.addEventListener('click',function(){setLibView('tracks');openAlbumId=null;openLibrary();});
+  if(dashFeatureBrowse)dashFeatureBrowse.addEventListener('click',function(){setDashboardView('tracks');});
   const dashSeeAllRecent=document.getElementById('dashSeeAllRecent'),dashSeeAllAlbums=document.getElementById('dashSeeAllAlbums');
-  if(dashSeeAllRecent)dashSeeAllRecent.addEventListener('click',function(){setLibView('tracks');openAlbumId=null;openLibrary();});
-  if(dashSeeAllAlbums)dashSeeAllAlbums.addEventListener('click',function(){setLibView('albums');openAlbumId=null;openLibrary();});
+  if(dashSeeAllRecent)dashSeeAllRecent.addEventListener('click',function(){setDashboardView('tracks');});
+  if(dashSeeAllAlbums)dashSeeAllAlbums.addEventListener('click',function(){setDashboardView('playlists');});
+  const dashCenterBack=document.getElementById('dashCenterBack');
+  if(dashCenterBack)dashCenterBack.addEventListener('click',function(){setDashboardView(dashboardView==='album'?'playlists':'home');});
   const dashNowFav=document.getElementById('dashNowFav');
   if(dashNowFav)dashNowFav.addEventListener('click',function(){const track=currentIndex>-1?tracks[currentIndex]:null;if(track&&!activeOnlineTrack){toggleFav(track.id);syncDashboardNowPlaying();}});
+  audio.addEventListener('timeupdate',function(){renderDashboardLyricsPreview();updateDashboardLyricsProgress();});
 
   function orderedTrackIdx(filter){
     const idx = [];
@@ -6181,7 +6467,7 @@
       });
     }
     rebuildQueue(); renderLibrary();
-    if (currentIndex < 0 && tracks.length) loadTrack(0, { autoplay: false });
+    if (currentIndex < 0 && tracks.length) loadTrack(newestTrackIndex(tracks), { autoplay: false });
     return { tracks: addedT, albums: addedA, merged: merged, settings: settingsN };
   }
   function openRestoreDialog(file){
@@ -7443,6 +7729,7 @@
       if(!resolved||!resolved.url){onlinePlaybackLoading=false;onlinePlaybackWantPlay=false;releaseOnlinePlaybackGate(true);netSetHintAction(bridgeHintHtml());showToast(t('Nie udało się odtworzyć strumienia — spróbuj zapisać plik.'));return;}
       const art=String(item.art||ytThumbUrl(id));
       activeOnlineTrack={id:'youtube:'+id,ytId:id,provider:'youtube',title:String(item.title||t('Utwór z YouTube')),artist:String(item.artist||'YouTube'),album:'YouTube',art:art,coverUrl:art,streamUrl:resolved.url,ytExt:resolved.ext||'',durMs:Number(item.durMs||0),netLink:item.link||('https://www.youtube.com/watch?v='+encodeURIComponent(id))};
+      lyricsData=null;lyricsRequestToken++;
       try { syncDashboardNowPlaying(); } catch(e){}
       const items=(session&&Array.isArray(session.items))?session.items.slice():[item];
       let sessionIndex=Number.isInteger(position)?position:items.findIndex(x=>String((x&&x.ytId)|| (x&&x.id))===id);
@@ -8452,6 +8739,8 @@
     updateOnlinePlayerActions();
     audio.removeAttribute('crossorigin');
     currentIndex = index;
+    lyricsData = null;
+    lyricsRequestToken++;
     try { syncDashboardNowPlaying(); } catch(e){}
     if (!queue.length || queue.indexOf(index) === -1) rebuildQueue();
     const track = tracks[index];
@@ -10641,6 +10930,7 @@
   try { lyricsOn = localStorage.getItem('playerLyricsOn') === '1'; } catch(e){}
   var lyricsData = null, lyricsCurIdx = -1;
   const lyricsCache = new Map();
+  let lyricsRequestToken = 0;
   const lyricsBox = document.getElementById('lyricsBox');
   function parseLRC(text){
     const out = [];
@@ -10705,16 +10995,20 @@
   }
   async function fetchLyrics(track){
     if (!track) return null;
+    const requestToken=++lyricsRequestToken;
     if (!lyricsCache.has(track.id)){
       try { const ser = localStorage.getItem('playerLyrics:' + track.id); if (ser) lyricsCache.set(track.id, JSON.parse(ser)); } catch(e){}
     }
     if (lyricsCache.has(track.id)){
+      if(requestToken!==lyricsRequestToken)return null;
       lyricsData = lyricsCache.get(track.id);
-      renderLyricsLines();
+      if(lyricsOn)renderLyricsLines();
+      renderDashboardLyricsPreview();
+      renderDashboardLyricsStage();
       return lyricsData;
     }
     lyricsData = null;
-    renderLyricsState(t('Szukam tekstu…'));
+    if(lyricsOn)renderLyricsState(t('Szukam tekstu…'));
     let data = null;
     try {
       if (track.lrcFile && typeof track.lrcFile.text === 'function'){
@@ -10723,6 +11017,7 @@
         if (synced.length) data = { synced: synced, plain: null, source: 'lrc' };
       }
     } catch(e){}
+    if(requestToken!==lyricsRequestToken)return null;
     if (!data && netEnabled){
       const rec = analysisCache.get(track.id);
       const dur = rec && rec.dur ? Math.round(rec.dur) : (audio.duration ? Math.round(audio.duration) : 0);
@@ -10751,15 +11046,18 @@
         }
       }
     }
+    if(requestToken!==lyricsRequestToken)return null;
     lyricsData = data;
     lyricsCurIdx = -1;
     if (data){
       lyricsCache.set(track.id, data);
       try { const ser = JSON.stringify(data); if (ser.length < 12000) localStorage.setItem('playerLyrics:' + track.id, ser); } catch(e){}
-      renderLyricsLines();
-    } else {
+      if(lyricsOn)renderLyricsLines();
+    } else if(lyricsOn){
       renderLyricsState(t('Brak tekstu dla tego utworu'));
     }
+    renderDashboardLyricsPreview();
+    renderDashboardLyricsStage();
     return data;
   }
   function renderLyricsLines(){
@@ -10804,9 +11102,8 @@
     }
   }
   function refreshLyrics(track){
-    if (!lyricsOn) return;
-    const t = track || tracks[currentIndex];
-    if (t) fetchLyrics(t);
+    const current = track || activeOnlineTrack || tracks[currentIndex];
+    if (current) fetchLyrics(current);
   }
   const lyricsBtnEl = document.getElementById('lyricsBtn');
   const fsLyricsBtnEl = document.getElementById('fsLyricsBtn');
@@ -10937,25 +11234,25 @@
 
   let onboardingIndex = 0, onboardingOpen = false;
   const onboardingSteps = [
-    { title:'Witamy w Pulsar', text:'Elementy, które podświetlam, możesz klikać. „Dalej” prowadzi do kolejnego miejsca, a „Pomiń” kończy przewodnik w każdej chwili.', target:'#settingsBtn' },
-    { title:'Główna nawigacja', text:'Biblioteka otwiera Twoje utwory, albumy i wyszukiwanie online. Kliknij wyróżniony przycisk, aby otworzyć panel — przewodnik pozostanie aktywny.', target:'#libraryBtn' },
-    { title:'Dodaj muzykę', text:'Wybierz folder lub pojedyncze pliki audio. Możesz też przeciągnąć muzykę na okno. Pulsar dodaje ją do biblioteki, nie przenosi ani nie usuwa oryginałów.', target:'#addMusicBtn', view:'tracks' },
-    { title:'Utwory i filtry', text:'W widoku Utwory wyszukuj, sortuj, oznaczaj ulubione i zaznaczaj wiele pozycji. Zaznaczone utwory możesz dodać do nowego albo istniejącego albumu.', target:'#libraryTabs', view:'tracks' },
-    { title:'Albumy', text:'Twórz albumy, zmieniaj kolejność i okładki, odtwarzaj w kolejności lub losowo. Zaznacz utwory na liście i dodaj je do własnego albumu; po otwarciu albumu możesz wygenerować własny plakat z jego okładek.', target:'.lib-tab[data-view="albums"]', view:'albums' },
+    { title:'Witamy w nowym Pulsarze', text:'Nowy ekran główny łączy bibliotekę, playlisty i odtwarzacz. Wszystkie elementy zostają lokalne; kliknij Dalej, aby poznać układ.', target:'#dashSidebarHome', dashView:'home' },
+    { title:'Szybkie playlisty', text:'Po lewej masz stronę główną, wszystkie utwory i swoje playlisty. Wybierz playlistę, a jej utwory pojawią się na środku.', target:'#dashSidebar', dashView:'home' },
+    { title:'Dodaj muzykę', text:'Dodaj folder lub pliki przyciskiem w górnym pasku. Pulsar nie przenosi ani nie usuwa oryginałów.', target:'#dashAddBtn', dashView:'home' },
+    { title:'Wszystkie utwory', text:'Wybierz tę pozycję po lewej, aby przeglądać całą muzykę pośrodku. Użyj wyszukiwarki u góry, aby szybko zawęzić listę.', target:'#dashSidebarTracks', dashView:'tracks' },
+    { title:'Playlisty', text:'Twoje playlisty są zawsze pod ręką w lewym panelu. Kliknij jedną, aby zobaczyć jej utwory na środkowym ekranie; utwórz kolejną przyciskiem plus.', target:'#dashSidebarPlaylists', dashView:'playlists' },
     { title:'Otwórz Sound Atlas', text:'Sound Atlas to mapa Twojej muzyki. Otwórz go przyciskiem w Bibliotece; jeśli biblioteka jest pusta, zobaczysz mapę gotową na pierwsze utwory.', target:'#soundAtlasBtn', view:'albums' },
     { title:'Poznaj mapę dźwięku', text:'Oś pozioma pokazuje tempo, pionowa względną energię. Analiza działa lokalnie. Kliknij punkt albo wybierz go strzałkami i naciśnij Enter, aby odtworzyć utwór.', target:'#atlasCanvas', atlas:true },
     { title:'Muzyka polecana dla Ciebie', text:'W Bibliotece otwórz zakładkę „Dla Ciebie”, aby zobaczyć propozycje na podstawie odsłuchów. Zbieranie historii jest domyślnie wyłączone; po włączeniu działa lokalnie i możesz ją skasować w Ustawieniach.', target:'#libraryTabs', view:'recommendations' },
     { title:'Muzyka z sieci', text:'Zakładka Sieć wyszukuje podglądy i utwory w dostępnych serwisach. Wybierz źródło, wyszukaj utwór i użyj podglądu lub zapisu. YouTube wymaga lokalnego mostka yt-dlp.', target:'#netQuery', view:'net' },
     { title:'Sterowanie odtwarzaczem', text:'Odtwarzaj, pauzuj i przechodź między utworami. Przeciągnij pasek postępu, aby zmienić pozycję; regulacja głośności, losowanie i powtarzanie są obok. Spacja i strzałki też działają.', target:'#playBtn', player:true },
-    { title:'Pełny ekran', text:'Tryb pełnoekranowy rozkłada odtwarzacz na całe okno. Kliknij ikonę ponownie lub naciśnij Esc, aby wrócić.', target:'#fullscreenBtn', player:true },
-    { title:'Kolejka odtwarzania', text:'Kolejka pokazuje, co będzie dalej; możesz zmienić kolejność przeciągając utwory. Obok znajdziesz teksty utworów i tryb karaoke, jeśli tekst jest dostępny.', target:'#queuePanel', player:true, queue:true },
+    { title:'Pełny ekran', text:'Przycisk pełnego ekranu znajduje się obok kolejki i ustawień. Naciśnij Esc lub kliknij ponownie, aby wrócić.', target:'#dashFullscreenBtn' },
+    { title:'Kolejka odtwarzania', text:'Otwórz kolejkę z prawego górnego rogu obok pełnego ekranu i ustawień.', target:'#dashQueueBtn' },
     { title:'Auto-DJ i cisza', text:'Auto-DJ dobiera następny utwór na podstawie tempa i energii. „Pomijaj ciszę” przycina długie intro, przerwy i outro. Oba tryby można włączać i wyłączać w pasku odtwarzacza.', target:'#autoDjBtn', player:true },
-    { title:'Teksty utworów', text:'Panel tekstów synchronizuje wiersze z muzyką. Pulsar może wczytać pliki LRC obok utworów oraz wyszukiwać dostępne teksty online.', target:'#lyricsBtn', player:true },
+    { title:'Teksty utworów', text:'Podgląd tekstu jest zawsze widoczny przy aktualnym utworze. Przycisk Otwórz tekst pokazuje lyrics na środku jako osobny, czytelny ekran.', target:'#dashLyricsBtn' },
     { title:'Cięcie i edycja audio', text:'Kliknij nożyczki obok przycisku tekstów, aby otworzyć edytor. Zaznacz fragment na fali do usunięcia, wykryj ciszę, ustaw wyciszenia i zapisuj kopię jako nowy plik — oryginał pozostaje bez zmian.', target:'#audioEditorBtn', player:true },
     { title:'Napisy i dopasowanie AI', text:'W edytorze przesuwaj napisy, importuj LRC i poprawiaj czasy po cięciu. Opcjonalne dopasowanie AI uruchamia się ręcznie po potwierdzeniu; możesz porównać wynik i przywrócić źródłowe napisy.', target:'#audioEditorBtn', player:true },
     { title:'Wizualizacje', text:'Zmień styl wizualizacji 3D, włącz reakcję tła na dźwięk lub śledzenie kursora. Equalizer i normalizacja dźwięku są dostępne w ustawieniach odtwarzania.', target:'#ambientStyleBtn', player:true },
     { title:'Mini-player', text:'Mini-player zmniejsza Pulsara do kompaktowego okna z okładką i podstawowymi przyciskami. W ustawieniach możesz włączyć też tryb „zawsze na wierzchu” i zasobnik systemowy.', target:'#pipBtn', player:true },
-    { title:'Otwórz Ustawienia', text:'Przejdź do kolejnych kroków, aby zobaczyć zakładki ustawień. Możesz zmieniać opcje podczas przewodnika; pominięcie lub zamknięcie jest zawsze dostępne.', target:'#settingsBtn' },
+    { title:'Ustawienia', text:'Koło zębate w prawym górnym rogu otwiera ustawienia. Za nim znajdziesz język, wygląd, dźwięk i pozostałe opcje.', target:'#dashSettingsBtn' },
     { title:'Dźwięk i odtwarzanie', text:'Equalizer, normalizacja głośności, balans, mono, crossfade, bezprzerwowe przejścia i wyłącznik czasowy. Włączaj tylko te opcje, których potrzebujesz.', target:'#smEqBtn', settingsPane:'play' },
     { title:'Wyłącznik czasowy', text:'Wyłącznik czasowy zatrzymuje muzykę po wybranym czasie lub po zakończeniu utworu.', target:'#smSleep', settingsPane:'play' },
     { title:'Wygląd i język', text:'Zmień język, akcent kolorystyczny, czcionkę, animacje i zachowanie tła. Zmiany wyglądu możesz cofnąć w każdej chwili.', target:'#smLang', settingsPane:'look' },
@@ -11023,6 +11320,7 @@
     const step=onboardingSteps[onboardingIndex];
     if(step.settingsPane){tourOpenSettings(step.settingsPane);}
     else if(step.atlas){if(!atlasOpen){tourClosePanels(true);tourOpenLibrary('albums');openSoundAtlas();}else{if(!settingsMenu.hidden)settingsMenu.hidden=true;if(!libraryPanel.classList.contains('open'))tourOpenLibrary('albums');}}
+    else if(step.dashView){tourClosePanels();setDashboardView(step.dashView);}
     else if(step.view){tourClosePanels(true);tourOpenLibrary(step.view);}
     else{tourClosePanels();}
     if(step.queue){const qp=document.getElementById('queuePanel');if(qp&&qp.hidden)document.getElementById('queueBtn').click();}
@@ -11545,7 +11843,7 @@
     importFiles: function(files){
       const had = tracks.length;
       const n = addFilesToLibrary(files);
-      if (n){ rebuildQueue(); renderLibrary(); if (!had && currentIndex < 0) loadTrack(0, { autoplay: false }); }
+      if (n){ rebuildQueue(); renderLibrary(); if (!had && currentIndex < 0) loadTrack(newestTrackIndex(tracks), { autoplay: false }); }
       return n;
     },
     libraryPaths: function(){ const s = new Set(); tracks.forEach(function(x){ if (x.srcPath) s.add(String(x.srcPath).toLowerCase()); }); return s; },

@@ -9,16 +9,16 @@ for (const platform of ['Linux', 'Windows']) {
   const html = fs.readFileSync(path.join(__dirname, '..', platform, 'resources', 'index.html'), 'utf8');
   assert.match(html, /document\.body\.classList\.add\('dashboard-shell'\)/,
     `${platform}: the dashboard is the default desktop shell`);
-  for (const id of ['homeDashboard', 'dashSearch', 'dashFeaturePlay', 'dashRecentGrid', 'dashAlbumGrid', 'dashboardNowPlaying', 'dashLyricsPreview']) {
+  for (const id of ['homeDashboard', 'dashSidebar', 'dashSidebarPlaylists', 'dashSearch', 'dashFeaturePlay', 'dashRecentGrid', 'dashAlbumGrid', 'dashCenterPage', 'dashCenterList', 'dashboardNowPlaying', 'dashLyricsPreview', 'dashLyricsStage']) {
     assert.match(html, new RegExp(`id="${id}"`), `${platform}: dashboard includes ${id}`);
   }
-  const library = html.match(/function renderLibrary\(\)\{([\s\S]*?)\n  \}\n\n  function renderDashboard\(/);
+  const library = html.match(/function renderLibrary\(\)\{([\s\S]*?)\n  \}\n[\s\S]*?function renderDashboard\(/);
   assert.ok(library, `${platform}: dashboard is rendered with the library state`);
   assert.match(library[1], /renderDashboard\(\)/,
     `${platform}: library changes refresh dashboard cards`);
   const dashboard = html.match(/function renderDashboard\(\)\{([\s\S]*?)\n  function syncDashboardNowPlaying\(/);
   assert.ok(dashboard, `${platform}: dashboard rendering is implemented`);
-  assert.match(dashboard[1], /addedAt/,
+  assert.match(dashboard[1], /recentTrackEntries\(\)/,
     `${platform}: recent-track cards follow persisted recently-added ordering`);
   assert.match(dashboard[1], /t\('Twoja muzyka'\).*pluralTracks\(tracks\.length\)/,
     `${platform}: library counts use the selected language's pluralization`);
@@ -30,11 +30,39 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: dashboard search opens and filters the library`);
   const loadTrack = html.match(/async function loadTrack\(index, opts\)\{([\s\S]*?)\n  function nextTrack/);
   assert.ok(loadTrack, `${platform}: local track loading exists`);
-  assert.match(loadTrack[1], /currentIndex = index;\s*try \{ syncDashboardNowPlaying\(\); \} catch\(e\)\{\}\s*if \(!queue\.length/,
+  assert.match(loadTrack[1], /currentIndex = index;[\s\S]*?try \{ syncDashboardNowPlaying\(\); \} catch\(e\)\{\}/,
     `${platform}: selecting a local track updates dashboard now-playing immediately`);
+  assert.match(html, /function newestTrackIndex\(list\)[\s\S]*?normalizedAddedAt\(track\)/,
+    `${platform}: one timestamp-normalized ordering selects the true newest track`);
+  assert.match(html, /let startIdx = newestTrackIndex\(tracks\);[\s\S]*?loadTrack\(startIdx, \{ autoplay: false \}\)/,
+    `${platform}: startup loads the newest track paused instead of a stale first entry`);
+  const newestHelper = html.match(/(function normalizedAddedAt\(track\)\{[\s\S]*?)\n  function recentTrackEntries/);
+  assert.ok(newestHelper, `${platform}: timestamp normalization and newest-index helpers exist`);
+  const newestApi = new Function('tracks', `${newestHelper[1]}; return { newestTrackIndex };`)([]);
+  assert.equal(newestApi.newestTrackIndex([
+    { addedAt: 1_700_000_000_000 },
+    { addedAt: 1_700_000_100 },
+    { addedAt: 1_600_000_000_000 }
+  ]), 1, `${platform}: Unix-second and millisecond timestamps sort consistently`);
+  assert.match(html, /function refreshLyrics\(track\)\{\s*const current = track \|\| activeOnlineTrack \|\| tracks\[currentIndex\];\s*if \(current\) fetchLyrics\(current\);/,
+    `${platform}: lyrics are fetched for the current track even when karaoke mode is off`);
+  assert.match(html, /dashLyricsBtn\.addEventListener\('click',[\s\S]*?setDashboardLyricsFocus\(!document\.body\.classList\.contains\('lyrics-focus-mode'\)\)/,
+    `${platform}: the dashboard lyrics button opens and closes the dedicated center view`);
+  assert.match(html, /body\.lyrics-focus-mode \.dash-lyrics-stage \{ display:flex !important; \}/,
+    `${platform}: focused lyrics replace the dashboard with the centered lyrics stage`);
+  assert.match(html, /\.dash-sidebar\s*\{[^}]*backdrop-filter:blur\(/,
+    `${platform}: the playlist rail uses translucent glass styling`);
+  assert.match(html, /::-webkit-scrollbar-track[^}]*background:transparent/,
+    `${platform}: dashboard scrollbar tracks have no opaque background`);
   assert.match(html, /body\.dashboard-shell:not\(\.retro-mode\):not\(\.fullscreen-mode\) \.home-dashboard \{[^}]*overflow-y:auto/,
     `${platform}: the dashboard scrolls within the player viewport`);
   assert.match(html, /body\.dashboard-shell\.fullscreen-mode \.home-dashboard \{ display:none !important; \}/,
     `${platform}: fullscreen hides the dashboard view`);
+  assert.match(html, /id="dashFullscreenBtn"[\s\S]*?id="dashQueueBtn"[\s\S]*?id="dashSettingsBtn"/,
+    `${platform}: fullscreen, queue and settings controls sit together in the now-playing header`);
+  assert.match(html, /if \(currentIndex < 0\) loadTrack\(newestTrackIndex\(tracks\), \{ autoplay: false \}\)/,
+    `${platform}: importing into an idle player loads the newest added track without autoplay`);
+  assert.match(html, /target:'#dashSidebarTracks'[\s\S]*?dashView:'tracks'/,
+    `${platform}: onboarding explains how to browse tracks in the new left-rail layout`);
   console.log(`${platform}: dashboard shell and interaction checks passed`);
 }
