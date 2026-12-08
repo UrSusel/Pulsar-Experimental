@@ -1964,6 +1964,193 @@
   body:not(.retro-mode) .mini-act.fav.on,
   body:not(.retro-mode) .sound-btn.active,
   body:not(.retro-mode) #netAdvancedBtn.active { color: #fff; text-shadow: 0 0 8px rgba(var(--accent-rgb),.55); }
+
+  /* ---------- Default home dashboard ---------- */
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) {
+    --dash-rail: 296px;
+    --dash-now: 304px;
+    --barh: 82px;
+    background: #080b11;
+  }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .ambient-bg-container { opacity: .5; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .bg-grain { opacity: .025; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .player {
+    position: fixed; inset: 12px calc(var(--dash-now) + 24px) calc(var(--barh) + 22px) calc(var(--dash-rail) + 24px);
+    display: block; width: auto; height: auto; min-height: 0; margin: 0 !important; padding: 0;
+    overflow: hidden; text-align: left; background: linear-gradient(145deg,rgba(18,25,36,.96),rgba(10,14,21,.96));
+    border: 1px solid rgba(255,255,255,.07); border-radius: 18px; box-shadow: 0 18px 60px rgba(0,0,0,.28);
+    transition: left .28s ease,right .28s ease;
+  }
+  body.dashboard-shell.lib-open:not(.retro-mode):not(.fullscreen-mode) .player { left: calc(var(--dash-rail) + 24px); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .player > .cover-display-stack,
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .player > .center-seek-row,
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .player > .empty-hint { display:none !important; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel {
+    position:fixed; left:12px; right:auto; top:12px; bottom:calc(var(--barh) + 22px); width:var(--dash-rail); height:auto;
+    padding:20px 12px 14px; border:1px solid rgba(255,255,255,.07); border-radius:18px;
+    background:linear-gradient(160deg,rgba(15,22,31,.98),rgba(8,12,18,.97));
+    box-shadow:0 18px 60px rgba(0,0,0,.24); transform:translateX(calc(-100% - 18px)); z-index:22;
+    transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  body.dashboard-shell.lib-open:not(.retro-mode):not(.fullscreen-mode) .library-panel { transform:translateX(0); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-header { display:grid; grid-template-columns:1fr auto; gap:14px 8px; margin:0 0 12px; padding:0 3px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-header h2 { font-size:17px; letter-spacing:-.02em; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-header .icon-btn { width:30px; height:30px; background:rgba(255,255,255,.07); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-tabs { grid-column:1/-1; order:initial; flex:initial; display:flex; width:100%; max-width:none; overflow:auto; gap:3px; padding:4px; border-radius:10px; background:rgba(255,255,255,.045); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .lib-tab { flex:1 0 auto; padding:7px 9px; border-radius:7px; font-size:11px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-toolbar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding:0 0 10px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-toolbar .lib-tool { min-width:0; padding:8px 7px; border-radius:9px; font-size:11px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .lib-subhead { gap:6px; padding:0 0 9px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .lib-search { min-width:0; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .lib-search input { min-width:0; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .track-list { gap:3px; padding-right:0; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .track-list li { gap:9px; padding:7px 5px; padding-right:76px; border-radius:9px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .track-list img { width:42px; height:42px; border-radius:7px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .track-meta .t-title { font-size:12px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .track-meta .t-artist { font-size:10px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .mini-act { width:25px; height:25px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .mini-act.fav { right:51px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .mini-act.mid { right:27px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .mini-act.danger { right:2px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .overlay-dim { display:none !important; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dashboard-nowplaying {
+    position:fixed; top:12px; right:12px; bottom:calc(var(--barh) + 22px); width:var(--dash-now); z-index:21;
+    display:flex; flex-direction:column; gap:15px; padding:20px 16px 15px; overflow:auto;
+    border:1px solid rgba(255,255,255,.075); border-radius:18px;
+    background:linear-gradient(160deg,rgba(18,26,37,.96),rgba(8,14,22,.98)); box-shadow:0 18px 60px rgba(0,0,0,.25);
+    backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+  }
+  .dashboard-nowplaying { display:none; }
+  .dash-now-head,.dash-now-live,.dash-now-meta,.dash-lyrics-head,.dash-now-footer { display:flex; align-items:center; justify-content:space-between; }
+  .dash-now-live { justify-content:flex-start; gap:8px; font-size:10px; letter-spacing:.14em; color:rgba(239,245,255,.57); font-weight:800; }
+  .dash-now-live i { width:7px; height:7px; border-radius:50%; background:#53e2b1; box-shadow:0 0 12px rgba(83,226,177,.7); }
+  .dash-now-queue,.dash-now-fav,.dash-settings-btn { display:grid; place-items:center; border:0; color:#eaf2ff; cursor:pointer; background:rgba(255,255,255,.07); }
+  .dash-now-queue { width:31px;height:31px;border-radius:9px;font-size:18px; }
+  .dash-now-art-wrap { width:100%; aspect-ratio:1; min-height:130px; overflow:hidden; border-radius:13px; background:linear-gradient(140deg,#182e50,#112232 55%,#39234a); box-shadow:0 18px 34px rgba(0,0,0,.3); }
+  .dash-now-art-wrap img { width:100%;height:100%;display:block;object-fit:cover; }
+  .dash-now-meta { align-items:flex-start; gap:10px; }
+  .dash-now-meta > div { min-width:0; }
+  .dash-now-label { margin-bottom:6px; color:rgba(237,243,255,.45); font-size:9px; letter-spacing:.15em; font-weight:800; }
+  .dash-now-meta h2 { max-width:225px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:20px; letter-spacing:-.035em; }
+  .dash-now-meta p:last-child { margin-top:4px; color:rgba(237,243,255,.65); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dash-now-fav { width:33px;height:33px;border-radius:50%;color:#9fdcff;font-size:22px;background:transparent; }
+  .dash-now-fav.active { color:#ff74ae; }
+  .dash-lyrics-card { position:relative; min-height:150px; flex:1; overflow:hidden; padding:15px 14px; border:1px solid rgba(255,255,255,.065); border-radius:14px; background:linear-gradient(145deg,rgba(35,45,62,.7),rgba(15,21,31,.74)); }
+  .dash-lyrics-head { position:relative; z-index:1; }
+  .dash-lyrics-head>div { display:flex;align-items:center;gap:8px;font-size:13px; }
+  .dash-lyrics-icon { display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:rgba(93,179,255,.17);color:#91d5ff; }
+  .dash-lyrics-head button { padding:5px 8px;border:1px solid rgba(255,255,255,.1);border-radius:7px;background:rgba(255,255,255,.045);color:rgba(240,246,255,.72);font-size:10px;cursor:pointer; }
+  .dash-lyrics-preview { position:relative;z-index:1;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;margin-top:15px;max-height:102px;color:rgba(245,248,255,.67);font-size:16px;line-height:1.48;font-weight:650;white-space:pre-line; }
+  .dash-lyrics-glow { position:absolute;left:0;right:0;bottom:0;height:45px;background:linear-gradient(transparent,rgba(14,19,28,.85)); }
+  .dash-now-footer { margin-top:auto; padding-top:9px; border-top:1px solid rgba(255,255,255,.07); color:rgba(238,244,255,.4);font-size:9px;letter-spacing:.14em;font-weight:800; }
+  .dash-now-quality { padding:4px 7px;border-radius:5px;background:rgba(91,166,255,.12);color:#94caff; }
+  .dash-eq-bars { display:flex;align-items:center;gap:2px;height:13px; }
+  .dash-eq-bars i { display:block;width:2px;height:5px;border-radius:2px;background:#62d9d0;animation:dashEq .75s ease-in-out infinite alternate; }
+  .dash-eq-bars i:nth-child(2){height:11px;animation-delay:.2s}.dash-eq-bars i:nth-child(3){height:7px;animation-delay:.38s}.dash-eq-bars i:nth-child(4){height:12px;animation-delay:.12s}.dash-eq-bars i:nth-child(5){height:6px;animation-delay:.5s}
+  @keyframes dashEq { to { transform:scaleY(.45);opacity:.55; } }
+  .home-dashboard { display:none; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .home-dashboard { display:block; width:100%;height:100%;min-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin; }
+  .dash-topbar { position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:15px 24px 12px;background:linear-gradient(rgba(14,20,29,.97),rgba(14,20,29,.84),transparent);backdrop-filter:blur(15px); }
+  .dash-brand { display:flex;align-items:center;gap:8px;min-width:128px;font-size:14px;font-weight:850;letter-spacing:-.02em; }
+  .dash-brand-mark { display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,#71e0f5,#7776ff 58%,#d65cae);color:#08111b;font-size:17px;box-shadow:0 4px 16px rgba(83,166,255,.27); }
+  .dash-search-wrap { display:flex;align-items:center;gap:10px;width:min(100%,400px);height:38px;padding:0 13px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(4,8,13,.42);color:rgba(243,247,255,.58); }
+  .dash-search-wrap svg { width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round; }
+  .dash-search-wrap input { width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:12px; }
+  .dash-search-wrap input::placeholder { color:rgba(239,245,255,.47); }
+  .dash-top-action { display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid rgba(255,255,255,.11);border-radius:10px;background:rgba(255,255,255,.065);color:#f4f8ff;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap; }
+  .dash-top-action:hover { background:rgba(255,255,255,.12); }
+  .dash-top-action>span:first-child { color:#96d8ff;font-size:16px; }
+  .dash-settings-btn { width:35px;height:35px;margin-left:auto;border-radius:10px; }
+  .dash-settings-btn svg { width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round; }
+  .dash-content { max-width:1160px;margin:0 auto;padding:17px 28px 26px; }
+  .dash-greeting { margin:2px 0 18px; }
+  .dash-eyebrow,.dash-section-kicker { margin-bottom:6px;color:#83c8e9;font-size:9px;letter-spacing:.17em;font-weight:850; }
+  .dash-greeting h1 { font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.055em;font-weight:850; }
+  .dash-greeting>p:last-child { margin-top:7px;color:rgba(238,243,252,.57);font-size:12px; }
+  .dash-feature { position:relative;display:flex;align-items:flex-end;min-height:215px;overflow:hidden;padding:23px 25px;border:1px solid rgba(255,255,255,.08);border-radius:17px;background:linear-gradient(115deg,#203951,#172230 50%,#281d35);box-shadow:0 18px 45px rgba(0,0,0,.22); }
+  .dash-feature-art { position:absolute;inset:0 0 0 auto;width:55%;height:100%;object-fit:cover;opacity:.78;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 15%,#000 70%); }
+  .dash-feature-shade { position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,14,22,.96) 0%,rgba(13,20,30,.79) 47%,rgba(12,17,27,.14) 100%); }
+  .dash-feature-copy { position:relative;z-index:1;max-width:62%; }
+  .dash-feature-label { color:#b7eaff;font-size:9px;letter-spacing:.17em;font-weight:850; }
+  .dash-feature-copy h2 { max-width:460px;margin-top:8px;font-size:clamp(22px,2.7vw,33px);line-height:1.07;letter-spacing:-.045em; }
+  .dash-feature-copy p { margin-top:7px;color:rgba(245,248,255,.68);font-size:12px; }
+  .dash-feature-actions { display:flex;align-items:center;gap:12px;margin-top:17px; }
+  .dash-play-button { display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:linear-gradient(140deg,#a6edff,#67c9ff);color:#091522;font-size:16px;box-shadow:0 5px 18px rgba(76,178,242,.32);cursor:pointer; }
+  .dash-feature-link,.dash-see-all { border:0;background:transparent;color:rgba(239,246,255,.75);font-size:11px;font-weight:700;cursor:pointer; }
+  .dash-feature-link:hover,.dash-see-all:hover { color:#fff; }
+  .dash-feature-orbit { position:absolute;right:8%;top:-84px;width:260px;height:260px;border:1px solid rgba(176,222,255,.1);border-radius:50%;box-shadow:0 0 0 28px rgba(190,224,255,.025),0 0 0 58px rgba(190,224,255,.02);pointer-events:none; }
+  .dash-quick-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0 23px; }
+  .dash-quick-card { display:flex;align-items:center;min-width:0;height:57px;overflow:hidden;border:1px solid rgba(255,255,255,.055);border-radius:10px;background:rgba(255,255,255,.055);color:#f1f5fc;text-align:left;cursor:pointer;transition:background .16s,transform .16s; }
+  .dash-quick-card:hover { background:rgba(255,255,255,.11);transform:translateY(-1px); }
+  .dash-quick-card img { width:57px;height:57px;object-fit:cover;flex:0 0 auto; }
+  .dash-quick-card span { min-width:0;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:720; }
+  .dash-quick-card .dash-quick-play { display:grid;place-items:center;width:30px;height:30px;margin-left:auto;margin-right:9px;padding:0;border-radius:50%;background:#70d8cb;color:#09201e;font-size:11px;opacity:0;transition:opacity .16s; }
+  .dash-quick-card:hover .dash-quick-play { opacity:1; }
+  .dash-section { margin:21px 0 26px; }
+  .dash-section-head { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px; }
+  .dash-section-kicker { margin-bottom:4px;font-size:8px;color:rgba(191,218,243,.54); }
+  .dash-section-head h2 { font-size:18px;letter-spacing:-.035em; }
+  .dash-see-all { display:flex;align-items:center;gap:6px;padding:5px 0;color:rgba(239,246,255,.56);font-size:10px; }
+  .dash-see-all span { color:#84d9ee;font-size:15px; }
+  .dash-card-row { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px; }
+  .dash-track-card { min-width:0;padding:9px;border:1px solid transparent;border-radius:12px;background:rgba(255,255,255,.035);text-align:left;color:#f5f7fb;cursor:pointer;transition:background .16s,border-color .16s,transform .16s; }
+  .dash-track-card:hover { background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.07);transform:translateY(-2px); }
+  .dash-track-card img { display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:rgba(255,255,255,.06);box-shadow:0 8px 20px rgba(0,0,0,.2); }
+  .dash-track-card strong,.dash-track-card small { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+  .dash-track-card strong { margin-top:9px;font-size:11px;font-weight:740; }
+  .dash-track-card small { margin-top:4px;color:rgba(237,243,253,.53);font-size:10px; }
+  .dash-album-row .dash-track-card img { border-radius:50%; }
+  .dash-empty { display:grid;place-items:center;min-height:230px;padding:25px;text-align:center;border:1px dashed rgba(186,214,244,.17);border-radius:16px;background:rgba(255,255,255,.025); }
+  .dash-empty-icon { display:grid;place-items:center;width:42px;height:42px;margin-bottom:9px;border-radius:13px;background:rgba(100,200,226,.13);color:#9be6ef;font-size:23px; }
+  .dash-empty h2 { font-size:19px; }
+  .dash-empty p { max-width:340px;margin:7px 0 13px;color:rgba(240,245,252,.58);font-size:11px;line-height:1.6; }
+  .dash-empty[hidden] { display:none; }
+  .dash-footer { display:flex;justify-content:space-between;padding:14px 0 4px;border-top:1px solid rgba(255,255,255,.06);color:rgba(239,245,255,.28);font-size:8px;letter-spacing:.15em;font-weight:800; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .bottombar { position:fixed;left:12px;right:12px;bottom:10px;width:auto;height:var(--barh);z-index:40;padding:9px 15px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:rgba(8,12,18,.94);box-shadow:0 16px 42px rgba(0,0,0,.48);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .bb-left { width:25%;min-width:180px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .bb-center { max-width:620px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .bb-right { gap:3px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .bb-right .icon-btn { width:31px;height:31px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .bb-right #libraryBtn { display:none; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-settings-btn { display:grid; }
+  body.dashboard-shell.fullscreen-mode .dashboard-nowplaying,
+  body.dashboard-shell.fullscreen-mode .home-dashboard { display:none !important; }
+  body.dashboard-shell.fullscreen-mode .player { inset:0; }
+  body.dashboard-shell.fullscreen-mode .library-panel { display:none; }
+  body.dashboard-shell .bb-right #settingsBtn { display:none; }
+  body.dashboard-shell .dashboard-nowplaying { color:#f4f7fb; }
+  @media (max-width:1200px) {
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) { --dash-now:260px;--dash-rail:270px; }
+    .dash-content { padding-left:20px;padding-right:20px; }
+    .dash-quick-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .dash-card-row { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  }
+  @media (max-width:930px) {
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) { --dash-now:0px; }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dashboard-nowplaying { display:none; }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .player { right:12px; }
+    body.dashboard-shell.lib-open:not(.retro-mode):not(.fullscreen-mode) .player { left:calc(var(--dash-rail) + 24px); }
+    .dash-card-row { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  }
+  @media (max-width:680px) {
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) { --dash-rail:0px;--barh:76px; }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel { left:8px;top:8px;bottom:90px;width:min(330px,calc(100vw - 16px)); }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .player,
+    body.dashboard-shell.lib-open:not(.retro-mode):not(.fullscreen-mode) .player { left:8px;right:8px;top:8px;bottom:90px; }
+    .dash-topbar { gap:8px;padding:12px 14px 8px; }
+    .dash-brand { min-width:35px; }.dash-brand>span:last-child { display:none; }
+    .dash-search-wrap { height:35px; }.dash-top-action { padding:0 8px; }
+    .dash-top-action span:last-child { display:none; }
+    .dash-content { padding:12px 14px 22px; }
+    .dash-feature { min-height:190px;padding:18px; }.dash-feature-copy { max-width:76%; }
+    .dash-feature-art { width:70%; }
+    .dash-quick-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .dash-card-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .dash-card-row .dash-track-card:nth-child(n+3) { display:none; }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .bb-left { min-width:100px;width:34%; }
+    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .bb-right { display:none; }
+  }
+
 </style>
 </head>
 <body>
@@ -1985,6 +2172,28 @@
   <div class="vignette"></div>
 
   <main class="player">
+    <section class="home-dashboard" id="homeDashboard" aria-label="Ekran główny Pulsara">
+      <header class="dash-topbar">
+        <div class="dash-brand"><span class="dash-brand-mark">✦</span><span>Pulsar</span></div>
+        <div class="dash-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg><input id="dashSearch" type="search" placeholder="Szukaj w swojej bibliotece" aria-label="Szukaj w swojej bibliotece" autocomplete="off"></div>
+        <button class="dash-top-action" id="dashAddBtn" type="button"><span>＋</span><span data-i18n="Dodaj muzykę">Dodaj muzykę</span></button>
+        <button class="dash-settings-btn" id="dashSettingsBtn" type="button" aria-label="Ustawienia" title="Ustawienia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 3.1-.2-.1a1.7 1.7 0 0 0-1.9.2l-.1.1h-3.6l-.1-.2a1.7 1.7 0 0 0-1.6-1.1 1.7 1.7 0 0 0-1.1.4l-.1.1-3.1-1.8.1-.2a1.7 1.7 0 0 0-.2-1.9l-.1-.1v-3.6l.2-.1a1.7 1.7 0 0 0 1.1-1.6 1.7 1.7 0 0 0-.4-1.1l-.1-.1 1.8-3.1.2.1a1.7 1.7 0 0 0 1.9-.2l.1-.1h3.6l.1.2a1.7 1.7 0 0 0 1.6 1.1 1.7 1.7 0 0 0 1.1-.4l.1-.1 3.1 1.8-.1.2a1.7 1.7 0 0 0 .2 1.9l.1.1z"/></svg></button>
+      </header>
+      <div class="dash-content">
+        <div class="dash-greeting"><p class="dash-eyebrow" id="dashLibraryCount">YOUR MUSIC · 0 TRACKS</p><h1 data-i18n="Your sound, your universe">Your sound, your universe</h1><p data-i18n="A home for every track in your collection.">A home for every track in your collection.</p></div>
+        <section class="dash-feature" id="dashFeature">
+          <img class="dash-feature-art" id="dashFeatureArt" alt="">
+          <div class="dash-feature-shade"></div>
+          <div class="dash-feature-copy"><span class="dash-feature-label" data-i18n="RECENTLY ADDED">RECENTLY ADDED</span><h2 id="dashFeatureTitle">Add your first tracks</h2><p id="dashFeatureArtist">Your music will show up here.</p><div class="dash-feature-actions"><button class="dash-play-button" id="dashFeaturePlay" type="button" aria-label="Play featured track">▶</button><button class="dash-feature-link" id="dashFeatureBrowse" type="button" data-i18n="Browse your library">Browse your library</button></div></div>
+          <span class="dash-feature-orbit" aria-hidden="true"></span>
+        </section>
+        <div class="dash-quick-grid" id="dashQuickGrid"></div>
+        <section class="dash-section"><div class="dash-section-head"><div><p class="dash-section-kicker" data-i18n="PICK UP WHERE YOU LEFT OFF">PICK UP WHERE YOU LEFT OFF</p><h2 data-i18n="Recently added">Recently added</h2></div><button class="dash-see-all" id="dashSeeAllRecent" type="button" data-i18n="See all">See all <span>→</span></button></div><div class="dash-card-row" id="dashRecentGrid"></div></section>
+        <section class="dash-section"><div class="dash-section-head"><div><p class="dash-section-kicker" data-i18n="YOUR COLLECTION">YOUR COLLECTION</p><h2 data-i18n="Albums & playlists">Albums &amp; playlists</h2></div><button class="dash-see-all" id="dashSeeAllAlbums" type="button" data-i18n="See all">See all <span>→</span></button></div><div class="dash-card-row dash-album-row" id="dashAlbumGrid"></div></section>
+        <div class="dash-empty" id="dashEmpty" hidden><span class="dash-empty-icon">♫</span><h2 data-i18n="Start with your music">Start with your music</h2><p data-i18n="Add a folder or drop audio files here. Your collection stays on this device.">Add a folder or drop audio files here. Your collection stays on this device.</p><button class="dash-top-action" id="dashEmptyAdd" type="button">＋ <span data-i18n="Add music">Add music</span></button></div>
+        <footer class="dash-footer"><span>PULSAR · MADE FOR YOUR MUSIC</span><span id="dashFooterTrackCount"></span></footer>
+      </div>
+    </section>
     <div class="cover-display-stack" id="coverDisplayStack">
     <div class="cover-wrap reactive" id="coverWrap">
       <img id="coverImg" alt="Okładka utworu" draggable="false">
@@ -2091,6 +2300,14 @@
       <input type="file" id="albumCoverInput" accept="image/*" hidden>
     </div>
   </div>
+
+  <aside class="dashboard-nowplaying" id="dashboardNowPlaying" aria-label="Now playing">
+    <div class="dash-now-head"><span class="dash-now-live"><i></i><span data-i18n="NOW PLAYING">NOW PLAYING</span></span><button class="dash-now-queue" id="dashQueueBtn" type="button" title="Queue" aria-label="Queue">☷</button></div>
+    <div class="dash-now-art-wrap"><img id="dashNowCover" alt=""></div>
+    <div class="dash-now-meta"><div><p class="dash-now-label" data-i18n="CURRENT TRACK">CURRENT TRACK</p><h2 id="dashNowTitle">Nothing playing yet</h2><p id="dashNowArtist">Choose a track from your library</p></div><button class="dash-now-fav" id="dashNowFav" type="button" aria-label="Favorite current track" title="Favorite">♡</button></div>
+    <div class="dash-lyrics-card"><div class="dash-lyrics-head"><div><span class="dash-lyrics-icon">♫</span><strong data-i18n="Lyrics">Lyrics</strong></div><button id="dashLyricsBtn" type="button" data-i18n="Open lyrics">Open lyrics</button></div><div class="dash-lyrics-preview" id="dashLyricsPreview"><span data-i18n="Lyrics will appear here while you listen.">Lyrics will appear here while you listen.</span></div><div class="dash-lyrics-glow"></div></div>
+    <div class="dash-now-footer"><span class="dash-eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="LOCAL LIBRARY">LOCAL LIBRARY</span><span class="dash-now-quality">PULSAR</span></div>
+  </aside>
 
   <aside class="library-panel" id="libraryPanel">
     <div class="library-header">
@@ -2359,6 +2576,7 @@
 <script>
 (function(){
   "use strict";
+  document.body.classList.add('dashboard-shell');
 
   /* ====== i18n: polski / angielski / hiszpański ====== */
   function detectLang(x){
@@ -3251,7 +3469,28 @@
     'Rekomendacje włączone — historia zaczyna się od teraz.': { en: 'Recommendations enabled — history starts now.', es: 'Recomendaciones activadas: el historial empieza ahora.' },
     'Rekomendacje wyłączone — historia nie jest dalej zbierana.': { en: 'Recommendations disabled — history collection has stopped.', es: 'Recomendaciones desactivadas: se detuvo la recopilación del historial.' },
     'TEMPO / BARWA / RYTM': { en: 'TEMPO / COLOUR / RHYTHM', es: 'TEMPO / COLOR / RITMO' },
-    'UTWORÓW': { en: 'TRACKS', es: 'PISTAS' }
+    'UTWORÓW': { en: 'TRACKS', es: 'PISTAS' },
+    'Your sound, your universe': { en: 'Your sound, your universe', es: 'Tu sonido, tu universo' },
+    'A home for every track in your collection.': { en: 'A home for every track in your collection.', es: 'Un hogar para cada canción de tu colección.' },
+    'RECENTLY ADDED': { en: 'RECENTLY ADDED', es: 'AÑADIDO RECIENTEMENTE' },
+    'PICK UP WHERE YOU LEFT OFF': { en: 'PICK UP WHERE YOU LEFT OFF', es: 'CONTINÚA DONDE LO DEJASTE' },
+    'Recently added': { en: 'Recently added', es: 'Añadido recientemente' },
+    'YOUR COLLECTION': { en: 'YOUR COLLECTION', es: 'TU COLECCIÓN' },
+    'Albums & playlists': { en: 'Albums & playlists', es: 'Álbumes y listas' },
+    'See all': { en: 'See all', es: 'Ver todo' },
+    'Start with your music': { en: 'Start with your music', es: 'Empieza con tu música' },
+    'Add a folder or drop audio files here. Your collection stays on this device.': { en: 'Add a folder or drop audio files here. Your collection stays on this device.', es: 'Añade una carpeta o suelta archivos de audio aquí. Tu colección permanece en este dispositivo.' },
+    'NOW PLAYING': { en: 'NOW PLAYING', es: 'REPRODUCIENDO' },
+    'CURRENT TRACK': { en: 'CURRENT TRACK', es: 'CANCIÓN ACTUAL' },
+    'LOCAL LIBRARY': { en: 'LOCAL LIBRARY', es: 'BIBLIOTECA LOCAL' },
+    'Nothing playing yet': { en: 'Nothing playing yet', es: 'Aún no se reproduce nada' },
+    'Choose a track from your library': { en: 'Choose a track from your library', es: 'Elige una canción de tu biblioteca' },
+    'Open lyrics': { en: 'Open lyrics', es: 'Abrir letras' },
+    'Lyrics will appear here while you listen.': { en: 'Lyrics will appear here while you listen.', es: 'La letra aparecerá aquí mientras escuchas.' },
+    'Your music will show up here.': { en: 'Your music will show up here.', es: 'Tu música aparecerá aquí.' },
+    'Browse your library': { en: 'Browse your library', es: 'Explorar tu biblioteca' },
+    'Twoja muzyka': { en: 'Your music', es: 'Tu música' },
+    'Szukaj w swojej bibliotece': { en: 'Search your library', es: 'Buscar en tu biblioteca' }
   };
   var I18N_LANG_NAMES = { pl: 'Polski', en: 'English', es: 'Español' };
   var __tr = t; // alias — użyteczny w zakresie z lokalnym „t” (utwór)
@@ -5223,7 +5462,102 @@
     if (showHistory) renderListeningHistoryView();
     if (openAlbumId) renderAlbumDetail();
     updateSelectionBar();
+    renderDashboard();
   }
+
+  function renderDashboard(){
+    const featureArt=document.getElementById('dashFeatureArt');
+    const featureTitle=document.getElementById('dashFeatureTitle');
+    const featureArtist=document.getElementById('dashFeatureArtist');
+    const featurePlay=document.getElementById('dashFeaturePlay');
+    const recentGrid=document.getElementById('dashRecentGrid');
+    const albumGrid=document.getElementById('dashAlbumGrid');
+    const quickGrid=document.getElementById('dashQuickGrid');
+    const empty=document.getElementById('dashEmpty');
+    if(!featureArt||!recentGrid||!albumGrid||!quickGrid)return;
+    const byNewest=tracks.map((track,index)=>({track,index})).sort((a,b)=>
+      (Number(b.track.addedAt)||0)-(Number(a.track.addedAt)||0)||b.index-a.index);
+    const count=document.getElementById('dashLibraryCount');
+    if(count)count.textContent=t('Twoja muzyka').toUpperCase()+' · '+pluralTracks(tracks.length).toUpperCase();
+    const footerCount=document.getElementById('dashFooterTrackCount');
+    if(footerCount)footerCount.textContent=tracks.length?pluralTracks(tracks.length):'';
+    if(empty)empty.hidden=tracks.length>0;
+    featurePlay.disabled=!byNewest.length;
+    if(byNewest.length){
+      const featured=byNewest[0];
+      featureArt.src=coverUrlOf(featured.track);
+      featureTitle.textContent=featured.track.title||t('Utwór z YouTube');
+      featureArtist.textContent=txArtist(featured.track.artist||'');
+      featurePlay.dataset.trackIndex=String(featured.index);
+      featurePlay.title=t('Odtwórz');
+    }else{
+      featureArt.removeAttribute('src');
+      featureTitle.textContent=t('Your music will show up here.');
+      featureArtist.textContent=t('Add a folder or drop audio files here. Your collection stays on this device.');
+      featurePlay.removeAttribute('data-track-index');
+    }
+    const quickAlbums=[likedAlbum()].concat(albums.slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,3));
+    quickGrid.innerHTML=quickAlbums.map(function(album){
+      const indices=albumIndices(album),idx=indices.length?indices[0]:-1;
+      let art=album.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);
+      return '<button class="dash-quick-card" type="button" data-album-id="'+escapeHtml(album.id)+'" title="'+escapeHtml(album.name)+'"><img src="'+escapeHtml(art)+'" alt=""><span>'+escapeHtml(album.name)+'</span>'+(idx>-1?'<span class="dash-quick-play" data-track-index="'+idx+'" aria-label="Play">▶</span>':'')+'</button>';
+    }).join('');
+    recentGrid.innerHTML=byNewest.slice(0,5).map(function(item){
+      return '<button class="dash-track-card" type="button" data-track-index="'+item.index+'"><img src="'+escapeHtml(coverUrlOf(item.track))+'" alt=""><strong>'+escapeHtml(item.track.title||t('Bez tytułu'))+'</strong><small>'+escapeHtml(txArtist(item.track.artist||''))+'</small></button>';
+    }).join('');
+    const collectionAlbums=albums.slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,5);
+    albumGrid.innerHTML=collectionAlbums.map(function(album){
+      const indices=albumIndices(album),idx=indices.length?indices[0]:-1;
+      const art=idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER;
+      return '<button class="dash-track-card" type="button" data-album-id="'+escapeHtml(album.id)+'"><img src="'+escapeHtml(art)+'" alt=""><strong>'+escapeHtml(album.name||t('Album'))+'</strong><small>'+pluralTracks(indices.length)+'</small></button>';
+    }).join('');
+    syncDashboardNowPlaying();
+  }
+  function syncDashboardNowPlaying(){
+    const titleEl=document.getElementById('dashNowTitle'),artistEl=document.getElementById('dashNowArtist'),coverEl=document.getElementById('dashNowCover'),favBtn=document.getElementById('dashNowFav');
+    if(!titleEl||!coverEl)return;
+    const track=activeOnlineTrack||(currentIndex>-1?tracks[currentIndex]:null);
+    titleEl.textContent=track?(track.title||t('Utwór z YouTube')):t('Nothing playing yet');
+    artistEl.textContent=track?txArtist(track.artist||''):t('Choose a track from your library');
+    coverEl.src=track?(activeOnlineTrack?activeOnlineTrack.coverUrl:coverUrlOf(track)):DEFAULT_COVER;
+    const isFav=!!(track&&!activeOnlineTrack&&track.fav);
+    if(favBtn){favBtn.textContent=isFav?'♥':'♡';favBtn.classList.toggle('active',isFav);favBtn.disabled=!track||!!activeOnlineTrack;}
+    const lyrics=document.getElementById('dashLyricsPreview');
+    if(lyrics){
+      const source=lyricsBox?String(lyricsBox.innerText||lyricsBox.textContent||'').trim():'';
+      const clean=source.replace(/\s+/g,' ').trim();
+      lyrics.textContent=clean||t('Lyrics will appear here while you listen.');
+    }
+  }
+  const dashboardEl=document.getElementById('homeDashboard');
+  if(dashboardEl)dashboardEl.addEventListener('click',function(event){
+    const play=event.target.closest('[data-track-index]');
+    if(play){event.preventDefault();event.stopPropagation();const index=Number(play.dataset.trackIndex);if(Number.isInteger(index)&&tracks[index])loadTrack(index,{autoplay:true});return;}
+    const albumCard=event.target.closest('[data-album-id]');
+    if(albumCard){const id=albumCard.dataset.albumId;if(id){setLibView('albums');openAlbumId=id;openLibrary();renderLibrary();}return;}
+  });
+  const dashSearchEl=document.getElementById('dashSearch');
+  if(dashSearchEl)dashSearchEl.addEventListener('input',function(){
+    const value=String(dashSearchEl.value||'');
+    if(libSearchEl)libSearchEl.value=value;
+    if(value){setLibView('tracks');openAlbumId=null;openLibrary();}
+    renderLibrary();
+  });
+  const dashAddBtn=document.getElementById('dashAddBtn'),dashEmptyAdd=document.getElementById('dashEmptyAdd');
+  [dashAddBtn,dashEmptyAdd].forEach(function(button){if(button)button.addEventListener('click',function(){if(addMusicBtn)addMusicBtn.click();});});
+  const dashSettingsBtn=document.getElementById('dashSettingsBtn');
+  if(dashSettingsBtn)dashSettingsBtn.addEventListener('click',function(){settingsBtn.click();});
+  const dashQueueBtn=document.getElementById('dashQueueBtn');
+  if(dashQueueBtn)dashQueueBtn.addEventListener('click',function(){queueBtn.click();});
+  const dashLyricsBtn=document.getElementById('dashLyricsBtn');
+  if(dashLyricsBtn)dashLyricsBtn.addEventListener('click',function(){lyricsBtn.click();});
+  const dashFeatureBrowse=document.getElementById('dashFeatureBrowse');
+  if(dashFeatureBrowse)dashFeatureBrowse.addEventListener('click',function(){setLibView('tracks');openAlbumId=null;openLibrary();});
+  const dashSeeAllRecent=document.getElementById('dashSeeAllRecent'),dashSeeAllAlbums=document.getElementById('dashSeeAllAlbums');
+  if(dashSeeAllRecent)dashSeeAllRecent.addEventListener('click',function(){setLibView('tracks');openAlbumId=null;openLibrary();});
+  if(dashSeeAllAlbums)dashSeeAllAlbums.addEventListener('click',function(){setLibView('albums');openAlbumId=null;openLibrary();});
+  const dashNowFav=document.getElementById('dashNowFav');
+  if(dashNowFav)dashNowFav.addEventListener('click',function(){const track=currentIndex>-1?tracks[currentIndex]:null;if(track&&!activeOnlineTrack){toggleFav(track.id);syncDashboardNowPlaying();}});
 
   function orderedTrackIdx(filter){
     const idx = [];
@@ -7111,6 +7445,7 @@
       if(!resolved||!resolved.url){onlinePlaybackLoading=false;onlinePlaybackWantPlay=false;releaseOnlinePlaybackGate(true);netSetHintAction(bridgeHintHtml());showToast(t('Nie udało się odtworzyć strumienia — spróbuj zapisać plik.'));return;}
       const art=String(item.art||ytThumbUrl(id));
       activeOnlineTrack={id:'youtube:'+id,ytId:id,provider:'youtube',title:String(item.title||t('Utwór z YouTube')),artist:String(item.artist||'YouTube'),album:'YouTube',art:art,coverUrl:art,streamUrl:resolved.url,ytExt:resolved.ext||'',durMs:Number(item.durMs||0),netLink:item.link||('https://www.youtube.com/watch?v='+encodeURIComponent(id))};
+      try { syncDashboardNowPlaying(); } catch(e){}
       const items=(session&&Array.isArray(session.items))?session.items.slice():[item];
       let sessionIndex=Number.isInteger(position)?position:items.findIndex(x=>String((x&&x.ytId)|| (x&&x.id))===id);
       if(sessionIndex<0)sessionIndex=0;
@@ -8118,6 +8453,7 @@
     updateOnlinePlayerActions();
     audio.removeAttribute('crossorigin');
     currentIndex = index;
+    try { syncDashboardNowPlaying(); } catch(e){}
     if (!queue.length || queue.indexOf(index) === -1) rebuildQueue();
     const track = tracks[index];
     try { if (opts.autoplay !== false){ track.plays = (track.plays || 0) + 1; track.lastPlay = Date.now(); persistTrack(track); } } catch(e){}
