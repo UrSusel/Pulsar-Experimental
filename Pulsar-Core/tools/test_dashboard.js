@@ -56,8 +56,25 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: the dashboard lyrics button opens and closes the dedicated center view`);
   assert.match(html, /body\.lyrics-focus-mode \.dash-lyrics-stage \{ display:flex !important; \}/,
     `${platform}: focused lyrics replace the dashboard with the centered lyrics stage`);
-  assert.match(html, /body\.lyrics-focus-mode \.player > \.cover-display-stack,[\s\S]*?display:none !important/,
-    `${platform}: full-screen lyrics hide the legacy cover stack so the artwork is never duplicated`);
+  assert.match(html, /body\.lyrics-focus-mode \.player,[\s\S]*?body\.lyrics-focus-mode \.bottombar \{ display:none !important; \}/,
+    `${platform}: lyrics focus hides the complete dashboard and legacy player interface`);
+  for (const control of ['dashStagePrev', 'dashStagePlay', 'dashStageNext', 'dashStageMic', 'dashStageClose', 'dashStageSeek']) {
+    assert.match(html, new RegExp(`id="${control}"`), `${platform}: fullscreen lyrics include ${control}`);
+  }
+  assert.match(html, /dashStagePrev\.addEventListener\('click',[^\n]*prevTrack\(\)/,
+    `${platform}: fullscreen previous control invokes player navigation`);
+  assert.match(html, /dashStagePlay\.addEventListener\('click',[^\n]*togglePlay\(\)/,
+    `${platform}: fullscreen play control invokes player playback`);
+  assert.match(html, /dashStageNext\.addEventListener\('click',[^\n]*nextTrack\(false\)/,
+    `${platform}: fullscreen next control invokes player navigation`);
+  assert.match(html, /dashStageSeek\.addEventListener\('input',[\s\S]*?audio\.currentTime=\(Number\(dashStageSeek\.value\)\/1000\)\*audio\.duration/,
+    `${platform}: fullscreen seek slider seeks the active audio`);
+  assert.match(html, /dashStageMic\.addEventListener\('click',[^\n]*setDashboardLyricsFocus\(false\)/,
+    `${platform}: fullscreen lyrics button closes the lyrics stage`);
+  assert.match(html, /body\.lyrics-focus-mode\.lyrics-toolbar-idle \.dash-stage-transport \{ opacity:0;pointer-events:none/,
+    `${platform}: fullscreen playback and seek controls auto-hide with the toolbar`);
+  assert.match(html, /window\.addEventListener\('keydown',revealLyricsToolbar/,
+    `${platform}: keyboard activity reveals the lyrics controls even if focus was on a dashboard button`);
   assert.match(html, /id="dashStageBackground"[\s\S]*?dashStageBackground\.addEventListener\('click',[\s\S]*?ambientStyleBtn\.click\(\)/,
     `${platform}: the lyric stage keeps a control for switching the visual background`);
   assert.match(html, /body\.three-d-mode \.ambient-3d-canvas \{ z-index:0;opacity:1; \}/,
