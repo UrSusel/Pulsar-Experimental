@@ -56,6 +56,14 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: the dashboard lyrics button opens and closes the dedicated center view`);
   assert.match(html, /body\.lyrics-focus-mode \.dash-lyrics-stage \{ display:flex !important; \}/,
     `${platform}: focused lyrics replace the dashboard with the centered lyrics stage`);
+  assert.match(html, /body\.lyrics-focus-mode \.player > \.cover-display-stack,[\s\S]*?display:none !important/,
+    `${platform}: full-screen lyrics hide the legacy cover stack so the artwork is never duplicated`);
+  assert.match(html, /id="dashStageBackground"[\s\S]*?dashStageBackground\.addEventListener\('click',[\s\S]*?ambientStyleBtn\.click\(\)/,
+    `${platform}: the lyric stage keeps a control for switching the visual background`);
+  assert.match(html, /body\.three-d-mode \.ambient-3d-canvas \{ z-index:0;opacity:1; \}/,
+    `${platform}: the GPU background is layered above the page background in every view`);
+  assert.match(html, /body\.dashboard-shell\.three-d-mode:not\(\.fullscreen-mode\) \.player \{ background:linear-gradient/,
+    `${platform}: dashboard surfaces let the active 3D background show through`);
   assert.match(html, /id="lyricsBtn"[\s\S]*?setDashboardLyricsFocus\(!document\.body\.classList\.contains\('lyrics-focus-mode'\)\)/,
     `${platform}: the microphone lyrics control opens the center stage instead of toggling the legacy lyrics pane`);
   assert.match(html, /\.dash-lyrics-preview[^}]*overflow:auto/,
