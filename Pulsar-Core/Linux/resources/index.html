@@ -5808,12 +5808,35 @@
     for(let i=0;i<timeline.length;i++){if(Number(timeline[i].t)<=now+.05)active=i;else break;}
     return active;
   }
+  function dashboardLyricsWordsForLine(line,lineIndex){
+    if(dashboardLyricsWordsValid(line))return line.words;
+    if(!line||typeof line==='string'||!Number.isFinite(Number(line.t)))return null;
+    const timeline=dashboardLyricTimeline(),start=Number(line.t),nextLine=timeline[lineIndex+1];
+    let duration=Number(line.d);
+    const untilNext=nextLine&&Number(nextLine.t)>start?Number(nextLine.t)-start:0;
+    if(untilNext>0)duration=duration>0?Math.min(duration,untilNext):untilNext;
+    if(!(duration>0)){
+      const track=activeOnlineTrack||(currentIndex>-1?tracks[currentIndex]:null);
+      const mediaDuration=Number(audio&&audio.duration)>0?Number(audio.duration):Number(track&&track.durMs)/1000;
+      const offset=typeof lyricsOffset==='function'?Number(lyricsOffset())||0:0;
+      if(Number.isFinite(mediaDuration)&&mediaDuration>start+offset)duration=mediaDuration-offset-start;
+    }
+    const parts=lyricsLineText(line).match(/\s*\S+\s*/g)||[];
+    if(!(duration>0)||!parts.length)return null;
+    const weights=parts.map(function(part){return Math.max(1,(part.match(/\S/g)||[]).length);});
+    const total=weights.reduce(function(sum,weight){return sum+weight;},0);
+    let elapsed=0;
+    return parts.map(function(text,index){
+      const segment=index===parts.length-1?duration-elapsed:duration*weights[index]/total;
+      const word={t:start+elapsed,d:Math.max(0,segment),txt:text};elapsed+=segment;return word;
+    });
+  }
   function dashboardLyricsWordDuration(lineIndex,wordIndex){
-    const timeline=dashboardLyricTimeline(),line=timeline[lineIndex],word=line&&line.words&&line.words[wordIndex];
+    const timeline=dashboardLyricTimeline(),line=timeline[lineIndex],words=dashboardLyricsWordsForLine(line,lineIndex),word=words&&words[wordIndex];
     if(!word)return 0;
     const start=Number(word.t),own=Number(word.d);
     if(Number.isFinite(own)&&own>0)return own;
-    const nextWord=line.words[wordIndex+1];
+    const nextWord=words[wordIndex+1];
     if(nextWord&&Number(nextWord.t)>start)return Number(nextWord.t)-start;
     const lineDuration=Number(line.d);
     if(Number.isFinite(lineDuration)&&lineDuration>0&&Number(line.t)+lineDuration>start)return Number(line.t)+lineDuration-start;
@@ -5825,8 +5848,9 @@
     return Number.isFinite(mediaDuration)&&mediaDuration>start+offset?mediaDuration-offset-start:0;
   }
   function dashboardLyricsWordMarkup(line,lineIndex){
-    if(!dashboardLyricsWordsValid(line))return escapeHtml(lyricsLineText(line));
-    return line.words.map(function(word,wordIndex){
+    const words=dashboardLyricsWordsForLine(line,lineIndex);
+    if(!words)return escapeHtml(lyricsLineText(line));
+    return words.map(function(word,wordIndex){
       return '<span class="dash-lyric-word" data-word-time="'+Number(word.t)+'" data-word-duration="'+dashboardLyricsWordDuration(lineIndex,wordIndex)+'">'+escapeHtml(word.txt)+'</span>';
     }).join('');
   }
@@ -5839,7 +5863,7 @@
     if(preview._lyricsData!==lyricsData){
       const lines=dashboardLyricTimeline();
       if(!lines.length)preview.innerHTML='<p class="lyrics-empty">'+escapeHtml(t('Brak tekstu dla tego utworu'))+'</p>';
-      else preview.innerHTML=lines.map(function(line,index){const words=dashboardLyricsWordsValid(line);return '<p class="dash-preview-line'+(words?' has-word-timing':'')+'" data-preview-index="'+index+'">'+dashboardLyricsWordMarkup(line,index)+'</p>';}).join('');
+      else preview.innerHTML=lines.map(function(line,index){const words=dashboardLyricsWordsForLine(line,index);return '<p class="dash-preview-line'+(words?' has-word-timing':'')+'" data-preview-index="'+index+'">'+dashboardLyricsWordMarkup(line,index)+'</p>';}).join('');
       preview._lyricsData=lyricsData;preview._activeIndex='';
       preview.querySelectorAll('.dash-preview-line[data-preview-index]').forEach(function(el){el.addEventListener('click',function(){const idx=Number(el.dataset.previewIndex);const line=dashboardLyricTimeline()[idx];if(line&&typeof line!=='string'){const offset=typeof lyricsOffset==='function'?Number(lyricsOffset())||0:0;audio.currentTime=Math.max(0,(Number(line.t)||0)+offset);updateDashboardLyricsProgress();}});});
     }
@@ -5868,7 +5892,7 @@
     if(!lyricsData){host.innerHTML='<p>'+escapeHtml(t(track?'Szukam tekstu…':'Choose a track from your library'))+'</p>';host.dataset.activeIndex='';return;}
     const lines=dashboardLyricTimeline();
     if(!lines.length){host.innerHTML='<p>'+escapeHtml(t('Brak tekstu dla tego utworu'))+'</p>';host.dataset.activeIndex='';return;}
-    host.innerHTML=lines.map(function(line,index){const words=dashboardLyricsWordsValid(line);return '<p class="dash-stage-line'+(words?' has-word-timing':'')+'" data-stage-index="'+index+'">'+dashboardLyricsWordMarkup(line,index)+'</p>';}).join('');
+    host.innerHTML=lines.map(function(line,index){const words=dashboardLyricsWordsForLine(line,index);return '<p class="dash-stage-line'+(words?' has-word-timing':'')+'" data-stage-index="'+index+'">'+dashboardLyricsWordMarkup(line,index)+'</p>';}).join('');
     host.dataset.activeIndex='';
     host.querySelectorAll('.dash-stage-line[data-stage-index]').forEach(function(el){el.addEventListener('click',function(){const idx=Number(el.dataset.stageIndex);const line=dashboardLyricTimeline()[idx];if(line&&typeof line!=='string'){const offset=typeof lyricsOffset==='function'?Number(lyricsOffset())||0:0;audio.currentTime=Math.max(0,(Number(line.t)||0)+offset);updateDashboardLyricsProgress();}});});
     updateDashboardLyricsProgress();
@@ -5881,7 +5905,7 @@
       const index=String(active),hasActive=active<0||!!host.querySelector('.dash-stage-line.active[data-stage-index="'+active+'"]');
       if(host.dataset.activeIndex!==index||!hasActive){
         host.dataset.activeIndex=index;
-        host.querySelectorAll('.dash-stage-line').forEach(function(el){const line=dashboardLyricTimeline()[Number(el.dataset.stageIndex)];el.classList.toggle('active',Number(el.dataset.stageIndex)===active);el.classList.toggle('has-word-timing',dashboardLyricsWordsValid(line));});
+        host.querySelectorAll('.dash-stage-line').forEach(function(el){const line=dashboardLyricTimeline()[Number(el.dataset.stageIndex)];el.classList.toggle('active',Number(el.dataset.stageIndex)===active);el.classList.toggle('has-word-timing',!!dashboardLyricsWordsForLine(line,Number(el.dataset.stageIndex)));});
         const current=active>=0?host.querySelector('.dash-stage-line[data-stage-index="'+active+'"]'):null;
         if(current&&document.body.classList.contains('lyrics-focus-mode'))try{current.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}
       }
@@ -5902,14 +5926,14 @@
     });
   }
   let dashboardLyricsWordFrame=0,dashboardLyricsWordLast=0;
-  function dashboardLyricsHaveWordSync(){return !!(lyricsData&&Array.isArray(lyricsData.synced)&&lyricsData.synced.some(dashboardLyricsWordsValid));}
+  function dashboardLyricsHaveWordProgress(){return !!dashboardLyricTimeline().some(function(line,index){return !!dashboardLyricsWordsForLine(line,index);});}
   function dashboardLyricsWordClock(timestamp){
     dashboardLyricsWordFrame=0;
-    if(audio.paused||!dashboardLyricsHaveWordSync())return;
+    if(audio.paused||!dashboardLyricsHaveWordProgress())return;
     if(timestamp-dashboardLyricsWordLast>=33){dashboardLyricsWordLast=timestamp;updateDashboardLyricsWordProgress();}
     dashboardLyricsWordFrame=requestAnimationFrame(dashboardLyricsWordClock);
   }
-  function ensureDashboardLyricsWordClock(){if(!dashboardLyricsWordFrame&&!audio.paused&&dashboardLyricsHaveWordSync())dashboardLyricsWordFrame=requestAnimationFrame(dashboardLyricsWordClock);}
+  function ensureDashboardLyricsWordClock(){if(!dashboardLyricsWordFrame&&!audio.paused&&dashboardLyricsHaveWordProgress())dashboardLyricsWordFrame=requestAnimationFrame(dashboardLyricsWordClock);}
   audio.addEventListener('play',ensureDashboardLyricsWordClock);
   audio.addEventListener('seeked',function(){updateDashboardLyricsWordProgress();ensureDashboardLyricsWordClock();});
   let lyricsToolbarTimer=0;
@@ -6013,6 +6037,7 @@
   const dashNowFav=document.getElementById('dashNowFav');
   if(dashNowFav)dashNowFav.addEventListener('click',function(){const track=currentIndex>-1?tracks[currentIndex]:null;if(track&&!activeOnlineTrack){toggleFav(track.id);syncDashboardNowPlaying();}});
   audio.addEventListener('timeupdate',function(){renderDashboardLyricsPreview();updateDashboardLyricsProgress();});
+  audio.addEventListener('durationchange',function(){const preview=document.getElementById('dashLyricsPreview');if(preview)preview._lyricsData=null;renderDashboardLyricsPreview();if(document.body.classList.contains('lyrics-focus-mode'))renderDashboardLyricsStage();ensureDashboardLyricsWordClock();});
 
   function orderedTrackIdx(filter){
     const idx = [];

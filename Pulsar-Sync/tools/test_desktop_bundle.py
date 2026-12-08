@@ -97,6 +97,11 @@ def audit(platform: str, archive: Path) -> None:
           and "updateDashboardLyricsWordProgress()" in html
           and ".dash-lyric-word.sung" in html,
           "requestAnimationFrame timing plus per-word fill style")
+    check(f"[{platform}] line-only lyrics get estimated word timing",
+          "function dashboardLyricsWordsForLine(line,lineIndex)" in html
+          and "const untilNext=nextLine" in html
+          and "weights[index]/total" in html,
+          "word timings span the verse interval, weighted by token length")
     check(f"[{platform}] bundled sticky header does not expose scrolled content",
           "background:linear-gradient(rgba(14,20,29,.98),rgba(14,20,29,.96))" in html,
           "opaque sticky header background")

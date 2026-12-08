@@ -91,6 +91,27 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: unsynced plain lyrics get a duration-based progress highlight instead of remaining unhighlighted`);
   assert.match(html, /function dashboardLyricsWordsValid\(line\)[\s\S]*?line\.words/,
     `${platform}: word-timed lyric lines are detected instead of treated as one indivisible line`);
+  assert.match(html, /function dashboardLyricsWordsForLine\(line,lineIndex\)[\s\S]*?const untilNext=nextLine[\s\S]*?const parts=lyricsLineText\(line\)\.match\([\s\S]*?weights\[index\]\/total/,
+    `${platform}: lines without word sync are split into proportional word timings across their verse duration`);
+  assert.match(html, /audio\.addEventListener\('durationchange',[^\n]*renderDashboardLyricsPreview\(\)/,
+    `${platform}: unsynced lyrics gain word timings when media duration becomes available`);
+  const estimateHelper = html.match(/  function dashboardLyricsWordsForLine\(line,lineIndex\)\{[\s\S]*?\n  \}/);
+  assert.ok(estimateHelper, `${platform}: word timing estimation helper is extractable`);
+  const estimateWordLine = new Function('dashboardLyricsWordsValid', 'dashboardLyricTimeline', 'lyricsLineText', 'audio', 'tracks', 'currentIndex', 'activeOnlineTrack', 'lyricsOffset',
+    `${estimateHelper[0]}; return dashboardLyricsWordsForLine;`)(
+      () => false,
+      () => [{ t: 2, txt: 'I love you' }, { t: 6, txt: 'so much' }],
+      line => line.txt,
+      { duration: 12 }, [], -1, null, () => 0
+    );
+  const estimateWords = estimateWordLine({ t: 2, txt: 'I love you' }, 0);
+  assert.deepEqual(estimateWords.map(word => word.txt), ['I ', 'love ', 'you'],
+    `${platform}: estimated spans preserve word order and spacing`);
+  assert.deepEqual(estimateWords.map(word => Math.round(word.d * 100) / 100), [0.5, 2, 1.5],
+    `${platform}: estimated word fills are weighted and fit the four-second verse interval`);
+  const estimatedLastLine = estimateWordLine({ t: 6, txt: 'so much' }, 1);
+  assert.deepEqual(estimatedLastLine.map(word => Math.round(word.d * 100) / 100), [2, 4],
+    `${platform}: the final unsynced verse spreads its words through the remaining media duration`);
   assert.match(html, /dash-preview-line.*?dashboardLyricsWordMarkup\(line,index\)/,
     `${platform}: right-rail lyrics render individual timestamped word spans`);
   assert.match(html, /dash-stage-line.*?dashboardLyricsWordMarkup\(line,index\)/,
