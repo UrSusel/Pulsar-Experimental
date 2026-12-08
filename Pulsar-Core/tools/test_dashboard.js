@@ -9,7 +9,7 @@ for (const platform of ['Linux', 'Windows']) {
   const html = fs.readFileSync(path.join(__dirname, '..', platform, 'resources', 'index.html'), 'utf8');
   assert.match(html, /document\.body\.classList\.add\('dashboard-shell'\)/,
     `${platform}: the dashboard is the default desktop shell`);
-  for (const id of ['homeDashboard', 'dashSidebar', 'dashSidebarPlaylists', 'dashSearch', 'dashFeaturePlay', 'dashRecentGrid', 'dashAlbumGrid', 'dashCenterPage', 'dashCenterList', 'dashboardNowPlaying', 'dashLyricsPreview', 'dashLyricsStage']) {
+  for (const id of ['homeDashboard', 'dashSidebar', 'dashSidebarPlaylists', 'dashSearch', 'dashFeaturePlay', 'dashRecentGrid', 'dashAlbumGrid', 'dashCenterPage', 'dashCenterList', 'dashboardNowPlaying', 'dashLyricsPreview', 'dashLyricsStage', 'dashStageCover', 'dashLyricsStageLines']) {
     assert.match(html, new RegExp(`id="${id}"`), `${platform}: dashboard includes ${id}`);
   }
   const library = html.match(/function renderLibrary\(\)\{([\s\S]*?)\n  \}\n[\s\S]*?function renderDashboard\(/);
@@ -50,6 +50,24 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: the dashboard lyrics button opens and closes the dedicated center view`);
   assert.match(html, /body\.lyrics-focus-mode \.dash-lyrics-stage \{ display:flex !important; \}/,
     `${platform}: focused lyrics replace the dashboard with the centered lyrics stage`);
+  assert.match(html, /id="lyricsBtn"[\s\S]*?setDashboardLyricsFocus\(!document\.body\.classList\.contains\('lyrics-focus-mode'\)\)/,
+    `${platform}: the microphone lyrics control opens the center stage instead of toggling the legacy lyrics pane`);
+  assert.match(html, /\.dash-lyrics-preview[^}]*overflow:auto/,
+    `${platform}: the right-side lyrics preview can scroll through the full song`);
+  assert.match(html, /\.dash-preview-line\.active[^}]*color:#fff/,
+    `${platform}: the current sung line is highlighted in the right-side lyrics preview`);
+  assert.match(html, /function dashboardLyricTimeline\(\)[\s\S]*?estimated:true/,
+    `${platform}: unsynced plain lyrics get a duration-based progress highlight instead of remaining unhighlighted`);
+  assert.match(html, /host\.dataset\.activeIndex='';[\s\S]*?updateDashboardLyricsProgress\(\)/,
+    `${platform}: rebuilding the lyrics view resets its active line before repainting progress`);
+  assert.match(html, /\.dash-stage-layout \{ position:relative;z-index:1;display:grid;grid-template-columns:minmax\(260px/,
+    `${platform}: focused lyrics use the reference artwork-left, lyrics-right composition`);
+  assert.match(html, /<div class="dash-now-track"><div class="dash-now-art-wrap">[\s\S]*?<div class="dash-now-meta">/,
+    `${platform}: the playing track title and artist stay adjacent to their cover art`);
+  assert.match(html, /lyrics-toolbar-idle \.dash-stage-toolbar \{ opacity:0;pointer-events:none/,
+    `${platform}: focused lyrics controls auto-hide when the pointer is idle`);
+  assert.match(html, /dashSettingsBtn\.addEventListener\('click',function\(event\)\{event\.stopPropagation\(\);settingsBtn\.click\(\);\}\)/,
+    `${platform}: settings opener prevents the outside-click handler from immediately dismissing the settings panel`);
   assert.match(html, /\.dash-sidebar\s*\{[^}]*backdrop-filter:blur\(/,
     `${platform}: the playlist rail uses translucent glass styling`);
   assert.match(html, /::-webkit-scrollbar-track[^}]*background:transparent/,
