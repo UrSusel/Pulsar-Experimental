@@ -2219,6 +2219,7 @@
   body.dashboard-shell.fullscreen-mode .player { inset:0; }
   body.dashboard-shell.fullscreen-mode .library-panel { display:none; }
   body.dashboard-shell .bb-right #settingsBtn { display:none; }
+  body.retro-mode:not([data-retro-layout="compact"]) .bb-right > #settingsBtn { display:grid !important; }
   body.dashboard-shell .dashboard-nowplaying { color:#f4f7fb; }
   @media (max-width:1200px) {
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) { --dash-now:260px;--dash-rail:270px; }
