@@ -89,6 +89,18 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: the current sung line is highlighted in the right-side lyrics preview`);
   assert.match(html, /function dashboardLyricTimeline\(\)[\s\S]*?estimated:true/,
     `${platform}: unsynced plain lyrics get a duration-based progress highlight instead of remaining unhighlighted`);
+  assert.match(html, /function dashboardLyricsWordsValid\(line\)[\s\S]*?line\.words/,
+    `${platform}: word-timed lyric lines are detected instead of treated as one indivisible line`);
+  assert.match(html, /dash-preview-line.*?dashboardLyricsWordMarkup\(line,index\)/,
+    `${platform}: right-rail lyrics render individual timestamped word spans`);
+  assert.match(html, /dash-stage-line.*?dashboardLyricsWordMarkup\(line,index\)/,
+    `${platform}: fullscreen lyrics render individual timestamped word spans`);
+  assert.match(html, /function updateDashboardLyricsWordProgress\(\)[\s\S]*?--word-progress/,
+    `${platform}: right-rail and fullscreen words progressively fill from left to right`);
+  assert.match(html, /function dashboardLyricsWordClock\(timestamp\)[\s\S]*?requestAnimationFrame\(dashboardLyricsWordClock\)/,
+    `${platform}: word highlighting advances smoothly between audio timeupdate events`);
+  assert.match(html, /\.dash-lyric-word\.sung \{[^}]*linear-gradient\(90deg/,
+    `${platform}: word-level highlight uses a per-word left-to-right fill`);
   assert.match(html, /host\.dataset\.activeIndex='';[\s\S]*?updateDashboardLyricsProgress\(\)/,
     `${platform}: rebuilding the lyrics view resets its active line before repainting progress`);
   assert.match(html, /\.dash-stage-layout \{ position:relative;z-index:1;display:grid;grid-template-columns:minmax\(260px/,

@@ -88,6 +88,15 @@ def audit(platform: str, archive: Path) -> None:
           "rgba(18,25,36,.68),rgba(10,14,21,.64)" in html
           and "rgba(18,26,37,.66),rgba(8,14,22,.64)" in html,
           "center and now-playing surfaces are transparent")
+    check(f"[{platform}] word-timed lyrics render in both dashboard surfaces",
+          html.count("dashboardLyricsWordMarkup(line,index)") >= 2
+          and "function dashboardLyricsWordsValid(line)" in html,
+          "word spans in right rail and fullscreen stage")
+    check(f"[{platform}] word highlighting advances smoothly in both surfaces",
+          "function dashboardLyricsWordClock(timestamp)" in html
+          and "updateDashboardLyricsWordProgress()" in html
+          and ".dash-lyric-word.sung" in html,
+          "requestAnimationFrame timing plus per-word fill style")
     check(f"[{platform}] bundled sticky header does not expose scrolled content",
           "background:linear-gradient(rgba(14,20,29,.98),rgba(14,20,29,.96))" in html,
           "opaque sticky header background")
