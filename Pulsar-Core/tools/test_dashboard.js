@@ -26,6 +26,12 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: rendering keeps the now-playing rail current`);
   assert.match(html, /dashboardEl\.addEventListener\('click'/,
     `${platform}: dashboard track and album cards are interactive`);
+  assert.match(html, /\.dash-center-track \{ display:grid;grid-template-columns:28px 42px minmax\(0,1fr\) auto;align-items:center/,
+    `${platform}: playlist-track rows place artwork and metadata together on the left, with an explicit trailing duration`);
+  assert.match(html, /\.dash-center-track img \{ display:block;align-self:center;width:42px;height:42px;margin:0/,
+    `${platform}: playlist artwork is vertically centered in every row`);
+  assert.match(html, /\.dash-center-track \{ grid-template-columns:24px 36px minmax\(0,1fr\) auto;min-height:54px/,
+    `${platform}: the compact playlist rows keep the same left-aligned artwork and text`);
   assert.match(html, /dashSearchEl\.addEventListener\('input'/,
     `${platform}: dashboard search opens and filters the library`);
   const loadTrack = html.match(/async function loadTrack\(index, opts\)\{([\s\S]*?)\n  function nextTrack/);

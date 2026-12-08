@@ -2083,9 +2083,9 @@
   .dash-center-actions { display:flex;align-items:center;gap:8px; }
   .dash-center-actions button { min-height:35px;padding:0 12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.07);color:#eef6ff;cursor:pointer; }
   .dash-center-list { display:grid;gap:6px; }
-  .dash-center-track { display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:8px 12px;border:1px solid transparent;border-radius:11px;background:rgba(255,255,255,.025);color:#f5f7fb;text-align:left;cursor:pointer; }
+  .dash-center-track { display:grid;grid-template-columns:28px 42px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 12px;border:1px solid transparent;border-radius:11px;background:rgba(255,255,255,.025);color:#f5f7fb;text-align:left;cursor:pointer; }
   .dash-center-track:hover { border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.075); }
-  .dash-center-track img { width:42px;height:42px;object-fit:cover;border-radius:8px; }
+  .dash-center-track img { display:block;align-self:center;width:42px;height:42px;margin:0;object-fit:cover;border-radius:8px; }
   .dash-center-track strong,.dash-center-track small { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
   .dash-center-track strong { font-size:12px; }
   .dash-center-track small { margin-top:4px;color:rgba(237,243,253,.52);font-size:10px; }
@@ -2243,7 +2243,7 @@
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-menu-btn { display:grid;place-items:center; }
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-brand { display:none; }
     .dash-center-page { padding:16px 14px 25px; }
-    .dash-center-track { grid-template-columns:38px minmax(0,1fr) auto;padding:7px;gap:8px; }
+    .dash-center-track { grid-template-columns:24px 36px minmax(0,1fr) auto;min-height:54px;padding:7px;gap:8px; }
     .dash-center-track img { width:36px;height:36px; }
     .dash-stage-lines { width:100%; }
     .dash-stage-toolbar { top:12px; }
