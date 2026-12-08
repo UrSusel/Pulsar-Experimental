@@ -152,6 +152,10 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: the dashboard scrolls within the player viewport`);
   assert.match(html, /body\.dashboard-shell\.fullscreen-mode \.home-dashboard \{ display:none !important; \}/,
     `${platform}: fullscreen hides the dashboard view`);
+  assert.match(html, /html:fullscreen,html:fullscreen body,body\.fullscreen-mode \{ scrollbar-width:none/,
+    `${platform}: fullscreen hides browser scrollbars that appear as white viewport edges`);
+  assert.match(html, /body\.fullscreen-mode::-webkit-scrollbar \{ display:none;width:0;height:0;background:transparent; \}/,
+    `${platform}: fullscreen hides WebKit horizontal and vertical scrollbar tracks`);
   assert.match(html, /id="dashFullscreenBtn"[\s\S]*?id="dashQueueBtn"[\s\S]*?id="dashSettingsBtn"/,
     `${platform}: fullscreen, queue and settings controls sit together in the now-playing header`);
   assert.match(html, /if \(currentIndex < 0\) loadTrack\(newestTrackIndex\(tracks\), \{ autoplay: false \}\)/,

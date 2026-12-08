@@ -102,6 +102,10 @@ def audit(platform: str, archive: Path) -> None:
           and "const untilNext=nextLine" in html
           and "weights[index]/total" in html,
           "word timings span the verse interval, weighted by token length")
+    check(f"[{platform}] fullscreen has no white scrollbar edges",
+          "html:fullscreen,html:fullscreen body,body.fullscreen-mode { scrollbar-width:none" in html
+          and "body.fullscreen-mode::-webkit-scrollbar { display:none;width:0;height:0;background:transparent; }" in html,
+          "vertical and horizontal native scrollbars hidden in fullscreen")
     check(f"[{platform}] bundled sticky header does not expose scrolled content",
           "background:linear-gradient(rgba(14,20,29,.98),rgba(14,20,29,.96))" in html,
           "opaque sticky header background")
