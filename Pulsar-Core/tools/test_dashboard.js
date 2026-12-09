@@ -38,8 +38,27 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: the unused Browse genre section is removed from Web`);
   assert.match(html, /library-panel\.discovery-mode \.net-providers \{ display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/,
     `${platform}: Web provider filters fit the narrow discovery panel without clipping`);
-  assert.match(html, /body\.dashboard-shell:not\(\.retro-mode\) \.player > \.track-title \{\s*width:min\(92vw,1440px\);max-width:92vw;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;white-space:normal/,
+  assert.match(html, /body\.dashboard-shell:not\(\.retro-mode\) \.cover-display-stack > \.track-title \{\s*width:min\(92vw,1440px\);max-width:92vw;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;white-space:normal/,
     `${platform}: long current-track titles wrap across the viewport instead of truncating at the artwork width`);
+  assert.match(html, /body\.fullscreen-mode:not\(\.retro-mode\) \.cover-display-stack > \.track-title \{\s*width:var\(--fullscreen-art-size\);max-width:var\(--fullscreen-art-size\);overflow:hidden;overflow-wrap:normal;text-overflow:ellipsis;white-space:nowrap/,
+    `${platform}: fullscreen track title uses the cover-aligned single-line style shown in the reference`);
+  assert.match(html, /class="dash-sidebar-brand"><img class="dash-brand-mark" src="icons\/appIcon\.png" alt=""><span>Pulsar<\/span>/,
+    `${platform}: the sidebar uses the official Pulsar app icon`);
+  assert.doesNotMatch(html, /<div class="dash-brand"><span class="dash-brand-mark">/,
+    `${platform}: the duplicate topbar logo is removed`);
+  assert.match(html, /function playlistStatsText\(album\)[\s\S]*?formatPlaylistDuration\(totalSeconds\)/,
+    `${platform}: playlist details include the track count and combined duration`);
+  assert.match(html, /function scanPlaylistDurations\(album\)[\s\S]*?probePlaylistTrackDuration\(track\)/,
+    `${platform}: playlists calculate duration from media metadata when track duration is not cached`);
+  assert.match(html, /albumDetailMeta\.textContent = playlistStatsText\(album\);scanPlaylistDurations\(album\)/,
+    `${platform}: classic playlist details start duration calculation and show its summary`);
+  assert.ok(html.includes("escapeHtml(playlistStatsText(album))+'</small>"),
+    `${platform}: dashboard playlist details also show the combined duration`);
+  const durationFormatter = html.match(/function formatPlaylistDuration\(seconds\)\{[\s\S]*?\n  \}/);
+  assert.ok(durationFormatter, `${platform}: playlist duration formatter is extractable`);
+  const formatDuration = new Function('t', `${durationFormatter[0]}; return formatPlaylistDuration;`)(key => key);
+  assert.equal(formatDuration(21 * 3600 + 10 * 60), '21 godz. 10 min',
+    `${platform}: playlist durations format as hours and minutes`);
   assert.match(html, /\.dash-center-track \{ display:grid;grid-template-columns:minmax\(0,1fr\) auto;align-items:center/,
     `${platform}: track rows reserve a separate actions area without disturbing the song hit target`);
   assert.match(html, /\.dash-center-track-main \{ display:grid;grid-template-columns:28px 42px minmax\(0,1fr\) auto;align-items:center/,
@@ -131,6 +150,12 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: fullscreen microphone toggles lyrics without exiting fullscreen`);
   assert.match(html, /,body\.fullscreen-mode \.dash-stage-toolbar \{ display:flex; \}/,
     `${platform}: fullscreen toolbar remains visible with or without lyrics`);
+  const resetHide = html.match(/function resetHideTimer\(\)\{([\s\S]*?)\n  \}/);
+  assert.ok(resetHide, `${platform}: inactivity controls timer exists`);
+  assert.doesNotMatch(resetHide[1], /bottomBar\.classList\.add\('hidden'\)|classList\.add\('bar-hidden'\)/,
+    `${platform}: the regular playback panel stays visible until fullscreen is activated`);
+  assert.match(html, /if\(on\)resetHideTimer\(\);else showBarPersistent\(\)/,
+    `${platform}: fullscreen exit restores the persistent playback panel`);
   assert.match(html, /body\.fullscreen-mode:not\(\.lyrics-focus-mode\)\.fullscreen-controls-idle \.dash-stage-toolbar \{ opacity:0;pointer-events:none/,
     `${platform}: the no-lyrics fullscreen toolbar auto-hides when playback controls idle`);
   assert.match(html, /body\.fullscreen-mode:not\(\.lyrics-focus-mode\)\.fullscreen-controls-idle \.center-seek-row \{ opacity:0;transform:translateY\(10px\);pointer-events:none; \}/,

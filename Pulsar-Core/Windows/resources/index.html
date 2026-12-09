@@ -369,8 +369,11 @@
     transition: opacity .2s ease, transform 0.5s ease;
     text-shadow: 0 1px 10px rgba(0,0,0,.85);
   }
-  body.dashboard-shell:not(.retro-mode) .player > .track-title {
+  body.dashboard-shell:not(.retro-mode) .cover-display-stack > .track-title {
     width:min(92vw,1440px);max-width:92vw;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;white-space:normal;line-height:1.1;
+  }
+  body.fullscreen-mode:not(.retro-mode) .cover-display-stack > .track-title {
+    width:var(--fullscreen-art-size);max-width:var(--fullscreen-art-size);overflow:hidden;overflow-wrap:normal;text-overflow:ellipsis;white-space:nowrap;line-height:normal;
   }
 
   /* Chip nazwy stylu wizualizacji */
@@ -2248,8 +2251,7 @@
   .home-dashboard { display:none; }
   body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .home-dashboard { display:block; width:100%;height:100%;min-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(235,243,255,.22) transparent; }
   .dash-topbar { position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:15px 24px 12px;background:linear-gradient(rgba(14,20,29,.98),rgba(14,20,29,.96));backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px); }
-  .dash-brand { display:flex;align-items:center;gap:8px;min-width:128px;font-size:14px;font-weight:850;letter-spacing:-.02em; }
-  .dash-brand-mark { display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,#71e0f5,#7776ff 58%,#d65cae);color:#08111b;font-size:17px;box-shadow:0 4px 16px rgba(83,166,255,.27); }
+  .dash-brand-mark { display:block;flex:0 0 27px;width:27px;height:27px;border-radius:9px;object-fit:cover;box-shadow:0 4px 16px rgba(83,166,255,.27); }
   .dash-search-wrap { display:flex;align-items:center;gap:10px;width:min(100%,400px);height:38px;padding:0 13px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(4,8,13,.42);color:rgba(243,247,255,.58); }
   .dash-search-wrap svg { width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round; }
   .dash-search-wrap input { width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:12px; }
@@ -2337,7 +2339,6 @@
     body.dashboard-shell.dash-nav-open:not(.retro-mode):not(.fullscreen-mode) .dash-sidebar { display:flex; }
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-sidebar-brand>button { display:block; }
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-menu-btn { display:grid;place-items:center; }
-    body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-brand { display:none; }
     .dash-center-page { padding:16px 14px 25px; }
     .dash-center-track { grid-template-columns:minmax(0,1fr) auto;min-height:54px;padding:6px;gap:4px; }
     .dash-center-track-main { grid-template-columns:24px 36px minmax(0,1fr) auto;min-height:40px;gap:8px; }
@@ -2350,7 +2351,6 @@
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .player,
     body.dashboard-shell.lib-open:not(.retro-mode):not(.fullscreen-mode) .player { left:8px;right:8px;top:8px;bottom:90px; }
     .dash-topbar { gap:8px;padding:12px 14px 8px; }
-    .dash-brand { min-width:35px; }.dash-brand>span:last-child { display:none; }
     .dash-search-wrap { height:35px; }.dash-top-action { padding:0 8px; }
     .dash-top-action span:last-child { display:none; }
     .dash-content { padding:12px 14px 22px; }
@@ -2385,7 +2385,7 @@
   <div class="vignette"></div>
 
   <aside class="dash-sidebar" id="dashSidebar" aria-label="Nawigacja biblioteki">
-    <div class="dash-sidebar-brand"><span class="dash-brand-mark">✦</span><span>Pulsar</span><button id="dashSidebarClose" type="button" aria-label="Zamknij nawigację">×</button></div>
+    <div class="dash-sidebar-brand"><img class="dash-brand-mark" src="icons/appIcon.png" alt=""><span>Pulsar</span><button id="dashSidebarClose" type="button" aria-label="Zamknij nawigację">×</button></div>
     <nav class="dash-sidebar-nav" aria-label="Widoki biblioteki">
       <button class="dash-nav-item active" id="dashSidebarHome" type="button" data-dash-view="home"><span>⌂</span><span data-i18n="Strona główna">Strona główna</span></button>
       <button class="dash-nav-item" id="dashSidebarTracks" type="button" data-dash-view="tracks"><span>♫</span><span data-i18n="Wszystkie utwory">Wszystkie utwory</span></button>
@@ -2399,7 +2399,6 @@
   <main class="player">
     <section class="home-dashboard" id="homeDashboard" aria-label="Ekran główny Pulsara">
       <header class="dash-topbar">
-        <div class="dash-brand"><span class="dash-brand-mark">✦</span><span>Pulsar</span></div>
         <button class="dash-menu-btn" id="dashMenuBtn" type="button" aria-label="Otwórz playlisty">☰</button>
         <div class="dash-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg><input id="dashSearch" type="search" placeholder="Szukaj w swojej bibliotece" aria-label="Szukaj w swojej bibliotece" autocomplete="off"></div>
         <button class="dash-top-action" id="dashAddBtn" type="button"><span>＋</span><span data-i18n="Dodaj muzykę">Dodaj muzykę</span></button>
@@ -3738,6 +3737,10 @@
     'Brak utworów': { en: 'No tracks found', es: 'No se encontraron canciones' },
     'Odtwórz wszystko': { en: 'Play all', es: 'Reproducir todo' },
     'PLAYLIST': { en: 'PLAYLIST', es: 'LISTA' },
+    'godz.': { en: 'hr', es: 'h' },
+    'min': { en: 'min', es: 'min' },
+    'Obliczanie czasu…': { en: 'Calculating duration…', es: 'Calculando duración…' },
+    'Czas nieznany dla': { en: 'Duration unavailable for', es: 'Duración no disponible para' },
     'Otwórz tekst': { en: 'Open lyrics', es: 'Abrir letras' },
     'Zamknij tekst': { en: 'Close lyrics', es: 'Cerrar letras' },
     'Pełny ekran': { en: 'Fullscreen', es: 'Pantalla completa' },
@@ -5648,6 +5651,74 @@
     return { id: LIKED_ID, name: t('Polubione'), trackIds: ids, createdAt: 0, customCover: true, system: true };
   }
   function albumIndices(album){ return album ? album.trackIds.map(id => tracks.findIndex(t => t.id === id)).filter(i => i > -1) : []; }
+  const playlistDurationCache=new Map(),playlistDurationScans=new Map();
+  function formatPlaylistDuration(seconds){
+    const minutes=Math.round(Math.max(0,Number(seconds)||0)/60),hours=Math.floor(minutes/60),remainder=minutes%60;
+    return hours?hours+' '+t('godz.')+' '+remainder+' '+t('min'):minutes+' '+t('min');
+  }
+  function playlistStatsText(album){
+    const items=albumIndices(album).map(function(index){return tracks[index];}).filter(Boolean);
+    let totalSeconds=0,pending=0,unavailable=0;
+    items.forEach(function(track){
+      const seconds=Number(track.durMs)>0?Number(track.durMs)/1000:(playlistDurationCache.has(track.id)?Number(playlistDurationCache.get(track.id))||0:0);
+      if(seconds>0)totalSeconds+=seconds;
+      else if(!track.file||playlistDurationCache.has(track.id))unavailable++;
+      else pending++;
+    });
+    const parts=[pluralTracks(items.length)];
+    if(pending||playlistDurationScans.has(album.id))parts.push(t('Obliczanie czasu…'));
+    else{
+      parts.push(formatPlaylistDuration(totalSeconds));
+      if(unavailable)parts.push(t('Czas nieznany dla')+' '+unavailable+' '+t('utworów'));
+    }
+    if(album&&album.id===activeAlbumId)parts.push(t('aktualnie odtwarzany'));
+    return parts.join(' · ');
+  }
+  function probePlaylistTrackDuration(track){
+    return new Promise(function(resolve){
+      const media=document.createElement('audio');let url='',settled=false;
+      const timer=setTimeout(function(){finish(0);},10000);
+      function finish(seconds){
+        if(settled)return;settled=true;clearTimeout(timer);
+        media.removeEventListener('loadedmetadata',onMetadata);media.removeEventListener('error',onError);
+        try{media.pause();media.removeAttribute('src');media.load();}catch(e){}
+        if(url)try{URL.revokeObjectURL(url);}catch(e){}
+        resolve(Number.isFinite(seconds)&&seconds>0?seconds:0);
+      }
+      function onMetadata(){finish(Number(media.duration));}
+      function onError(){finish(0);}
+      media.preload='metadata';media.addEventListener('loadedmetadata',onMetadata);media.addEventListener('error',onError);
+      try{url=URL.createObjectURL(track.file);media.src=url;media.load();}catch(e){finish(0);}
+    });
+  }
+  function refreshPlaylistStats(playlistId){
+    const album=playlistId===LIKED_ID?likedAlbum():albumById(playlistId);
+    if(!album)return;
+    if(openAlbumId===playlistId&&albumDetailMeta)albumDetailMeta.textContent=playlistStatsText(album);
+    if(dashboardView==='album'&&dashboardAlbumId===playlistId)renderDashboardCenter();
+  }
+  function scanPlaylistDurations(album){
+    if(!album||playlistDurationScans.has(album.id))return;
+    const pending=albumIndices(album).map(function(index){return tracks[index];}).filter(function(track){
+      return track&&!((Number(track.durMs)||0)>0)&&!playlistDurationCache.has(track.id)&&track.file;
+    });
+    if(!pending.length)return;
+    playlistDurationScans.set(album.id,true);
+    let cursor=0,completed=0;
+    async function worker(){
+      while(cursor<pending.length){
+        const track=pending[cursor++];let seconds=0;
+        try{seconds=await probePlaylistTrackDuration(track);}catch(e){}
+        playlistDurationCache.set(track.id,seconds);
+        if(seconds>0)track.durMs=Math.round(seconds*1000);
+        completed++;
+        if(completed%16===0||completed===pending.length)refreshPlaylistStats(album.id);
+      }
+    }
+    Promise.all(Array.from({length:Math.min(6,pending.length)},worker)).finally(function(){
+      playlistDurationScans.delete(album.id);refreshPlaylistStats(album.id);
+    });
+  }
   function currentAlbum(){ return activeAlbumId ? albumById(activeAlbumId) : null; }
   function currentAlbumName(){ const a = currentAlbum(); return a ? a.name : ''; }
   function coverUrlOf(t){
@@ -5887,7 +5958,8 @@
       entries=albumIndices(album).map(function(index){return {track:tracks[index],index:index};});
       playAll.hidden=false;playAll.disabled=!entries.length;
       const idx=entries.length?entries[0].index:-1,art=album.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);
-      list.innerHTML='<div class="dash-center-album dash-center-album-hero"><img src="'+escapeHtml(art)+'" alt=""><span><strong>'+escapeHtml(album.name||t('Album'))+'</strong><small>'+pluralTracks(entries.length)+'</small></span></div>'+entries.map(function(item,index){return dashboardTrackRow(item,index,album.id);}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Album jest pusty.'))+'</p>';
+      list.innerHTML='<div class="dash-center-album dash-center-album-hero"><img src="'+escapeHtml(art)+'" alt=""><span><strong>'+escapeHtml(album.name||t('Album'))+'</strong><small>'+escapeHtml(playlistStatsText(album))+'</small></span></div>'+entries.map(function(item,index){return dashboardTrackRow(item,index,album.id);}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Album jest pusty.'))+'</p>';
+      scanPlaylistDurations(album);
     }
   }
   function syncDashboardNowPlaying(){
@@ -6387,7 +6459,7 @@
     albumDetailCover.parentElement.classList.toggle('liked-cover', isLiked); // chowa „zmień okładkę”
     albumDetailCover.removeAttribute('title');
     albumDetailName.textContent = album.name;
-    albumDetailMeta.textContent = pluralTracks(albumIndices(album).length) + (album.id === activeAlbumId ? ' • ' + t('aktualnie odtwarzany') : '');
+    albumDetailMeta.textContent = playlistStatsText(album);scanPlaylistDurations(album);
     albumTrackList.innerHTML = '';
     if (!album.trackIds.length){
       const hint = document.createElement('li');
@@ -7116,7 +7188,7 @@
     });
     if (openAlbumId && typeof albumDetailMeta !== 'undefined' && albumDetailMeta){
       const album = openAlbumId === LIKED_ID ? likedAlbum() : albumById(openAlbumId);
-      if (album) albumDetailMeta.textContent = pluralTracks(albumIndices(album).length) + (album.id === activeAlbumId ? ' • ' + t('aktualnie odtwarzany') : '');
+      if (album) albumDetailMeta.textContent = playlistStatsText(album);
     }
   }
 
@@ -11126,6 +11198,7 @@
     else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     if (ambientVisual) ambientVisual.resize();
     updateStyleBtn();
+    if(on)resetHideTimer();else showBarPersistent();
   }
   fullscreenBtn.addEventListener('click', (e) => { e.stopPropagation(); setFullscreen(!document.body.classList.contains('fullscreen-mode')); });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setFullscreen(false); });
@@ -11141,33 +11214,24 @@
   });
 
   const HIDE_DELAY = 2600;
-  let hideTimer = null, fullscreenControlsTimer = null;
-  let barHovered = false;
+  let fullscreenControlsTimer = null;
 
   function showBarPersistent(){
-    clearTimeout(hideTimer);clearTimeout(fullscreenControlsTimer);
+    clearTimeout(fullscreenControlsTimer);
     bottomBar.classList.remove('hidden');
     document.body.classList.remove('bar-hidden','fullscreen-controls-idle');
   }
   function resetHideTimer(){
     bottomBar.classList.remove('hidden');
     document.body.classList.remove('bar-hidden','fullscreen-controls-idle');
-    clearTimeout(hideTimer);clearTimeout(fullscreenControlsTimer);
+    clearTimeout(fullscreenControlsTimer);
     if (document.body.classList.contains('retro-mode')) return;
     if(document.body.classList.contains('fullscreen-mode')&&!document.body.classList.contains('lyrics-focus-mode')){
       fullscreenControlsTimer=setTimeout(function(){
         if(document.body.classList.contains('fullscreen-mode')&&!document.body.classList.contains('lyrics-focus-mode'))document.body.classList.add('fullscreen-controls-idle');
       },HIDE_DELAY);
     }
-    if (!audio.paused && !barHovered && !libraryPanel.classList.contains('open')){
-      hideTimer = setTimeout(() => { 
-        bottomBar.classList.add('hidden'); 
-        document.body.classList.add('bar-hidden');
-      }, HIDE_DELAY);
-    }
   }
-  bottomBar.addEventListener('mouseenter', () => { barHovered = true; clearTimeout(hideTimer); });
-  bottomBar.addEventListener('mouseleave', () => { barHovered = false; resetHideTimer(); });
   ['mousemove','touchstart','keydown','click'].forEach(evt => {
     document.addEventListener(evt, resetHideTimer, { passive:true });
   });

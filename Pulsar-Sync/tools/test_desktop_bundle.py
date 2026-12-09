@@ -109,6 +109,16 @@ def audit(platform: str, archive: Path) -> None:
           and ".dash-stage-controls { position:absolute;top:50%;left:50%;display:flex;align-items:center" in html
           and ".dash-stage-control.play { width:52px;height:52px;background:#fff;color:#101116" in html,
           "icon row, prominent play button, volume and seek controls overlay the artwork")
+    check(f"[{platform}] playlist branding and duration summary",
+          'class="dash-sidebar-brand"><img class="dash-brand-mark" src="icons/appIcon.png" alt=""><span>Pulsar</span>' in html
+          and '<div class="dash-brand"><span class="dash-brand-mark">' not in html
+          and 'function playlistStatsText(album)' in html
+          and 'formatPlaylistDuration(totalSeconds)' in html
+          and 'scanPlaylistDurations(album)' in html
+          and 'body.fullscreen-mode:not(.retro-mode) .cover-display-stack > .track-title' in html
+          and 'if(on)resetHideTimer();else showBarPersistent();' in html
+          and 'function resetHideTimer()' in html,
+          "single official Pulsar logo, playlist track count, and lazily calculated total runtime")
     check(f"[{platform}] dashboard library and playlists have inline management actions",
           'id="dashCenterAddMusic"' in html
           and 'id="dashCenterNewPlaylist"' in html
