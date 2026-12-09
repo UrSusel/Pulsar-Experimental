@@ -60,8 +60,14 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: the lyrics stage uses viewport-based centering instead of content-height centering`);
   assert.match(html, /\.dash-stage-layout \{[^}]*height:auto;max-height:calc\(100vh - 230px\)/,
     `${platform}: lyrics and artwork stay centered as lyrics are loaded or replaced`);
-  assert.match(html, /\.dash-stage-cover \{[^}]*max\(160px,calc\(100vh - 260px\)\)/,
+  assert.match(html, /\.dash-stage-art \{[^}]*max\(160px,calc\(100vh - 260px\)\)/,
     `${platform}: artwork scales down to fit short displays without shifting the layout`);
+  assert.match(html, /\.dash-stage-art \{[^}]*position:relative;[^}]*aspect-ratio:1/,
+    `${platform}: album artwork provides a square positioning context for the transport`);
+  assert.match(html, /\.dash-stage-transport \{ position:absolute;top:50%;left:50%;bottom:auto/,
+    `${platform}: fullscreen playback and seek controls are centered on the artwork`);
+  assert.match(html, /class="dash-stage-art"><img class="dash-stage-cover"[\s\S]*?class="dash-stage-transport" id="dashStageTransport"[\s\S]*?id="dashStageSeek"/,
+    `${platform}: seek and playback controls are nested inside the album-art wrapper`);
   assert.match(html, /body\.lyrics-focus-mode \.player,[\s\S]*?body\.lyrics-focus-mode \.bottombar \{ display:none !important; \}/,
     `${platform}: lyrics focus hides the complete dashboard and legacy player interface`);
   for (const control of ['dashStagePrev', 'dashStagePlay', 'dashStageNext', 'dashStageMic', 'dashStageClose', 'dashStageSeek']) {
