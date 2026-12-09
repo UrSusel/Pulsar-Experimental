@@ -109,6 +109,12 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: fullscreen microphone toggles lyrics without exiting fullscreen`);
   assert.match(html, /,body\.fullscreen-mode \.dash-stage-toolbar \{ display:flex; \}/,
     `${platform}: fullscreen toolbar remains visible with or without lyrics`);
+  assert.match(html, /body\.fullscreen-mode:not\(\.lyrics-focus-mode\)\.fullscreen-controls-idle \.dash-stage-toolbar \{ opacity:0;pointer-events:none/,
+    `${platform}: the no-lyrics fullscreen toolbar auto-hides when playback controls idle`);
+  assert.match(html, /body\.fullscreen-mode:not\(\.lyrics-focus-mode\)\.fullscreen-controls-idle \.center-seek-row \{ opacity:0;transform:translateY\(10px\);pointer-events:none; \}/,
+    `${platform}: the no-lyrics fullscreen seek row auto-hides with the toolbar`);
+  assert.match(html, /fullscreenControlsTimer=setTimeout\(function\(\)[\s\S]*?classList\.add\('fullscreen-controls-idle'\)/,
+    `${platform}: fullscreen controls auto-hide after inactivity even while paused`);
   assert.match(html, /body\.fullscreen-mode \.cover-wrap \{ width:var\(--fullscreen-art-size\);height:var\(--fullscreen-art-size\); \}[\s\S]*?body\.fullscreen-mode \.dash-stage-art \{ width:var\(--fullscreen-art-size\); \}/,
     `${platform}: fullscreen artwork has the same dimensions in both modes`);
   assert.match(html, /body\.fullscreen-mode \.dash-lyrics-stage \{ background:transparent; \}[\s\S]*?body\.fullscreen-mode \.dash-lyrics-stage::before \{ display:none; \}/,

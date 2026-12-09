@@ -318,6 +318,7 @@
     transform: translateY(0);
     pointer-events: auto;
   }
+  body.fullscreen-mode:not(.lyrics-focus-mode).fullscreen-controls-idle .center-seek-row { opacity:0;transform:translateY(10px);pointer-events:none; }
   
   .center-seek-row .time { font-size: 11px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; width: 35px; }
   .center-seek-row .time:first-child { text-align: left; }
@@ -2144,6 +2145,7 @@
   .dash-stage-toolbar button:hover { background:rgba(255,255,255,.11);color:#fff; }
   .dash-stage-toolbar button svg { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
   body.lyrics-focus-mode.lyrics-toolbar-idle .dash-stage-toolbar { opacity:0;pointer-events:none;transform:translate(-50%,-12px); }
+  body.fullscreen-mode:not(.lyrics-focus-mode).fullscreen-controls-idle .dash-stage-toolbar { opacity:0;pointer-events:none;transform:translate(-50%,-12px); }
   .dash-stage-layout { position:relative;z-index:1;display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(30px,7vw,112px);width:min(1320px,100%);height:auto;max-height:calc(100vh - 230px);min-height:0;margin:0;padding:0 20px; }
   .dash-stage-art { position:relative;display:grid;place-items:center;width:var(--fullscreen-art-size,min(100%,min(42vw,540px),max(160px,calc(100vh - 260px))));aspect-ratio:1;overflow:hidden;border-radius:16px;isolation:isolate; }
   .dash-stage-transport { position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .24s; }
@@ -11052,19 +11054,24 @@
   });
 
   const HIDE_DELAY = 2600;
-  let hideTimer = null;
+  let hideTimer = null, fullscreenControlsTimer = null;
   let barHovered = false;
 
   function showBarPersistent(){
-    clearTimeout(hideTimer);
+    clearTimeout(hideTimer);clearTimeout(fullscreenControlsTimer);
     bottomBar.classList.remove('hidden');
-    document.body.classList.remove('bar-hidden');
+    document.body.classList.remove('bar-hidden','fullscreen-controls-idle');
   }
   function resetHideTimer(){
     bottomBar.classList.remove('hidden');
-    document.body.classList.remove('bar-hidden');
-    clearTimeout(hideTimer);
+    document.body.classList.remove('bar-hidden','fullscreen-controls-idle');
+    clearTimeout(hideTimer);clearTimeout(fullscreenControlsTimer);
     if (document.body.classList.contains('retro-mode')) return;
+    if(document.body.classList.contains('fullscreen-mode')&&!document.body.classList.contains('lyrics-focus-mode')){
+      fullscreenControlsTimer=setTimeout(function(){
+        if(document.body.classList.contains('fullscreen-mode')&&!document.body.classList.contains('lyrics-focus-mode'))document.body.classList.add('fullscreen-controls-idle');
+      },HIDE_DELAY);
+    }
     if (!audio.paused && !barHovered && !libraryPanel.classList.contains('open')){
       hideTimer = setTimeout(() => { 
         bottomBar.classList.add('hidden'); 
