@@ -109,6 +109,18 @@ def audit(platform: str, archive: Path) -> None:
           and ".dash-stage-controls { position:absolute;top:50%;left:50%;display:flex;align-items:center" in html
           and ".dash-stage-control.play { width:52px;height:52px;background:#fff;color:#101116" in html,
           "icon row, prominent play button, volume and seek controls overlay the artwork")
+    check(f"[{platform}] dashboard library and playlists have inline management actions",
+          'id="dashCenterAddMusic"' in html
+          and 'id="dashCenterNewPlaylist"' in html
+          and "newPlaylist.hidden=dashboardView!=='playlists'" in html
+          and 'dashCenterAddMusic.addEventListener(\'click\'' in html
+          and 'data-dash-track-action="add-to-playlist"' in html
+          and 'data-dash-track-action="remove-from-playlist"' in html
+          and 'data-dash-track-action="remove-from-library"' in html
+          and 'data-dash-delete-playlist=' in html
+          and 'openCreateAlbumModal([],true)' in html
+          and 'deleteDashboardPlaylist(deletePlaylist.dataset.dashDeletePlaylist)' in html,
+          "create playlists, add/remove tracks, and delete playlists without leaving the dashboard")
     check(f"[{platform}] lyrics toggle keeps fullscreen player shell consistent",
           ",body.fullscreen-mode .dash-stage-toolbar { display:flex; }" in html
           and "body.fullscreen-mode .cover-wrap { width:var(--fullscreen-art-size);height:var(--fullscreen-art-size); }" in html

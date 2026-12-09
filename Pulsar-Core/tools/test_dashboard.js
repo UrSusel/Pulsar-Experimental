@@ -38,12 +38,34 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: the unused Browse genre section is removed from Web`);
   assert.match(html, /library-panel\.discovery-mode \.net-providers \{ display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/,
     `${platform}: Web provider filters fit the narrow discovery panel without clipping`);
-  assert.match(html, /\.dash-center-track \{ display:grid;grid-template-columns:28px 42px minmax\(0,1fr\) auto;align-items:center/,
-    `${platform}: playlist-track rows place artwork and metadata together on the left, with an explicit trailing duration`);
+  assert.match(html, /body\.dashboard-shell:not\(\.retro-mode\) \.player > \.track-title \{\s*width:min\(92vw,1440px\);max-width:92vw;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;white-space:normal/,
+    `${platform}: long current-track titles wrap across the viewport instead of truncating at the artwork width`);
+  assert.match(html, /\.dash-center-track \{ display:grid;grid-template-columns:minmax\(0,1fr\) auto;align-items:center/,
+    `${platform}: track rows reserve a separate actions area without disturbing the song hit target`);
+  assert.match(html, /\.dash-center-track-main \{ display:grid;grid-template-columns:28px 42px minmax\(0,1fr\) auto;align-items:center/,
+    `${platform}: track artwork and metadata remain left-aligned with duration at the trailing edge`);
   assert.match(html, /\.dash-center-track img \{ display:block;align-self:center;width:42px;height:42px;margin:0/,
     `${platform}: playlist artwork is vertically centered in every row`);
-  assert.match(html, /\.dash-center-track \{ grid-template-columns:24px 36px minmax\(0,1fr\) auto;min-height:54px/,
-    `${platform}: the compact playlist rows keep the same left-aligned artwork and text`);
+  assert.match(html, /\.dash-center-track-main \{ grid-template-columns:24px 36px minmax\(0,1fr\) auto;min-height:40px/,
+    `${platform}: compact track rows keep artwork and text aligned while exposing actions`);
+  assert.match(html, /id="dashCenterAddMusic"[\s\S]*?addMusic.hidden=dashboardView!=='tracks'/,
+    `${platform}: the all-tracks view exposes an add-music/import action`);
+  assert.match(html, /dashCenterAddMusic\.addEventListener\('click',[^\n]*addMusicBtn\.click\(\)/,
+    `${platform}: the all-tracks add-music action invokes the existing importer`);
+  assert.match(html, /id="dashCenterNewPlaylist"[\s\S]*?newPlaylist.hidden=dashboardView!=='playlists'/,
+    `${platform}: the playlists view exposes a create-playlist action`);
+  assert.match(html, /dashCenterNewPlaylist\.addEventListener\('click',[^\n]*openCreateAlbumModal\(\[\],true\)/,
+    `${platform}: the playlist-creation button opens the create flow and allows an empty playlist`);
+  assert.match(html, /deleteDashboardPlaylist\(deletePlaylist\.dataset\.dashDeletePlaylist\)/,
+    `${platform}: playlist deletion uses a playlist-specific confirmation and keeps its tracks in the library`);
+  assert.match(html, /data-dash-track-action="add-to-playlist"[\s\S]*?data-dash-track-action="remove-from-library"/,
+    `${platform}: all-tracks rows offer add-to-playlist and remove-from-library actions`);
+  assert.match(html, /data-dash-track-action="remove-from-playlist"/,
+    `${platform}: playlist rows can remove a track from the current playlist`);
+  assert.match(html, /data-dash-delete-playlist=/,
+    `${platform}: user playlists can be deleted from the playlist overview`);
+  assert.match(html, /openAddToAlbumModal\(\[trackId\]\)[\s\S]*?removeTracks\(\[trackId\],true\)/,
+    `${platform}: dashboard actions invoke existing playlist-add and library-remove workflows`);
   assert.match(html, /dashSearchEl\.addEventListener\('input'/,
     `${platform}: dashboard search opens and filters the library`);
   const loadTrack = html.match(/async function loadTrack\(index, opts\)\{([\s\S]*?)\n  function nextTrack/);

@@ -369,6 +369,9 @@
     transition: opacity .2s ease, transform 0.5s ease;
     text-shadow: 0 1px 10px rgba(0,0,0,.85);
   }
+  body.dashboard-shell:not(.retro-mode) .player > .track-title {
+    width:min(92vw,1440px);max-width:92vw;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;white-space:normal;line-height:1.1;
+  }
 
   /* Chip nazwy stylu wizualizacji */
   .style-toast {
@@ -2125,15 +2128,23 @@
   .dash-center-actions { display:flex;align-items:center;gap:8px; }
   .dash-center-actions button { min-height:35px;padding:0 12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.07);color:#eef6ff;cursor:pointer; }
   .dash-center-list { display:grid;gap:6px; }
-  .dash-center-track { display:grid;grid-template-columns:28px 42px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 12px;border:1px solid transparent;border-radius:11px;background:rgba(255,255,255,.025);color:#f5f7fb;text-align:left;cursor:pointer; }
-  .dash-center-track:hover { border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.075); }
+  .dash-center-track { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:60px;padding:7px 10px;border:1px solid rgba(255,255,255,.035);border-radius:11px;background:rgba(255,255,255,.035);color:#f5f7fb;transition:background .16s,border-color .16s; }
+  .dash-center-track:hover,.dash-center-track:focus-within { border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.075); }
+  .dash-center-track-main { display:grid;grid-template-columns:28px 42px minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;width:100%;min-height:44px;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer; }
   .dash-center-track img { display:block;align-self:center;width:42px;height:42px;margin:0;object-fit:cover;border-radius:8px; }
   .dash-center-track strong,.dash-center-track small { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
   .dash-center-track strong { font-size:12px; }
   .dash-center-track small { margin-top:4px;color:rgba(237,243,253,.52);font-size:10px; }
   .dash-center-track .dash-track-number { color:rgba(237,243,253,.42);font-size:10px; }
-  .dash-center-album { display:flex;align-items:center;gap:13px;width:100%;padding:10px;border:1px solid rgba(255,255,255,.055);border-radius:12px;background:rgba(255,255,255,.035);color:#f5f7fb;text-align:left;cursor:pointer; }
+  .dash-track-actions { display:flex;align-items:center;gap:5px; }
+  .dash-track-action { display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.055);color:rgba(240,246,255,.72);font-size:16px;line-height:1;cursor:pointer; }
+  .dash-track-action:hover { border-color:rgba(157,218,255,.28);background:rgba(120,185,255,.14);color:#fff; }
+  .dash-track-action.danger:hover { border-color:rgba(255,120,145,.32);background:rgba(255,90,115,.14);color:#ffb8c5; }
+  .dash-center-album-wrap { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px; }
+  .dash-center-album { display:flex;align-items:center;gap:13px;width:100%;min-width:0;padding:10px;border:1px solid rgba(255,255,255,.055);border-radius:12px;background:rgba(255,255,255,.035);color:#f5f7fb;text-align:left;cursor:pointer; }
   .dash-center-album:hover { background:rgba(255,255,255,.08); }
+  .dash-center-album-wrap .dash-track-action { width:34px;height:34px; }
+  .dash-center-new-playlist { margin-right:auto; }
   .dash-center-album img { width:60px;height:60px;object-fit:cover;border-radius:9px; }
   .dash-center-album strong,.dash-center-album small { display:block; }
   .dash-center-album small { margin-top:5px;color:rgba(237,243,253,.53);font-size:10px; }
@@ -2324,8 +2335,11 @@
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-menu-btn { display:grid;place-items:center; }
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .dash-brand { display:none; }
     .dash-center-page { padding:16px 14px 25px; }
-    .dash-center-track { grid-template-columns:24px 36px minmax(0,1fr) auto;min-height:54px;padding:7px;gap:8px; }
+    .dash-center-track { grid-template-columns:minmax(0,1fr) auto;min-height:54px;padding:6px;gap:4px; }
+    .dash-center-track-main { grid-template-columns:24px 36px minmax(0,1fr) auto;min-height:40px;gap:8px; }
     .dash-center-track img { width:36px;height:36px; }
+    .dash-track-actions { gap:3px; }
+    .dash-track-action { width:27px;height:27px;border-radius:8px; }
     .dash-stage-lines { width:100%; }
     .dash-stage-toolbar { top:12px; }
     body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel { left:8px;top:8px;bottom:90px;width:min(330px,calc(100vw - 16px)); }
@@ -2403,7 +2417,7 @@
         <footer class="dash-footer"><span>PULSAR · MADE FOR YOUR MUSIC</span><span id="dashFooterTrackCount"></span></footer>
       </div>
       <section class="dash-center-page" id="dashCenterPage" hidden>
-        <header class="dash-center-head"><div><p class="dash-section-kicker" id="dashCenterEyebrow">YOUR LIBRARY</p><h1 id="dashCenterTitle">Your music</h1></div><div class="dash-center-actions"><button id="dashCenterBack" type="button" aria-label="Wróć">←</button><button id="dashCenterPlayAll" type="button" data-i18n="Odtwórz wszystko">Odtwórz wszystko</button></div></header>
+        <header class="dash-center-head"><div><p class="dash-section-kicker" id="dashCenterEyebrow">YOUR LIBRARY</p><h1 id="dashCenterTitle">Your music</h1></div><div class="dash-center-actions"><button class="dash-center-add-music" id="dashCenterAddMusic" type="button" hidden>＋ <span data-i18n="Add music">Add music</span></button><button class="dash-center-new-playlist" id="dashCenterNewPlaylist" type="button" hidden>＋ <span data-i18n="Nowa playlista">Nowa playlista</span></button><button id="dashCenterBack" type="button" aria-label="Wróć">←</button><button id="dashCenterPlayAll" type="button" data-i18n="Odtwórz wszystko">Odtwórz wszystko</button></div></header>
         <div class="dash-center-list" id="dashCenterList"></div>
       </section>
     </section>
@@ -3710,6 +3724,14 @@
     'Playlisty': { en: 'Playlists', es: 'Listas de reproducción' },
     'TWOJE PLAYLISTY': { en: 'YOUR PLAYLISTS', es: 'TUS LISTAS' },
     'Nowa playlista': { en: 'New playlist', es: 'Nueva lista' },
+    'Dodaj do playlisty': { en: 'Add to playlist', es: 'Añadir a la lista' },
+    'Usuń z playlisty': { en: 'Remove from playlist', es: 'Eliminar de la lista' },
+    'Usuń playlistę': { en: 'Delete playlist', es: 'Eliminar lista' },
+    'Usunąć playlistę „': { en: 'Delete playlist “', es: '¿Eliminar la lista «' },
+    '? Utwory pozostaną w bibliotece.': { en: '? Tracks will remain in your library.', es: '? Las canciones permanecerán en tu biblioteca.' },
+    'Usunięto playlistę': { en: 'Playlist deleted', es: 'Lista eliminada' },
+    'Usunąć utwór z tej playlisty?': { en: 'Remove this track from the playlist?', es: '¿Eliminar esta canción de la lista?' },
+    'Usunięto z playlisty': { en: 'Removed from playlist', es: 'Eliminada de la lista' },
     'Brak playlist': { en: 'No playlists yet', es: 'Aún no hay listas' },
     'Brak utworów': { en: 'No tracks found', es: 'No se encontraron canciones' },
     'Odtwórz wszystko': { en: 'Play all', es: 'Reproducir todo' },
@@ -5801,14 +5823,48 @@
     }).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Brak playlist'))+'</p>';
     document.querySelectorAll('.dash-nav-item[data-dash-view]').forEach(function(button){button.classList.toggle('active',button.dataset.dashView===dashboardView||button.dataset.dashView==='playlists'&&dashboardView==='album');});
   }
+  function dashboardTrackRow(item,index,playlistId){
+    const track=item.track,id=escapeHtml(track.id),title=escapeHtml(track.title||t('Bez tytułu'));
+    const inPlaylist=!!playlistId;
+    const actions='<div class="dash-track-actions">'+
+      '<button class="dash-track-action" type="button" data-dash-track-action="add-to-playlist" data-track-id="'+id+'" title="'+escapeHtml(t('Dodaj do playlisty'))+'" aria-label="'+escapeHtml(t('Dodaj do playlisty')+' — '+(track.title||''))+'">＋</button>'+
+      (inPlaylist?'<button class="dash-track-action danger" type="button" data-dash-track-action="remove-from-playlist" data-track-id="'+id+'" title="'+escapeHtml(t('Usuń z playlisty'))+'" aria-label="'+escapeHtml(t('Usuń z playlisty')+' — '+(track.title||''))+'">−</button>':'')+
+      '<button class="dash-track-action danger" type="button" data-dash-track-action="remove-from-library" data-track-id="'+id+'" title="'+escapeHtml(t('Usuń z biblioteki'))+'" aria-label="'+escapeHtml(t('Usuń z biblioteki')+' — '+(track.title||''))+'">×</button></div>';
+    return '<div class="dash-center-track"><button class="dash-center-track-main" type="button" data-track-index="'+item.index+'"><span class="dash-track-number">'+(index+1)+'</span><img src="'+escapeHtml(coverUrlOf(track))+'" alt=""><span><strong>'+title+'</strong><small>'+escapeHtml(txArtist(track.artist||''))+'</small></span><span class="dash-center-duration">'+escapeHtml(track.duration||'')+'</span></button>'+actions+'</div>';
+  }
+  async function removeTrackFromDashboardPlaylist(trackId){
+    const album=dashboardAlbumId===LIKED_ID?likedAlbum():albumById(dashboardAlbumId);
+    if(!album||!tracks.some(function(track){return track.id===trackId;}))return;
+    if(album.id===LIKED_ID){toggleFav(trackId);return;}
+    const track=tracks.find(function(item){return item.id===trackId;});
+    if(!track||!album.trackIds.includes(trackId))return;
+    if(!window.confirm(t('Usunąć utwór z tej playlisty?')))return;
+    album.trackIds=album.trackIds.filter(function(id){return id!==trackId;});
+    if(!album.customCover){try{const cover=await buildAlbumCover(album.trackIds);if(cover)album.coverBlob=cover;}catch(e){}}
+    await persistAlbum(album);
+    renderLibrary();refreshAlbumMenu();showToast(t('Usunięto z playlisty'));
+  }
+  async function deleteDashboardPlaylist(playlistId){
+    const album=albumById(playlistId);
+    if(!album||album.id===LIKED_ID)return;
+    if(!window.confirm(t('Usunąć playlistę „')+album.name+t('? Utwory pozostaną w bibliotece.')))return;
+    try{await dbDelete('playlists',album.id);}catch(e){}
+    albums=albums.filter(function(item){return item.id!==album.id;});
+    if(activeAlbumId===album.id){activeAlbumId=null;saveActiveAlbum();rebuildQueue();}
+    if(dashboardView==='album'&&dashboardAlbumId===album.id)setDashboardView('playlists');
+    else renderLibrary();
+    refreshAlbumMenu();showToast(t('Usunięto playlistę'));
+  }
   function renderDashboardCenter(){
     const home=document.getElementById('dashHomeContent'),page=document.getElementById('dashCenterPage'),list=document.getElementById('dashCenterList');
-    const title=document.getElementById('dashCenterTitle'),eyebrow=document.getElementById('dashCenterEyebrow'),playAll=document.getElementById('dashCenterPlayAll');
+    const title=document.getElementById('dashCenterTitle'),eyebrow=document.getElementById('dashCenterEyebrow'),playAll=document.getElementById('dashCenterPlayAll'),newPlaylist=document.getElementById('dashCenterNewPlaylist'),addMusic=document.getElementById('dashCenterAddMusic');
     if(!home||!page||!list)return;
     const showHome=dashboardView==='home';
     home.hidden=!showHome;
     page.hidden=showHome;
     if(showHome)return;
+    if(newPlaylist)newPlaylist.hidden=dashboardView!=='playlists';
+    if(addMusic)addMusic.hidden=dashboardView!=='tracks';
     list.innerHTML='';
     let entries=[];
     let album=null;
@@ -5817,11 +5873,11 @@
       const filter=String(dashboardFilter||'').trim().toLowerCase();
       entries=recentTrackEntries().filter(function(item){const track=item.track;const hay=((track.title||'')+' '+(track.artist||'')+' '+(track.album||'')+' '+(track.folder||'')).toLowerCase();return !filter||hay.indexOf(filter)!==-1;});
       playAll.hidden=false;playAll.disabled=!entries.length;
-      list.innerHTML=entries.map(function(item,index){return '<button class="dash-center-track" type="button" data-track-index="'+item.index+'"><span class="dash-track-number">'+(index+1)+'</span><img src="'+escapeHtml(coverUrlOf(item.track))+'" alt=""><span><strong>'+escapeHtml(item.track.title||t('Bez tytułu'))+'</strong><small>'+escapeHtml(txArtist(item.track.artist||''))+'</small></span><span class="dash-center-duration">'+escapeHtml(item.track.duration||'')+'</span></button>';}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Brak utworów'))+'</p>';
+      list.innerHTML=entries.map(function(item,index){return dashboardTrackRow(item,index,'');}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Brak utworów'))+'</p>';
     }else if(dashboardView==='playlists'){
       title.textContent=t('Playlisty');eyebrow.textContent=t('YOUR COLLECTION');playAll.hidden=true;
       const all=dashboardAlbums();
-      list.innerHTML=all.map(function(item){const indices=albumIndices(item),idx=indices.length?indices[0]:-1;const art=item.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);return '<button class="dash-center-album" type="button" data-album-id="'+escapeHtml(item.id)+'"><img src="'+escapeHtml(art)+'" alt=""><span><strong>'+escapeHtml(item.name||t('Album'))+'</strong><small>'+pluralTracks(indices.length)+'</small></span></button>';}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Brak playlist'))+'</p>';
+      list.innerHTML=all.map(function(item){const indices=albumIndices(item),idx=indices.length?indices[0]:-1;const art=item.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);const id=escapeHtml(item.id),remove=item.id===LIKED_ID?'':'<button class="dash-track-action danger" type="button" data-dash-delete-playlist="'+id+'" title="'+escapeHtml(t('Usuń playlistę'))+'" aria-label="'+escapeHtml(t('Usuń playlistę')+' — '+(item.name||''))+'">×</button>';return '<div class="dash-center-album-wrap"><button class="dash-center-album" type="button" data-album-id="'+id+'"><img src="'+escapeHtml(art)+'" alt=""><span><strong>'+escapeHtml(item.name||t('Album'))+'</strong><small>'+pluralTracks(indices.length)+'</small></span></button>'+remove+'</div>';}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Brak playlist'))+'</p>';
     }else{
       album=dashboardAlbumId===LIKED_ID?likedAlbum():albumById(dashboardAlbumId);
       if(!album){dashboardView='playlists';renderDashboardSidebar();renderDashboardCenter();return;}
@@ -5829,7 +5885,7 @@
       entries=albumIndices(album).map(function(index){return {track:tracks[index],index:index};});
       playAll.hidden=false;playAll.disabled=!entries.length;
       const idx=entries.length?entries[0].index:-1,art=album.id===LIKED_ID?likedCover():(idx>-1?coverUrlOf(tracks[idx]):DEFAULT_COVER);
-      list.innerHTML='<div class="dash-center-album dash-center-album-hero"><img src="'+escapeHtml(art)+'" alt=""><span><strong>'+escapeHtml(album.name||t('Album'))+'</strong><small>'+pluralTracks(entries.length)+'</small></span></div>'+entries.map(function(item,index){return '<button class="dash-center-track" type="button" data-track-index="'+item.index+'"><span class="dash-track-number">'+(index+1)+'</span><img src="'+escapeHtml(coverUrlOf(item.track))+'" alt=""><span><strong>'+escapeHtml(item.track.title||t('Bez tytułu'))+'</strong><small>'+escapeHtml(txArtist(item.track.artist||''))+'</small></span><span></span></button>';}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Album jest pusty.'))+'</p>';
+      list.innerHTML='<div class="dash-center-album dash-center-album-hero"><img src="'+escapeHtml(art)+'" alt=""><span><strong>'+escapeHtml(album.name||t('Album'))+'</strong><small>'+pluralTracks(entries.length)+'</small></span></div>'+entries.map(function(item,index){return dashboardTrackRow(item,index,album.id);}).join('')||'<p class="dash-center-empty">'+escapeHtml(t('Album jest pusty.'))+'</p>';
     }
   }
   function syncDashboardNowPlaying(){
@@ -6028,6 +6084,17 @@
   window.addEventListener('keydown',revealLyricsToolbar,{passive:true});
   const dashboardEl=document.getElementById('homeDashboard');
   if(dashboardEl)dashboardEl.addEventListener('click',function(event){
+    const trackAction=event.target.closest('[data-dash-track-action]');
+    if(trackAction){
+      event.preventDefault();event.stopPropagation();
+      const trackId=trackAction.dataset.trackId,action=trackAction.dataset.dashTrackAction;
+      if(action==='add-to-playlist')openAddToAlbumModal([trackId]);
+      else if(action==='remove-from-playlist')removeTrackFromDashboardPlaylist(trackId);
+      else if(action==='remove-from-library')removeTracks([trackId],true);
+      return;
+    }
+    const deletePlaylist=event.target.closest('[data-dash-delete-playlist]');
+    if(deletePlaylist){event.preventDefault();event.stopPropagation();deleteDashboardPlaylist(deletePlaylist.dataset.dashDeletePlaylist);return;}
     const playAll=event.target.closest('#dashCenterPlayAll');
     if(playAll){
       if(dashboardView==='album'){const album=dashboardAlbumId===LIKED_ID?likedAlbum():albumById(dashboardAlbumId);if(album)playAlbumFrom(album,false);}
@@ -6103,6 +6170,10 @@
   const dashSeeAllRecent=document.getElementById('dashSeeAllRecent'),dashSeeAllAlbums=document.getElementById('dashSeeAllAlbums');
   if(dashSeeAllRecent)dashSeeAllRecent.addEventListener('click',function(){setDashboardView('tracks');});
   if(dashSeeAllAlbums)dashSeeAllAlbums.addEventListener('click',function(){setDashboardView('playlists');});
+  const dashCenterAddMusic=document.getElementById('dashCenterAddMusic');
+  if(dashCenterAddMusic)dashCenterAddMusic.addEventListener('click',function(){if(addMusicBtn)addMusicBtn.click();});
+  const dashCenterNewPlaylist=document.getElementById('dashCenterNewPlaylist');
+  if(dashCenterNewPlaylist)dashCenterNewPlaylist.addEventListener('click',function(){openCreateAlbumModal([],true);});
   const dashCenterBack=document.getElementById('dashCenterBack');
   if(dashCenterBack)dashCenterBack.addEventListener('click',function(){setDashboardView(dashboardView==='album'?'playlists':'home');});
   const dashNowFav=document.getElementById('dashNowFav');
@@ -6855,8 +6926,8 @@
     });
   }
 
-  function openCreateAlbumModal(seedIds){
-    if (!tracks.length){ alert(t('Najpierw dodaj utwory do biblioteki.')); return; }
+  function openCreateAlbumModal(seedIds,allowEmpty){
+    if (!tracks.length&&!allowEmpty){ alert(t('Najpierw dodaj utwory do biblioteki.')); return; }
     let coverFile = null;
     let prefill = '';
     const src1 = (seedIds && seedIds.length) ? tracks.find(t => t.id === seedIds[0]) : (currentIndex > -1 ? tracks[currentIndex] : null);
