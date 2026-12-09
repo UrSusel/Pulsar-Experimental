@@ -109,6 +109,13 @@ def audit(platform: str, archive: Path) -> None:
           and ".dash-stage-controls { position:absolute;top:50%;left:50%;display:flex;align-items:center" in html
           and ".dash-stage-control.play { width:52px;height:52px;background:#fff;color:#101116" in html,
           "icon row, prominent play button, volume and seek controls overlay the artwork")
+    check(f"[{platform}] lyrics toggle keeps fullscreen player shell consistent",
+          ",body.fullscreen-mode .dash-stage-toolbar { display:flex; }" in html
+          and "body.fullscreen-mode .cover-wrap { width:var(--fullscreen-art-size);height:var(--fullscreen-art-size); }" in html
+          and "body.fullscreen-mode .dash-stage-art { width:var(--fullscreen-art-size); }" in html
+          and "body.fullscreen-mode .dash-lyrics-stage::before { display:none; }" in html
+          and "setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'))" in html,
+          "shared toolbar/art size/background and microphone toggles lyrics without leaving fullscreen")
     check(f"[{platform}] fullscreen has no white scrollbar edges",
           "html:fullscreen,html:fullscreen body,body.fullscreen-mode { scrollbar-width:none" in html
           and "body.fullscreen-mode::-webkit-scrollbar { display:none;width:0;height:0;background:transparent; }" in html,

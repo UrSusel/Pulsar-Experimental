@@ -93,8 +93,16 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: fullscreen volume slider controls the active player volume`);
   assert.match(html, /dashStageSeek\.addEventListener\('input',[\s\S]*?audio\.currentTime=\(Number\(dashStageSeek\.value\)\/1000\)\*audio\.duration/,
     `${platform}: fullscreen seek slider seeks the active audio`);
-  assert.match(html, /dashStageMic\.addEventListener\('click',[^\n]*setDashboardLyricsFocus\(false\)/,
-    `${platform}: fullscreen lyrics button closes the lyrics stage`);
+  assert.match(html, /dashStageMic\.addEventListener\('click',[^\n]*setDashboardLyricsFocus\(!document\.body\.classList\.contains\('lyrics-focus-mode'\)\)/,
+    `${platform}: fullscreen microphone toggles lyrics without exiting fullscreen`);
+  assert.match(html, /,body\.fullscreen-mode \.dash-stage-toolbar \{ display:flex; \}/,
+    `${platform}: fullscreen toolbar remains visible with or without lyrics`);
+  assert.match(html, /body\.fullscreen-mode \.cover-wrap \{ width:var\(--fullscreen-art-size\);height:var\(--fullscreen-art-size\); \}[\s\S]*?body\.fullscreen-mode \.dash-stage-art \{ width:var\(--fullscreen-art-size\); \}/,
+    `${platform}: fullscreen artwork has the same dimensions in both modes`);
+  assert.match(html, /body\.fullscreen-mode \.dash-lyrics-stage \{ background:transparent; \}[\s\S]*?body\.fullscreen-mode \.dash-lyrics-stage::before \{ display:none; \}/,
+    `${platform}: lyrics mode exposes the same ambient blur as fullscreen without lyrics`);
+  assert.match(html, /<div class="dash-stage-toolbar" id="dashStageToolbar">[\s\S]*?<section class="dash-lyrics-stage" id="dashLyricsStage"/,
+    `${platform}: shared fullscreen toolbar is outside the lyrics-only section`);
   assert.match(html, /body\.lyrics-focus-mode\.lyrics-toolbar-idle \.dash-stage-transport \{ opacity:0;pointer-events:none/,
     `${platform}: fullscreen playback and seek controls auto-hide with the toolbar`);
   assert.match(html, /window\.addEventListener\('keydown',revealLyricsToolbar/,

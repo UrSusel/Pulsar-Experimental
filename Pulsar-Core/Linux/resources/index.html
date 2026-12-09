@@ -279,8 +279,12 @@
   body.fullscreen-mode .cover-control.play-cover { display: flex; }
   body.fullscreen-mode .bottombar { display: none; }
   body.fullscreen-mode .player { padding-bottom: 20px; }
-  body.fullscreen-mode .cover-wrap { width: min(78vh, 620px); height: min(78vh, 620px); }
-  body.fullscreen-mode .center-seek-row { width: min(78vh, 620px); margin-top: 16px; opacity: 1; transform: translateY(0); pointer-events: auto; }
+  body.fullscreen-mode { --fullscreen-art-size:min(42vw,540px,max(160px,calc(100vh - 260px))); }
+  body.fullscreen-mode .cover-wrap { width:var(--fullscreen-art-size);height:var(--fullscreen-art-size); }
+  body.fullscreen-mode .center-seek-row { width:var(--fullscreen-art-size);margin-top:16px;opacity:1;transform:translateY(0);pointer-events:auto; }
+  body.fullscreen-mode .dash-stage-art { width:var(--fullscreen-art-size); }
+  body.fullscreen-mode .dash-lyrics-stage { background:transparent; }
+  body.fullscreen-mode .dash-lyrics-stage::before { display:none; }
   body.fullscreen-mode .center-seek-bar { height: 8px; }
   body.fullscreen-mode .center-seek-bar:hover, body.fullscreen-mode .center-seek-bar.dragging { height: 10px; }
   body.fullscreen-mode .center-seek-thumb { width: 16px; height: 16px; }
@@ -2109,13 +2113,14 @@
   body.lyrics-focus-mode .dashboard-nowplaying,
   body.lyrics-focus-mode .library-panel,
   body.lyrics-focus-mode .bottombar { display:none !important; }
-  .dash-stage-toolbar { position:fixed;top:22px;left:50%;z-index:4;display:flex;gap:7px;margin:0;padding:7px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(12,14,22,.42);box-shadow:0 12px 40px rgba(0,0,0,.22);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transform:translateX(-50%);transition:opacity .24s,transform .24s; }
+  .dash-stage-toolbar { position:fixed;top:22px;left:50%;z-index:100;display:none;gap:7px;margin:0;padding:7px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(12,14,22,.42);box-shadow:0 12px 40px rgba(0,0,0,.22);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transform:translateX(-50%);transition:opacity .24s,transform .24s; }
+  body.lyrics-focus-mode .dash-stage-toolbar,body.fullscreen-mode .dash-stage-toolbar { display:flex; }
   .dash-stage-toolbar button { display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:rgba(247,243,255,.76);font-size:19px;cursor:pointer; }
   .dash-stage-toolbar button:hover { background:rgba(255,255,255,.11);color:#fff; }
   .dash-stage-toolbar button svg { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
   body.lyrics-focus-mode.lyrics-toolbar-idle .dash-stage-toolbar { opacity:0;pointer-events:none;transform:translate(-50%,-12px); }
   .dash-stage-layout { position:relative;z-index:1;display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(30px,7vw,112px);width:min(1320px,100%);height:auto;max-height:calc(100vh - 230px);min-height:0;margin:0;padding:0 20px; }
-  .dash-stage-art { position:relative;display:grid;place-items:center;width:min(100%,min(42vw,540px),max(160px,calc(100vh - 260px)));aspect-ratio:1;overflow:hidden;border-radius:16px;isolation:isolate; }
+  .dash-stage-art { position:relative;display:grid;place-items:center;width:var(--fullscreen-art-size,min(100%,min(42vw,540px),max(160px,calc(100vh - 260px))));aspect-ratio:1;overflow:hidden;border-radius:16px;isolation:isolate; }
   .dash-stage-transport { position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .24s; }
   .dash-stage-controls { position:absolute;top:50%;left:50%;display:flex;align-items:center;gap:clamp(8px,2vw,22px);transform:translate(-50%,-50%);pointer-events:auto; }
   .dash-stage-control { display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;filter:drop-shadow(0 2px 5px rgba(0,0,0,.72));cursor:pointer;transition:transform .16s,color .16s,opacity .16s; }
@@ -2420,8 +2425,8 @@
     <p class="empty-hint" id="emptyHint">Wybierz folder z muzyką (ikona foldera na dole) albo po prostu upuść pliki audio na to okno. Wykryte zostaną MP3, WAV, OGG, M4A i FLAC wraz z okładkami ID3. Skróty: Spacja — play/pauza, ←/→ — utwory, R — powtarzanie, S — losowo.</p>
   </main>
 
+<div class="dash-stage-toolbar" id="dashStageToolbar"><button id="dashStageFullscreen" type="button" aria-label="Pełny ekran" title="Pełny ekran">⛶</button><button id="dashStageMic" type="button" aria-label="Pokaż tekst" title="Pokaż tekst"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button><button id="dashStageBackground" type="button" aria-label="Zmień tło wizualizacji" title="Zmień tło wizualizacji">✧</button><button id="dashStageQueue" type="button" aria-label="Kolejka" title="Kolejka">☷</button><button id="dashStageSettings" type="button" aria-label="Ustawienia" title="Ustawienia">⚙</button><button id="dashStageClose" type="button" aria-label="Zamknij tekst">×</button></div>
     <section class="dash-lyrics-stage" id="dashLyricsStage" aria-label="Teksty utworu" hidden>
-      <div class="dash-stage-toolbar" id="dashStageToolbar"><button id="dashStageFullscreen" type="button" aria-label="Pełny ekran" title="Pełny ekran">⛶</button><button id="dashStageMic" type="button" aria-label="Ukryj tekst" title="Ukryj tekst"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button><button id="dashStageBackground" type="button" aria-label="Zmień tło wizualizacji" title="Zmień tło wizualizacji">✧</button><button id="dashStageQueue" type="button" aria-label="Kolejka" title="Kolejka">☷</button><button id="dashStageSettings" type="button" aria-label="Ustawienia" title="Ustawienia">⚙</button><button id="dashStageClose" type="button" aria-label="Zamknij tekst">×</button></div>
       <div class="dash-stage-layout"><div class="dash-stage-art-column"><div class="dash-stage-art"><img class="dash-stage-cover" id="dashStageCover" alt=""><div class="dash-stage-transport" id="dashStageTransport"><div class="dash-stage-controls" aria-label="Sterowanie odtwarzaniem"><button class="dash-stage-control mode" id="dashStageShuffle" type="button" aria-label="Losowe odtwarzanie" title="Losowe odtwarzanie"></button><button class="dash-stage-control" id="dashStagePrev" type="button" aria-label="Poprzedni utwór" title="Poprzedni utwór"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M18 20V4L8 12l10 8z"/></svg></button><button class="dash-stage-control play" id="dashStagePlay" type="button" aria-label="Odtwórz lub zatrzymaj" title="Odtwórz lub zatrzymaj"><span id="dashStagePlayIcon"></span></button><button class="dash-stage-control" id="dashStageNext" type="button" aria-label="Następny utwór" title="Następny utwór"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4v16M6 20V4l10 8-10 8z"/></svg></button><button class="dash-stage-control mode" id="dashStageRepeat" type="button" aria-label="Powtarzanie" title="Powtarzanie"></button></div><div class="dash-stage-volume" aria-label="Głośność"><input id="dashStageVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Głośność"></div><div class="dash-stage-seek"><span id="dashStageCurrentTime">0:00</span><input id="dashStageSeek" type="range" min="0" max="1000" value="0" aria-label="Pozycja utworu"><span id="dashStageDuration">0:00</span></div></div></div><div class="dash-stage-track"><strong id="dashStageTrackTitle"></strong><small id="dashStageTrackArtist"></small></div></div><div class="dash-stage-lines" id="dashLyricsStageLines"><p data-i18n="Szukam tekstu…">Szukam tekstu…</p></div></div>
     </section>
   <div class="bottombar" id="bottomBar">
@@ -5973,8 +5978,9 @@
   function setDashboardLyricsFocus(on){
     const active=!!on;
     document.body.classList.toggle('lyrics-focus-mode',active);
-    const dashboardButton=document.getElementById('dashLyricsBtn'),micButton=document.getElementById('lyricsBtn'),fsButton=document.getElementById('fsLyricsBtn');
-    [dashboardButton,micButton,fsButton].forEach(function(button){if(button){button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');}});
+    const dashboardButton=document.getElementById('dashLyricsBtn'),micButton=document.getElementById('lyricsBtn'),fsButton=document.getElementById('fsLyricsBtn'),stageMicButton=document.getElementById('dashStageMic');
+    [dashboardButton,micButton,fsButton,stageMicButton].forEach(function(button){if(button){button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');}});
+    if(stageMicButton){stageMicButton.setAttribute('aria-label',t(active?'Ukryj tekst':'Pokaż tekst'));stageMicButton.title=t(active?'Ukryj tekst':'Pokaż tekst');}
     if(dashboardButton)dashboardButton.textContent=t(active?'Zamknij tekst':'Otwórz tekst');
     if(active){
       const track=activeOnlineTrack||(currentIndex>-1?tracks[currentIndex]:null);
@@ -6036,7 +6042,7 @@
   if(dashStageVolume)dashStageVolume.addEventListener('input',function(){setVolume(Number(dashStageVolume.value));});
   if(dashStagePlay)dashStagePlay.addEventListener('click',function(){togglePlay();});
   if(dashStageNext)dashStageNext.addEventListener('click',function(){nextTrack(false);});
-  if(dashStageMic)dashStageMic.addEventListener('click',function(){setDashboardLyricsFocus(false);if(document.body.classList.contains('fullscreen-mode'))setFullscreen(false);});
+  if(dashStageMic)dashStageMic.addEventListener('click',function(){setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'));});
   if(dashStageSeek){dashStageSeek.addEventListener('input',function(){if(audio.duration){audio.currentTime=(Number(dashStageSeek.value)/1000)*audio.duration;syncLyricsStageTransport();}});dashStageSeek.addEventListener('change',function(){if(audio.duration)audio.currentTime=(Number(dashStageSeek.value)/1000)*audio.duration;});}
   function syncLyricsStageTransport(){
     if(!dashStagePlay)return;
