@@ -114,6 +114,9 @@ def audit(platform: str, archive: Path) -> None:
           and "body.fullscreen-mode .cover-wrap { width:var(--fullscreen-art-size);height:var(--fullscreen-art-size); }" in html
           and "body.fullscreen-mode .dash-stage-art { width:var(--fullscreen-art-size); }" in html
           and "body.fullscreen-mode .dash-lyrics-stage::before { display:none; }" in html
+          and "body.fullscreen-mode .fullscreen-cover-blur { display:block; }" in html
+          and "filter:blur(96px) brightness(.62) saturate(1.55)" in html
+          and "document.body.style.setProperty('--fullscreen-artwork',fullscreenArtwork)" in html
           and "setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'))" in html
           and "body.fullscreen-mode:not(.lyrics-focus-mode).fullscreen-controls-idle .dash-stage-toolbar { opacity:0;pointer-events:none" in html
           and "body.fullscreen-mode:not(.lyrics-focus-mode).fullscreen-controls-idle .center-seek-row { opacity:0;transform:translateY(10px);pointer-events:none; }" in html

@@ -117,8 +117,22 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: fullscreen controls auto-hide after inactivity even while paused`);
   assert.match(html, /body\.fullscreen-mode \.cover-wrap \{ width:var\(--fullscreen-art-size\);height:var\(--fullscreen-art-size\); \}[\s\S]*?body\.fullscreen-mode \.dash-stage-art \{ width:var\(--fullscreen-art-size\); \}/,
     `${platform}: fullscreen artwork has the same dimensions in both modes`);
+  assert.match(html, /class="fullscreen-cover-blur" aria-hidden="true"/,
+    `${platform}: one shared artwork blur layer is present for fullscreen modes`);
+  assert.match(html, /\.fullscreen-cover-blur::before \{[^}]*background-image:var\(--fullscreen-artwork,none\)[^}]*filter:blur\(96px\)/,
+    `${platform}: fullscreen uses the strong artwork blur treatment`);
+  assert.match(html, /body\.fullscreen-mode \.fullscreen-cover-blur \{ display:block; \}/,
+    `${platform}: the shared blur layer is visible in fullscreen with and without lyrics`);
+  assert.match(html, /document\.body\.style\.setProperty\('--fullscreen-artwork',fullscreenArtwork\)/,
+    `${platform}: the shared blur layer follows the current track artwork`);
   assert.match(html, /body\.fullscreen-mode \.dash-lyrics-stage \{ background:transparent; \}[\s\S]*?body\.fullscreen-mode \.dash-lyrics-stage::before \{ display:none; \}/,
-    `${platform}: lyrics mode exposes the same ambient blur as fullscreen without lyrics`);
+    `${platform}: lyrics stage reveals the same shared ambient blur as fullscreen without lyrics`);
+  assert.match(html, /body\.fullscreen-mode \.cover-controls \{ gap:clamp\(8px,2vw,22px\);opacity:1; \}[\s\S]*?body\.fullscreen-mode \.cover-control\.play-cover \{ width:52px;height:52px; \}/,
+    `${platform}: standard fullscreen transport matches the lyrics-stage control row`);
+  assert.match(html, /body\.fullscreen-mode \.cover-wrap > \.fullscreen-btn,body\.fullscreen-mode \.cover-wrap > \.cover-add-btn \{ display:none !important; \}/,
+    `${platform}: fullscreen reuses the shared toolbar instead of stacking duplicate cover buttons`);
+  assert.match(html, /body\.fullscreen-mode \.center-seek-row \{ position:fixed;left:50%;bottom:6%[\s\S]*?body\.fullscreen-mode \.dash-stage-seek \{ position:fixed;left:50%;right:auto;bottom:6%/,
+    `${platform}: seek bars share the same full-screen position with and without lyrics`);
   assert.match(html, /<div class="dash-stage-toolbar" id="dashStageToolbar">[\s\S]*?<section class="dash-lyrics-stage" id="dashLyricsStage"/,
     `${platform}: shared fullscreen toolbar is outside the lyrics-only section`);
   assert.match(html, /body\.lyrics-focus-mode\.lyrics-toolbar-idle \.dash-stage-transport \{ opacity:0;pointer-events:none/,
