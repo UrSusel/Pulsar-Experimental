@@ -116,6 +116,18 @@ def audit(platform: str, archive: Path) -> None:
           and "body.fullscreen-mode .dash-lyrics-stage::before { display:none; }" in html
           and "setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'))" in html,
           "shared toolbar/art size/background and microphone toggles lyrics without leaving fullscreen")
+    check(f"[{platform}] More Library exposes only For You, Web, and Listening",
+          'id="dashSidebarMore" type="button" data-library-view="net"' in html
+          and "libraryPanel.classList.toggle('discovery-mode',legacyView.id==='dashSidebarMore')" in html
+          and 'library-panel.discovery-mode .lib-tab[data-view="tracks"]' in html
+          and 'library-panel.discovery-mode .lib-tab[data-view="albums"]' in html
+          and 'library-panel.discovery-mode .library-tabs { display:grid;grid-template-columns:repeat(3,minmax(0,1fr))' in html,
+          "classic library stays separate while discovery tabs are filtered")
+    check(f"[{platform}] Web search removes Browse and fits narrow panels",
+          '<div class="net-browse" id="netBrowse">' not in html
+          and 'library-panel.discovery-mode .net-providers { display:grid;grid-template-columns:repeat(4,minmax(0,1fr))' in html
+          and 'library-panel.discovery-mode .net-tools { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto' in html,
+          "search remains, genre tiles are gone, and filters/actions wrap cleanly")
     check(f"[{platform}] fullscreen has no white scrollbar edges",
           "html:fullscreen,html:fullscreen body,body.fullscreen-mode { scrollbar-width:none" in html
           and "body.fullscreen-mode::-webkit-scrollbar { display:none;width:0;height:0;background:transparent; }" in html,

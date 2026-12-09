@@ -26,6 +26,18 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: rendering keeps the now-playing rail current`);
   assert.match(html, /dashboardEl\.addEventListener\('click'/,
     `${platform}: dashboard track and album cards are interactive`);
+  assert.match(html, /id="dashSidebarMore" type="button" data-library-view="net"/,
+    `${platform}: More Library opens the discovery tabs starting on Web`);
+  assert.match(html, /libraryPanel\.classList\.toggle\('discovery-mode',legacyView\.id==='dashSidebarMore'\)/,
+    `${platform}: only More Library enters the discovery-library presentation`);
+  assert.match(html, /library-panel\.discovery-mode \.lib-tab\[data-view="tracks"\][\s\S]*?library-panel\.discovery-mode \.lib-tab\[data-view="albums"\]/,
+    `${platform}: discovery library hides only the classic Tracks and Albums tabs`);
+  assert.match(html, /library-panel\.discovery-mode \.library-tabs \{ display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/,
+    `${platform}: For You, Web, and Listening use a compact three-tab row`);
+  assert.doesNotMatch(html, /<div class="net-browse" id="netBrowse">/,
+    `${platform}: the unused Browse genre section is removed from Web`);
+  assert.match(html, /library-panel\.discovery-mode \.net-providers \{ display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/,
+    `${platform}: Web provider filters fit the narrow discovery panel without clipping`);
   assert.match(html, /\.dash-center-track \{ display:grid;grid-template-columns:28px 42px minmax\(0,1fr\) auto;align-items:center/,
     `${platform}: playlist-track rows place artwork and metadata together on the left, with an explicit trailing duration`);
   assert.match(html, /\.dash-center-track img \{ display:block;align-self:center;width:42px;height:42px;margin:0/,

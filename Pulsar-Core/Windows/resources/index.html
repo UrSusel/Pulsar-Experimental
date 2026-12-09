@@ -2007,6 +2007,27 @@
   body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-header .icon-btn { width:30px; height:30px; background:rgba(255,255,255,.07); }
   body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-tabs { grid-column:1/-1; order:initial; flex:initial; display:flex; width:100%; max-width:none; overflow:auto; gap:3px; padding:4px; border-radius:10px; background:rgba(255,255,255,.045); }
   body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .lib-tab { flex:1 0 auto; padding:7px 9px; border-radius:7px; font-size:11px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .library-tabs { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .lib-tab[data-view="tracks"],
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .lib-tab[data-view="albums"] { display:none; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .lib-tab { min-width:0;padding:7px 3px;font-size:10.5px;text-align:center; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-wrap { min-width:0;padding:0 1px 16px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-head { margin:0 0 8px;padding:4px 0 10px;background:linear-gradient(rgba(14,19,27,.98),rgba(14,19,27,.94));border-bottom:1px solid rgba(255,255,255,.08); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-search { width:100%;height:40px;margin:0 0 9px;padding:0 9px 0 12px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.055); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode #netQuery { font-size:11px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-providers { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px;margin:0 0 8px;overflow:visible;border-radius:11px;background:rgba(255,255,255,.045); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-chip { min-width:0;padding:6px 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:9.5px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-chip.active { background:rgba(255,255,255,.14); }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-tools { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:5px;align-items:center; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-tools .net-tool { min-width:0;height:30px;padding:5px 6px;font-size:9.5px;text-align:center;white-space:nowrap; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-mp3-lab { justify-content:center;gap:4px;padding:5px 6px;font-size:10px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-sw { width:20px;height:12px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-status { grid-column:1/-1;justify-self:end;margin:0;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.045);font-size:9.5px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-recent { gap:5px;margin:8px 0 0; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-recent-cap { flex:0 0 100%;font-size:9px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-recent .net-chip { max-width:100%;padding:5px 8px;font-size:9.5px; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-grid { min-width:0; }
+  body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-panel.discovery-mode .net-card { min-width:0;padding:6px 4px;gap:8px; }
   body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-toolbar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding:0 0 10px; }
   body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .library-toolbar .lib-tool { min-width:0; padding:8px 7px; border-radius:9px; font-size:11px; }
   body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .lib-subhead { gap:6px; padding:0 0 9px; }
@@ -2561,10 +2582,6 @@
           <button class="net-status" id="netBridgeChip" type="button" title="Status lokalnego mostka yt-dlp">yt-dlp: ?</button>
         </div>
         <div class="net-recent" id="netRecent" hidden></div>
-      </div>
-      <div class="net-browse" id="netBrowse">
-        <div class="net-browse-cap">Przeglądaj</div>
-        <div class="net-genres" id="netGenres"></div>
       </div>
       <div class="net-bridge-banner" id="netBridgeBanner" hidden>
         <div class="nbb-txt"><strong>YouTube bez mostka nie zadziała</strong> — publiczne API są dziś blokowane przez YouTube. Mostek to 2 kroki:
@@ -6009,7 +6026,7 @@
   const dashSidebar=document.getElementById('dashSidebar');
   if(dashSidebar)dashSidebar.addEventListener('click',function(event){
     const legacyView=event.target.closest('[data-library-view]');
-    if(legacyView){setLibView(legacyView.dataset.libraryView);openAlbumId=null;openLibrary();return;}
+    if(legacyView){libraryPanel.classList.toggle('discovery-mode',legacyView.id==='dashSidebarMore');setLibView(legacyView.dataset.libraryView);openAlbumId=null;openLibrary();return;}
     const view=event.target.closest('[data-dash-view]');
     if(view){setDashboardView(view.dataset.dashView);return;}
     const album=event.target.closest('[data-album-id]');
@@ -10985,7 +11002,7 @@
   window.addEventListener('resize', updateLibPanelHeight);
   function openLibrary(){ updateLibPanelHeight(); renderLibrary(); libraryPanel.classList.add('open'); document.body.classList.add('lib-open'); clearTimeout(hideTimer); bottomBar.classList.remove('hidden'); document.body.classList.remove('bar-hidden'); setTimeout(function(){ try { if (ambientVisual) ambientVisual.resize(); } catch(e){} }, 380); }
   function closeLibrary(){
-    libraryPanel.classList.remove('open'); document.body.classList.remove('lib-open'); resetHideTimer();
+    libraryPanel.classList.remove('open','discovery-mode'); document.body.classList.remove('lib-open'); resetHideTimer();
     setTimeout(function(){ try { if (ambientVisual) ambientVisual.resize(); } catch(e){} }, 380);
     if (addingToAlbumId) finishAddingToAlbum(false);
     else if (selectionMode){ selectionMode = false; selectedIds.clear(); }
@@ -10993,7 +11010,7 @@
   }
   libraryBtn.addEventListener('click', () => {
     if (libraryPanel.classList.contains('open')) closeLibrary();
-    else { openAlbumId = null; openLibrary(); } // wraca na ostatnią zakładkę (utwory/albumy/sieć)
+    else { libraryPanel.classList.remove('discovery-mode'); openAlbumId = null; openLibrary(); } // klasyczna biblioteka zachowuje swoje widoki
   });
   closeLibraryBtn.addEventListener('click', closeLibrary);
   coverAddBtn.addEventListener('click', (e) => { e.stopPropagation(); refreshAlbumMenu(); playlistMenu.classList.toggle('open'); });
