@@ -64,13 +64,19 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: artwork scales down to fit short displays without shifting the layout`);
   assert.match(html, /\.dash-stage-art \{[^}]*position:relative;[^}]*aspect-ratio:1/,
     `${platform}: album artwork provides a square positioning context for the transport`);
-  assert.match(html, /\.dash-stage-transport \{ position:absolute;top:50%;left:50%;bottom:auto/,
-    `${platform}: fullscreen playback and seek controls are centered on the artwork`);
-  assert.match(html, /class="dash-stage-art"><img class="dash-stage-cover"[\s\S]*?class="dash-stage-transport" id="dashStageTransport"[\s\S]*?id="dashStageSeek"/,
-    `${platform}: seek and playback controls are nested inside the album-art wrapper`);
+  assert.match(html, /\.dash-stage-transport \{ position:absolute;inset:0;z-index:2;pointer-events:none/,
+    `${platform}: the artwork hosts a transparent control layer instead of a moved panel`);
+  assert.match(html, /\.dash-stage-controls \{ position:absolute;top:50%;left:50%;display:flex;align-items:center/,
+    `${platform}: the rebuilt transport is a centered row of independent controls`);
+  assert.match(html, /\.dash-stage-control\.play \{ width:52px;height:52px;background:#fff;color:#101116/,
+    `${platform}: the main play button is a prominent circular control`);
+  assert.match(html, /\.dash-stage-volume \{ position:absolute;right:4%;top:50%/,
+    `${platform}: the volume slider is vertical on the artwork edge`);
+  assert.match(html, /class="dash-stage-art"><img class="dash-stage-cover"[\s\S]*?class="dash-stage-transport" id="dashStageTransport"[\s\S]*?id="dashStageShuffle"[\s\S]*?id="dashStageVolume"[\s\S]*?id="dashStageSeek"/,
+    `${platform}: artwork contains the redesigned playback, seek, and volume controls`);
   assert.match(html, /body\.lyrics-focus-mode \.player,[\s\S]*?body\.lyrics-focus-mode \.bottombar \{ display:none !important; \}/,
     `${platform}: lyrics focus hides the complete dashboard and legacy player interface`);
-  for (const control of ['dashStagePrev', 'dashStagePlay', 'dashStageNext', 'dashStageMic', 'dashStageClose', 'dashStageSeek']) {
+  for (const control of ['dashStagePrev', 'dashStagePlay', 'dashStageNext', 'dashStageShuffle', 'dashStageRepeat', 'dashStageMic', 'dashStageClose', 'dashStageSeek', 'dashStageVolume']) {
     assert.match(html, new RegExp(`id="${control}"`), `${platform}: fullscreen lyrics include ${control}`);
   }
   assert.match(html, /dashStagePrev\.addEventListener\('click',[^\n]*prevTrack\(\)/,
@@ -79,6 +85,12 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: fullscreen play control invokes player playback`);
   assert.match(html, /dashStageNext\.addEventListener\('click',[^\n]*nextTrack\(false\)/,
     `${platform}: fullscreen next control invokes player navigation`);
+  assert.match(html, /dashStageShuffle\.addEventListener\('click',[^\n]*toggleShuffle\(\)/,
+    `${platform}: fullscreen shuffle control toggles the player's shuffle mode`);
+  assert.match(html, /dashStageRepeat\.addEventListener\('click',[^\n]*cycleRepeat\(\)/,
+    `${platform}: fullscreen repeat control cycles the player's repeat mode`);
+  assert.match(html, /dashStageVolume\.addEventListener\('input',[^\n]*setVolume\(Number\(dashStageVolume\.value\)\)/,
+    `${platform}: fullscreen volume slider controls the active player volume`);
   assert.match(html, /dashStageSeek\.addEventListener\('input',[\s\S]*?audio\.currentTime=\(Number\(dashStageSeek\.value\)\/1000\)\*audio\.duration/,
     `${platform}: fullscreen seek slider seeks the active audio`);
   assert.match(html, /dashStageMic\.addEventListener\('click',[^\n]*setDashboardLyricsFocus\(false\)/,

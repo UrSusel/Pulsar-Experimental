@@ -2116,18 +2116,30 @@
   .dash-stage-toolbar { position:fixed;top:22px;left:50%;z-index:4;display:flex;gap:7px;margin:0;padding:7px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(12,14,22,.42);box-shadow:0 12px 40px rgba(0,0,0,.22);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transform:translateX(-50%);transition:opacity .24s,transform .24s; }
   .dash-stage-toolbar button { display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:rgba(247,243,255,.76);font-size:19px;cursor:pointer; }
   .dash-stage-toolbar button:hover { background:rgba(255,255,255,.11);color:#fff; }
+  .dash-stage-toolbar button svg { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
   body.lyrics-focus-mode.lyrics-toolbar-idle .dash-stage-toolbar { opacity:0;pointer-events:none;transform:translate(-50%,-12px); }
   .dash-stage-layout { position:relative;z-index:1;display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(30px,7vw,112px);width:min(1320px,100%);height:auto;max-height:calc(100vh - 230px);min-height:0;margin:0;padding:0 20px; }
   .dash-stage-art { position:relative;display:grid;place-items:center;width:min(100%,min(42vw,540px),max(160px,calc(100vh - 260px)));aspect-ratio:1;overflow:hidden;border-radius:16px;isolation:isolate; }
-  .dash-stage-transport { position:absolute;top:50%;left:50%;bottom:auto;z-index:2;display:grid;gap:10px;width:min(90%,470px);padding:12px 14px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(9,12,20,.36);box-shadow:0 14px 44px rgba(0,0,0,.24);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);transform:translate(-50%,-50%);transition:opacity .24s,transform .24s; }
-  .dash-stage-seek { display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:9px;color:rgba(242,246,255,.67);font-size:10px;font-variant-numeric:tabular-nums; }
+  .dash-stage-transport { position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .24s; }
+  .dash-stage-controls { position:absolute;top:50%;left:50%;display:flex;align-items:center;gap:clamp(8px,2vw,22px);transform:translate(-50%,-50%);pointer-events:auto; }
+  .dash-stage-control { display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;filter:drop-shadow(0 2px 5px rgba(0,0,0,.72));cursor:pointer;transition:transform .16s,color .16s,opacity .16s; }
+  .dash-stage-control:hover { transform:scale(1.12); }
+  .dash-stage-control svg { display:block;width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+  .dash-stage-control.mode { width:34px;height:34px;opacity:.86; }
+  .dash-stage-control.mode svg { width:20px;height:20px; }
+  .dash-stage-control.mode.active { color:#69dfff;opacity:1;filter:drop-shadow(0 0 8px rgba(90,215,255,.65)); }
+  .dash-stage-control.play { width:52px;height:52px;background:#fff;color:#101116;filter:drop-shadow(0 3px 10px rgba(0,0,0,.5)); }
+  .dash-stage-control.play svg { width:21px;height:21px; }
+  .dash-stage-seek { position:absolute;left:7%;right:7%;bottom:6%;display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:9px;color:rgba(255,255,255,.85);font-size:10px;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px rgba(0,0,0,.9);pointer-events:auto; }
   .dash-stage-seek input { width:100%;height:5px;margin:0;accent-color:#8bddff;cursor:pointer; }
-  .dash-stage-transport-buttons { display:flex;justify-content:center;align-items:center;gap:10px; }
-  .dash-stage-transport-buttons button { display:grid;place-items:center;min-width:38px;height:34px;padding:0 10px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.06);color:#f1f4fa;font-size:16px;cursor:pointer; }
-  .dash-stage-transport-buttons button:hover { background:rgba(255,255,255,.13); }
-  .dash-stage-transport-buttons #dashStagePlay { min-width:44px;background:rgba(148,212,255,.2);color:#dff5ff; }
-  .dash-stage-transport-buttons svg { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
-  body.lyrics-focus-mode.lyrics-toolbar-idle .dash-stage-transport { opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.97); }
+  .dash-stage-volume { position:absolute;right:4%;top:50%;display:flex;align-items:center;justify-content:center;width:18px;height:132px;transform:translateY(-50%);pointer-events:auto; }
+  .dash-stage-volume input { appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;width:14px;height:100%;margin:0;padding:0;border:0;border-radius:7px;background:linear-gradient(to top,#fff 0%,#fff var(--volume-percent,100%),rgba(255,255,255,.32) var(--volume-percent,100%),rgba(255,255,255,.32) 100%) no-repeat center / 5px 100%;cursor:pointer; }
+  .dash-stage-volume input::-webkit-slider-runnable-track { width:14px;background:transparent;border:0; }
+  .dash-stage-volume input::-webkit-slider-thumb { -webkit-appearance:none;width:14px;height:14px;margin:0;border:2px solid rgba(0,0,0,.35);border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4); }
+  .dash-stage-volume input::-moz-range-track { width:14px;background:transparent; }
+  .dash-stage-volume input::-moz-range-progress { width:14px;background:transparent; }
+  .dash-stage-volume input::-moz-range-thumb { width:14px;height:14px;border:2px solid rgba(0,0,0,.35);border-radius:50%;background:#fff; }
+  body.lyrics-focus-mode.lyrics-toolbar-idle .dash-stage-transport { opacity:0;pointer-events:none; }
   .dash-stage-art-column { display:flex;flex-direction:column;gap:22px;min-width:0; }
   .dash-stage-cover { display:block;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:0 24px 80px rgba(0,0,0,.38); }
   .dash-stage-track { min-width:0;color:rgba(244,239,255,.56);font-size:11px;letter-spacing:.1em;text-transform:uppercase; }
@@ -2143,7 +2155,11 @@
     .dash-stage-layout { grid-template-columns:minmax(0,1fr);gap:25px;height:auto;max-height:none;min-height:calc(100vh - 32px);margin:0 auto;padding:72px 6px 150px;align-content:center; }
     .dash-stage-art-column { display:flex;flex-direction:column;align-items:center;gap:16px; }
     .dash-stage-art { width:min(100%,min(56vw,280px),max(160px,calc(100vh - 300px))); }
-    .dash-stage-transport { width:92%;padding:8px;gap:8px; }
+    .dash-stage-controls { gap:clamp(4px,1.3vw,10px); }
+    .dash-stage-control { width:34px;height:34px; }
+    .dash-stage-control.play { width:46px;height:46px; }
+    .dash-stage-volume { right:3%;height:min(34vw,100px); }
+    .dash-stage-seek { left:4%;right:4%;bottom:5%;grid-template-columns:30px minmax(0,1fr) 30px;gap:6px; }
     .dash-stage-track strong { font-size:17px; }
     .dash-stage-track small { font-size:12px; }
     .dash-stage-lines { max-height:none;font-size:clamp(22px,6vw,32px); }
@@ -2409,8 +2425,8 @@
   </main>
 
     <section class="dash-lyrics-stage" id="dashLyricsStage" aria-label="Teksty utworu" hidden>
-      <div class="dash-stage-toolbar" id="dashStageToolbar"><button id="dashStageFullscreen" type="button" aria-label="Pełny ekran" title="Pełny ekran">⛶</button><button id="dashStageBackground" type="button" aria-label="Zmień tło wizualizacji" title="Zmień tło wizualizacji">✧</button><button id="dashStageQueue" type="button" aria-label="Kolejka" title="Kolejka">☷</button><button id="dashStageSettings" type="button" aria-label="Ustawienia" title="Ustawienia">⚙</button><button id="dashStageClose" type="button" aria-label="Zamknij tekst">×</button></div>
-      <div class="dash-stage-layout"><div class="dash-stage-art-column"><div class="dash-stage-art"><img class="dash-stage-cover" id="dashStageCover" alt=""><div class="dash-stage-transport" id="dashStageTransport"><div class="dash-stage-seek"><span id="dashStageCurrentTime">0:00</span><input id="dashStageSeek" type="range" min="0" max="1000" value="0" aria-label="Pozycja utworu"><span id="dashStageDuration">0:00</span></div><div class="dash-stage-transport-buttons"><button id="dashStagePrev" type="button" aria-label="Poprzedni utwór" title="Poprzedni utwór">|◀</button><button id="dashStagePlay" type="button" aria-label="Odtwórz lub wstrzymaj" title="Odtwórz lub wstrzymaj">▶</button><button id="dashStageNext" type="button" aria-label="Następny utwór" title="Następny utwór">▶|</button><button id="dashStageMic" type="button" aria-label="Ukryj tekst" title="Ukryj tekst"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button></div></div></div><div class="dash-stage-track"><strong id="dashStageTrackTitle"></strong><small id="dashStageTrackArtist"></small></div></div><div class="dash-stage-lines" id="dashLyricsStageLines"><p data-i18n="Szukam tekstu…">Szukam tekstu…</p></div></div>
+      <div class="dash-stage-toolbar" id="dashStageToolbar"><button id="dashStageFullscreen" type="button" aria-label="Pełny ekran" title="Pełny ekran">⛶</button><button id="dashStageMic" type="button" aria-label="Ukryj tekst" title="Ukryj tekst"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button><button id="dashStageBackground" type="button" aria-label="Zmień tło wizualizacji" title="Zmień tło wizualizacji">✧</button><button id="dashStageQueue" type="button" aria-label="Kolejka" title="Kolejka">☷</button><button id="dashStageSettings" type="button" aria-label="Ustawienia" title="Ustawienia">⚙</button><button id="dashStageClose" type="button" aria-label="Zamknij tekst">×</button></div>
+      <div class="dash-stage-layout"><div class="dash-stage-art-column"><div class="dash-stage-art"><img class="dash-stage-cover" id="dashStageCover" alt=""><div class="dash-stage-transport" id="dashStageTransport"><div class="dash-stage-controls" aria-label="Sterowanie odtwarzaniem"><button class="dash-stage-control mode" id="dashStageShuffle" type="button" aria-label="Losowe odtwarzanie" title="Losowe odtwarzanie"></button><button class="dash-stage-control" id="dashStagePrev" type="button" aria-label="Poprzedni utwór" title="Poprzedni utwór"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M18 20V4L8 12l10 8z"/></svg></button><button class="dash-stage-control play" id="dashStagePlay" type="button" aria-label="Odtwórz lub zatrzymaj" title="Odtwórz lub zatrzymaj"><span id="dashStagePlayIcon"></span></button><button class="dash-stage-control" id="dashStageNext" type="button" aria-label="Następny utwór" title="Następny utwór"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4v16M6 20V4l10 8-10 8z"/></svg></button><button class="dash-stage-control mode" id="dashStageRepeat" type="button" aria-label="Powtarzanie" title="Powtarzanie"></button></div><div class="dash-stage-volume" aria-label="Głośność"><input id="dashStageVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Głośność"></div><div class="dash-stage-seek"><span id="dashStageCurrentTime">0:00</span><input id="dashStageSeek" type="range" min="0" max="1000" value="0" aria-label="Pozycja utworu"><span id="dashStageDuration">0:00</span></div></div></div><div class="dash-stage-track"><strong id="dashStageTrackTitle"></strong><small id="dashStageTrackArtist"></small></div></div><div class="dash-stage-lines" id="dashLyricsStageLines"><p data-i18n="Szukam tekstu…">Szukam tekstu…</p></div></div>
     </section>
   <div class="bottombar" id="bottomBar">
     <div class="bb-left">
@@ -3892,6 +3908,12 @@
   const repeatBtn = document.getElementById('repeatBtn');
   const coverShuffleBtn = document.getElementById('coverShuffleBtn');
   const coverRepeatBtn = document.getElementById('coverRepeatBtn');
+  const dashStageShuffle = document.getElementById('dashStageShuffle');
+  const dashStageRepeat = document.getElementById('dashStageRepeat');
+  const dashStagePlay = document.getElementById('dashStagePlay');
+  const dashStagePlayIcon = document.getElementById('dashStagePlayIcon');
+  const dashStageVolume = document.getElementById('dashStageVolume');
+  const dashStageSeek = document.getElementById('dashStageSeek');
   const libraryHeading = document.getElementById('libraryHeading');
   const libraryTabs = document.getElementById('libraryTabs');
   const libraryToolbar = document.getElementById('libraryToolbar');
@@ -5024,6 +5046,7 @@
     volThumb.style.left = (vol * 100) + '%';
     coverVolumeInput.value = vol;
     coverVolumeInput.style.setProperty('--volume-percent', (vol * 100) + '%');
+    if(dashStageVolume){dashStageVolume.value=vol;dashStageVolume.style.setProperty('--volume-percent',(vol*100)+'%');}
     const icon = vol === 0 || audio.muted ? ICON_VOL_MUTE : (vol < 0.5 ? ICON_VOL_LOW : ICON_VOL_HIGH);
     volIcon.innerHTML = icon;
     coverVolumeIcon.innerHTML = icon;
@@ -5609,6 +5632,8 @@
     const repeatTitles = ['Powtarzanie: wyłączone (R)', 'Powtarzanie: cały album (R)', 'Powtarzanie: jeden utwór (R)'].map(t);
     [shuffleBtn, coverShuffleBtn].forEach(b => { b.classList.toggle('active', shuffleOn); b.title = shuffleTitle; b.setAttribute('aria-pressed', String(shuffleOn)); });
     [repeatBtn, coverRepeatBtn].forEach(b => { b.classList.toggle('active', repeatMode > 0); b.title = repeatTitles[repeatMode]; b.setAttribute('aria-pressed', String(repeatMode > 0)); });
+    if(dashStageShuffle){dashStageShuffle.innerHTML=ICON_SHUFFLE;dashStageShuffle.classList.toggle('active',shuffleOn);dashStageShuffle.title=shuffleTitle;dashStageShuffle.setAttribute('aria-pressed',String(shuffleOn));}
+    if(dashStageRepeat){dashStageRepeat.innerHTML=repIcon;dashStageRepeat.classList.toggle('active',repeatMode>0);dashStageRepeat.title=repeatTitles[repeatMode];dashStageRepeat.setAttribute('aria-pressed',String(repeatMode>0));}
   }
   function cycleRepeat(){ repeatMode = (repeatMode + 1) % 3; savePlayerMode(); updateModeButtons(); }
   function toggleShuffle(){ shuffleOn = !shuffleOn; rebuildQueue(); savePlayerMode(); updateModeButtons(); }
@@ -6005,16 +6030,19 @@
   if(dashLyricsBtn)dashLyricsBtn.addEventListener('click',function(){setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'));});
   const dashStageClose=document.getElementById('dashStageClose');
   if(dashStageClose)dashStageClose.addEventListener('click',function(){setDashboardLyricsFocus(false);if(document.body.classList.contains('fullscreen-mode'))setFullscreen(false);});
-  const dashStagePrev=document.getElementById('dashStagePrev'),dashStagePlay=document.getElementById('dashStagePlay'),dashStageNext=document.getElementById('dashStageNext'),dashStageMic=document.getElementById('dashStageMic'),dashStageSeek=document.getElementById('dashStageSeek');
+  const dashStagePrev=document.getElementById('dashStagePrev'),dashStageNext=document.getElementById('dashStageNext'),dashStageMic=document.getElementById('dashStageMic');
   const dashStageCurrentTime=document.getElementById('dashStageCurrentTime'),dashStageDuration=document.getElementById('dashStageDuration');
   if(dashStagePrev)dashStagePrev.addEventListener('click',function(){prevTrack();});
+  if(dashStageShuffle)dashStageShuffle.addEventListener('click',function(){toggleShuffle();});
+  if(dashStageRepeat)dashStageRepeat.addEventListener('click',function(){cycleRepeat();});
+  if(dashStageVolume)dashStageVolume.addEventListener('input',function(){setVolume(Number(dashStageVolume.value));});
   if(dashStagePlay)dashStagePlay.addEventListener('click',function(){togglePlay();});
   if(dashStageNext)dashStageNext.addEventListener('click',function(){nextTrack(false);});
   if(dashStageMic)dashStageMic.addEventListener('click',function(){setDashboardLyricsFocus(false);if(document.body.classList.contains('fullscreen-mode'))setFullscreen(false);});
   if(dashStageSeek){dashStageSeek.addEventListener('input',function(){if(audio.duration){audio.currentTime=(Number(dashStageSeek.value)/1000)*audio.duration;syncLyricsStageTransport();}});dashStageSeek.addEventListener('change',function(){if(audio.duration)audio.currentTime=(Number(dashStageSeek.value)/1000)*audio.duration;});}
   function syncLyricsStageTransport(){
     if(!dashStagePlay)return;
-    dashStagePlay.textContent=audio.paused?'▶':'Ⅱ';dashStagePlay.setAttribute('aria-label',audio.paused?'Odtwórz utwór':'Wstrzymaj utwór');
+    if(dashStagePlayIcon)dashStagePlayIcon.innerHTML=audio.paused?ICON_PLAY:ICON_PAUSE;dashStagePlay.setAttribute('aria-label',audio.paused?'Odtwórz utwór':'Wstrzymaj utwór');
     const duration=Number(audio.duration)||0,current=Number(audio.currentTime)||0;
     if(dashStageSeek&&document.activeElement!==dashStageSeek)dashStageSeek.value=duration?String(Math.round(current/duration*1000)):'0';
     if(dashStageCurrentTime)dashStageCurrentTime.textContent=formatTime(current);
@@ -10396,6 +10424,8 @@
   function setPlayIcon(isPlaying){
     const html = isPlaying ? ICON_PAUSE : ICON_PLAY;
     mainIcon.innerHTML = html; overlayIcon.innerHTML = html; coverPlayIcon.innerHTML = html;
+    if(dashStagePlayIcon)dashStagePlayIcon.innerHTML=html;
+    if(dashStagePlay)dashStagePlay.setAttribute('aria-label',isPlaying?'Wstrzymaj utwór':'Odtwórz utwór');
     if (isPlaying) playBtn.classList.add('playing'); else playBtn.classList.remove('playing');
   }
 

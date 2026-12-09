@@ -102,11 +102,13 @@ def audit(platform: str, archive: Path) -> None:
           and "const untilNext=nextLine" in html
           and "weights[index]/total" in html,
           "word timings span the verse interval, weighted by token length")
-    check(f"[{platform}] fullscreen transport is centered over album art",
+    check(f"[{platform}] fullscreen transport matches artwork control layout",
           'class="dash-stage-art"><img class="dash-stage-cover"' in html
-          and 'class="dash-stage-transport" id="dashStageTransport"' in html
-          and ".dash-stage-transport { position:absolute;top:50%;left:50%;bottom:auto" in html,
-          "seek and playback controls overlay the artwork")
+          and 'id="dashStageShuffle"' in html and 'id="dashStageRepeat"' in html
+          and 'id="dashStageVolume"' in html and 'id="dashStageSeek"' in html
+          and ".dash-stage-controls { position:absolute;top:50%;left:50%;display:flex;align-items:center" in html
+          and ".dash-stage-control.play { width:52px;height:52px;background:#fff;color:#101116" in html,
+          "icon row, prominent play button, volume and seek controls overlay the artwork")
     check(f"[{platform}] fullscreen has no white scrollbar edges",
           "html:fullscreen,html:fullscreen body,body.fullscreen-mode { scrollbar-width:none" in html
           and "body.fullscreen-mode::-webkit-scrollbar { display:none;width:0;height:0;background:transparent; }" in html,
