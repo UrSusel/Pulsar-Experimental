@@ -174,7 +174,7 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: title and artist transition duration matches the artwork`);
   assert.match(html, /class="fullscreen-cover-blur" aria-hidden="true"/,
     `${platform}: one shared artwork blur layer is present for fullscreen modes`);
-  assert.match(html, /\.fullscreen-cover-blur::before \{[^}]*background-image:var\(--fullscreen-artwork,none\)[^}]*filter:blur\(130px\) brightness\(\.455\) saturate\(1\.12\)/,
+  assert.match(html, /\.fullscreen-cover-blur::before \{[^}]*background-image:var\(--fullscreen-artwork,none\)[^}]*filter:blur\(127px\) brightness\(\.455\) saturate\(1\.12\)/,
     `${platform}: fullscreen uses a deep, subdued album-art blur instead of a pale color wash`);
   assert.match(html, /body\.fullscreen-mode\.three-d-mode \.ambient-3d-canvas \{ opacity:\.18; \}/,
     `${platform}: the palette-reactive canvas stays subtle beneath the fullscreen blur`);
