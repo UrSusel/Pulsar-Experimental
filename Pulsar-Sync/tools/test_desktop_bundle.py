@@ -140,6 +140,7 @@ def audit(platform: str, archive: Path) -> None:
           and "fullscreen-cover-blur" not in html
           and "--fullscreen-artwork" not in html
           and "body.fullscreen-mode.three-d-mode .ambient-3d-canvas { opacity:.18; }" in html
+          and "body.fullscreen-mode .vignette { opacity:.8; }" in html
           and "setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'))" in html
           and "body.fullscreen-mode:not(.lyrics-focus-mode).fullscreen-controls-idle .dash-stage-toolbar { opacity:0;pointer-events:none" in html
           and "body.fullscreen-mode:not(.lyrics-focus-mode).fullscreen-controls-idle .center-seek-row { opacity:0;transform:translateY(10px);pointer-events:none; }" in html

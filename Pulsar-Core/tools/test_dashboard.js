@@ -176,6 +176,8 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: fullscreen artwork blur layers are completely removed`);
   assert.match(html, /body\.fullscreen-mode\.three-d-mode \.ambient-3d-canvas \{ opacity:\.18; \}/,
     `${platform}: the palette-reactive canvas stays subtle in fullscreen`);
+  assert.match(html, /body\.fullscreen-mode \.vignette \{ opacity:\.8; \}/,
+    `${platform}: fullscreen vignette dimming is reduced to 80 percent`);
   assert.match(html, /body\.fullscreen-mode \.cover-controls \{ gap:clamp\(8px,2vw,22px\);opacity:1; \}[\s\S]*?body\.fullscreen-mode \.cover-control\.play-cover \{ width:52px;height:52px; \}/,
     `${platform}: standard fullscreen transport matches the lyrics-stage control row`);
   assert.match(html, /body\.fullscreen-mode \.cover-wrap > \.fullscreen-btn,body\.fullscreen-mode \.cover-wrap > \.cover-add-btn \{ display:none !important; \}/,
