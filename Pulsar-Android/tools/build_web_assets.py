@@ -117,8 +117,8 @@ def build(archive: Path, out_dir: Path, bridge: Path, drive_sync: Path) -> None:
         ('  <script src="neutralino.js"></script>\n', ""),
         ('  <script src="desktop.js"></script>\n',
          '  <script src="android-bridge.js"></script>\n  <script src="drive-sync.js"></script>\n'),
-        ("if (/Linux/i.test(navigator.platform || navigator.userAgent || '') && decodeErrStreak === 2){",
-         "if (!window.__pulsarAndroid && /Linux/i.test(navigator.platform || navigator.userAgent || '') && decodeErrStreak === 2){"),
+        ("      const isLinux=/Linux/i.test(navigator.platform || navigator.userAgent || '');",
+         "      const isLinux=!window.__pulsarAndroid&&/Linux/i.test(navigator.platform || navigator.userAgent || '');"),
     ]
     for old, new in replacements:
         if html.count(old) != 1:

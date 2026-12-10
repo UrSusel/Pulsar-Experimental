@@ -67,8 +67,15 @@ def check(platform: str) -> None:
             source.find('id="centerSeekRow"', stack_markup),
             f"{platform}: cover art and lyrics are not arranged in a single vertical stack")
     require("body.retro-mode .cover-display-stack > #lyricsBox," in source and
-            "position:static !important;" in source,
-            f"{platform}: retro lyrics can overlay the cover art")
+            "position:static !important;" in source and
+            "align-self:stretch; order:4;" in source and
+            "border:0; border-radius:0; background:transparent;" in source,
+            f"{platform}: lyrics sit below the track metadata without a surrounding panel")
+    require("body.retro-mode .cover-display-stack > .volume-wrap { order:1; }" in source and
+            "body.retro-mode .cover-display-stack > .track-title { position:relative; left:auto !important; order:2;" in source and
+            "body.retro-mode .cover-display-stack > .track-artist { position:relative; left:auto !important; order:3;" in source and
+            "background:rgba(4,15,22,.28); backdrop-filter:blur(3px);" in source,
+            f"{platform}: metadata comes before lyrics and only lyric lines have a light backdrop")
     require("body.retro-mode .cover-display-stack > #coverWrap { position:relative !important;" in source and
             "visibility:visible !important;" in source,
             f"{platform}: cover art can disappear when retro lyrics are enabled")

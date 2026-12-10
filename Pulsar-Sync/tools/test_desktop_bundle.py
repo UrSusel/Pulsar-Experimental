@@ -137,7 +137,8 @@ def audit(platform: str, archive: Path) -> None:
           and "body.fullscreen-mode .dash-stage-art { width:var(--fullscreen-art-size); }" in html
           and "body.fullscreen-mode .dash-lyrics-stage::before { display:none; }" in html
           and "body.fullscreen-mode .fullscreen-cover-blur { display:block; }" in html
-          and "filter:blur(96px) brightness(.62) saturate(1.55)" in html
+          and "filter:blur(128px) brightness(.44) saturate(1.12)" in html
+          and "body.fullscreen-mode.three-d-mode .ambient-3d-canvas { opacity:.18; }" in html
           and "document.body.style.setProperty('--fullscreen-artwork',fullscreenArtwork)" in html
           and "setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'))" in html
           and "body.fullscreen-mode:not(.lyrics-focus-mode).fullscreen-controls-idle .dash-stage-toolbar { opacity:0;pointer-events:none" in html
@@ -150,8 +151,13 @@ def audit(platform: str, archive: Path) -> None:
           and "lyricsOn=!lyricsOn;" in html
           and "if(lyricsOn)refreshLyrics();" in html
           and "body.retro-mode .cover-display-stack > #lyricsBox[hidden] { display:none !important; }" in html
+          and "align-self:stretch; order:4;" in html
+          and "border:0; border-radius:0; background:transparent;" in html
+          and "background:rgba(4,15,22,.28); backdrop-filter:blur(3px);" in html
+          and "body.lyrics-side .lyrics-box {\n      position: fixed; right: clamp(24px, 5vw, 96px); left: auto;" in html
+          and "if(document.body.classList.contains('lyrics-focus-mode')){\n      setDashboardLyricsFocus(false);" in html
           and "fsLyricsBtnEl.addEventListener('click', function(e){e.stopPropagation();togglePlayerLyrics();});" in html,
-          "classic cover stays in place and lyrics appear in the stacked panel below it")
+          "classic inline lyrics keep their text backdrop; standard fullscreen places lyrics right and the mic cycles fullscreen lyrics states")
     check(f"[{platform}] More Library exposes only For You, Web, and Listening",
           'id="dashSidebarMore" type="button" data-library-view="net"' in html
           and "libraryPanel.classList.toggle('discovery-mode',legacyView.id==='dashSidebarMore')" in html

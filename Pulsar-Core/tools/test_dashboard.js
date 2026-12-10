@@ -166,8 +166,10 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: fullscreen artwork has the same dimensions in both modes`);
   assert.match(html, /class="fullscreen-cover-blur" aria-hidden="true"/,
     `${platform}: one shared artwork blur layer is present for fullscreen modes`);
-  assert.match(html, /\.fullscreen-cover-blur::before \{[^}]*background-image:var\(--fullscreen-artwork,none\)[^}]*filter:blur\(96px\)/,
-    `${platform}: fullscreen uses the strong artwork blur treatment`);
+  assert.match(html, /\.fullscreen-cover-blur::before \{[^}]*background-image:var\(--fullscreen-artwork,none\)[^}]*filter:blur\(128px\) brightness\(\.44\) saturate\(1\.12\)/,
+    `${platform}: fullscreen uses a deep, subdued album-art blur instead of a pale color wash`);
+  assert.match(html, /body\.fullscreen-mode\.three-d-mode \.ambient-3d-canvas \{ opacity:\.18; \}/,
+    `${platform}: the palette-reactive canvas stays subtle beneath the fullscreen blur`);
   assert.match(html, /body\.fullscreen-mode \.fullscreen-cover-blur \{ display:block; \}/,
     `${platform}: the shared blur layer is visible in fullscreen with and without lyrics`);
   assert.match(html, /document\.body\.style\.setProperty\('--fullscreen-artwork',fullscreenArtwork\)/,
@@ -192,10 +194,14 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: the GPU background is layered above the page background in every view`);
   assert.match(html, /body\.dashboard-shell\.three-d-mode:not\(\.fullscreen-mode\) \.player \{ background:linear-gradient/,
     `${platform}: dashboard surfaces let the active 3D background show through`);
-  assert.match(html, /function togglePlayerLyrics\(\)\{\s*if\(document\.body\.classList\.contains\('retro-mode'\)\)\{[\s\S]*?lyricsOn=!lyricsOn;[\s\S]*?lyricsSetBox\(\);[\s\S]*?if\(lyricsOn\)refreshLyrics\(\);[\s\S]*?return;\s*\}[\s\S]*?setDashboardLyricsFocus\(!document\.body\.classList\.contains\('lyrics-focus-mode'\)\);\s*\}/,
-    `${platform}: classic player microphone toggles inline lyrics while other modes keep the focused lyrics stage`);
-  assert.match(html, /body\.retro-mode \.cover-display-stack > #lyricsBox[^}]*order:1[^}]*max-height:min\(25vh,220px\)/,
-    `${platform}: classic player lyrics render in a scrollable area immediately below the cover`);
+  assert.match(html, /function togglePlayerLyrics\(\)\{\s*if\(document\.body\.classList\.contains\('retro-mode'\)\)\{[\s\S]*?lyricsOn=!lyricsOn;[\s\S]*?lyricsSetBox\(\);[\s\S]*?if\(lyricsOn\)refreshLyrics\(\);[\s\S]*?return;\s*\}[\s\S]*?if\(document\.body\.classList\.contains\('lyrics-focus-mode'\)\)\{\s*setDashboardLyricsFocus\(false\);[\s\S]*?setFullscreen\(true\);[\s\S]*?\}else\{\s*setFullscreen\(true\);\s*setDashboardLyricsFocus\(true\);\s*\}/,
+    `${platform}: standard microphone switches between lyrics focus and fullscreen without lyrics; retro microphone stays inline`);
+  assert.match(html, /body\.lyrics-side \.lyrics-box \{\s*position: fixed; right: clamp\(24px, 5vw, 96px\); left: auto;/,
+    `${platform}: standard player places lyrics on the right and leaves artwork on the left`);
+  assert.match(html, /body\.retro-mode \.cover-display-stack > #lyricsBox[^}]*order:4[^}]*max-height:min\(25vh,220px\)[^}]*border:0[^}]*background:transparent/,
+    `${platform}: classic lyrics render below the track metadata without a surrounding panel`);
+  assert.match(html, /body\.retro-mode \.cover-display-stack \.lyrics-line \{[^}]*background:rgba\(4,15,22,\.28\)/,
+    `${platform}: only individual lyric lines receive a subtle backdrop`);
   assert.match(html, /fsLyricsBtnEl\.addEventListener\('click',[^\n]*togglePlayerLyrics\(\)/,
     `${platform}: the cover microphone keeps the classic player in place while showing lyrics`);
   assert.match(html, /\.dash-lyrics-preview[^}]*overflow:auto/,
