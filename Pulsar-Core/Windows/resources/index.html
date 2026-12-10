@@ -63,8 +63,8 @@
     mix-blend-mode: screen;
   }
   body.three-d-mode .ambient-3d-canvas { z-index:0;opacity:1; }
-  /* Let the album-art blur remain the fullscreen backdrop; keep the palette-reactive scene subtle. */
-  body.fullscreen-mode.three-d-mode .ambient-3d-canvas { opacity:.18; }
+  /* Keep the 3D scene dominant; album art only adds a faint color wash. */
+  body.fullscreen-mode.three-d-mode .ambient-3d-canvas { opacity:.78; }
   body.dashboard-shell.three-d-mode:not(.fullscreen-mode) .player { background:linear-gradient(145deg,rgba(18,25,36,.5),rgba(10,14,21,.44)); }
   body.dashboard-shell.three-d-mode:not(.fullscreen-mode) .dashboard-nowplaying { background:linear-gradient(160deg,rgba(18,26,37,.62),rgba(8,14,22,.64)); }
   body.retro-mode.three-d-mode .player { background:linear-gradient(145deg,rgba(18,43,64,.55),rgba(4,15,29,.62)); }
@@ -200,8 +200,8 @@
     to { transform: translate(calc(var(--slice-dx, 0%) - 8%), calc(var(--slice-dy, 0%) - 4%)) rotate(5deg) scale(1.16); }
   }
 
-  .fullscreen-cover-blur { position:fixed;inset:-16%;z-index:0;display:none;overflow:hidden;pointer-events:none; }
-  .fullscreen-cover-blur::before { content:"";position:absolute;inset:0;background-image:var(--fullscreen-artwork,none);background-position:center;background-size:cover;filter:blur(10px);opacity:.76;transform:scale(1.18); }
+  .fullscreen-cover-blur { position:fixed;inset:-16%;z-index:-1;display:none;overflow:hidden;pointer-events:none; }
+  .fullscreen-cover-blur::before { content:"";position:absolute;inset:0;background-image:var(--fullscreen-artwork,none);background-position:center;background-size:cover;filter:blur(10px);opacity:.18;transform:scale(1.18); }
   body.fullscreen-mode .fullscreen-cover-blur { display:block; }
   .vignette {
     position: fixed; inset: 0; z-index: -3; pointer-events: none;

@@ -182,8 +182,12 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: fullscreen blur follows the current track artwork`);
   assert.doesNotMatch(html, /--lyrics-artwork|dash-lyrics-stage::before/,
     `${platform}: lyrics focus does not add a second heavy artwork blur`);
-  assert.match(html, /body\.fullscreen-mode\.three-d-mode \.ambient-3d-canvas \{ opacity:\.18; \}/,
-    `${platform}: the palette-reactive canvas stays subtle in fullscreen`);
+  assert.match(html, /body\.fullscreen-mode\.three-d-mode \.ambient-3d-canvas \{ opacity:\.78; \}/,
+    `${platform}: the 3D canvas remains prominent in fullscreen`);
+  assert.match(html, /\.fullscreen-cover-blur \{ position:fixed;inset:-16%;z-index:-1;display:none;/,
+    `${platform}: the artwork blur sits behind the 3D fullscreen scene`);
+  assert.match(html, /background-size:cover;filter:blur\(10px\);opacity:\.18;/,
+    `${platform}: fullscreen artwork is only a faint blurred color wash`);
   assert.match(html, /body\.fullscreen-mode \.vignette \{ opacity:\.1; \}/,
     `${platform}: fullscreen vignette overlay opacity is reduced to 10 percent`);
   assert.match(html, /body\.fullscreen-mode \.cover-controls \{ gap:clamp\(8px,2vw,22px\);opacity:1; \}[\s\S]*?body\.fullscreen-mode \.cover-control\.play-cover \{ width:52px;height:52px; \}/,

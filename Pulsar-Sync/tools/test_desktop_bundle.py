@@ -136,12 +136,13 @@ def audit(platform: str, archive: Path) -> None:
           and "body.fullscreen-mode .cover-wrap { width:var(--fullscreen-art-size);height:var(--fullscreen-art-size); }" in html
           and "body.fullscreen-mode .dash-stage-art { width:var(--fullscreen-art-size); }" in html
           and 'class="fullscreen-cover-blur" aria-hidden="true"' in html
-          and "filter:blur(10px)" in html
+          and "filter:blur(10px);opacity:.18;" in html
+          and ".fullscreen-cover-blur { position:fixed;inset:-16%;z-index:-1;display:none;" in html
           and "body.fullscreen-mode .fullscreen-cover-blur { display:block; }" in html
           and "document.body.style.setProperty('--fullscreen-artwork',fullscreenArtwork)" in html
           and "dash-lyrics-stage::before" not in html
           and "--lyrics-artwork" not in html
-          and "body.fullscreen-mode.three-d-mode .ambient-3d-canvas { opacity:.18; }" in html
+          and "body.fullscreen-mode.three-d-mode .ambient-3d-canvas { opacity:.78; }" in html
           and "body.fullscreen-mode .vignette { opacity:.1; }" in html
           and "setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'))" in html
           and "body.fullscreen-mode:not(.lyrics-focus-mode).fullscreen-controls-idle .dash-stage-toolbar { opacity:0;pointer-events:none" in html
