@@ -172,8 +172,16 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: old cover fades away smoothly after the new one loads`);
   assert.match(html, /\.fullscreen-track-label-in \{ animation:fullscreenTrackLabelIn \.58s/,
     `${platform}: title and artist transition duration matches the artwork`);
-  assert.doesNotMatch(html, /fullscreen-cover-blur|--fullscreen-artwork|--lyrics-artwork|dash-lyrics-stage::before/,
-    `${platform}: fullscreen artwork blur layers are completely removed`);
+  assert.match(html, /class="fullscreen-cover-blur" aria-hidden="true"/,
+    `${platform}: one shared artwork blur layer is present for fullscreen modes`);
+  assert.match(html, /\.fullscreen-cover-blur::before \{[^}]*background-image:var\(--fullscreen-artwork,none\)[^}]*filter:blur\(10px\)/,
+    `${platform}: fullscreen artwork uses a subtle 10px blur`);
+  assert.match(html, /body\.fullscreen-mode \.fullscreen-cover-blur \{ display:block; \}/,
+    `${platform}: the low-radius blur is visible in fullscreen`);
+  assert.match(html, /document\.body\.style\.setProperty\('--fullscreen-artwork',fullscreenArtwork\)/,
+    `${platform}: fullscreen blur follows the current track artwork`);
+  assert.doesNotMatch(html, /--lyrics-artwork|dash-lyrics-stage::before/,
+    `${platform}: lyrics focus does not add a second heavy artwork blur`);
   assert.match(html, /body\.fullscreen-mode\.three-d-mode \.ambient-3d-canvas \{ opacity:\.18; \}/,
     `${platform}: the palette-reactive canvas stays subtle in fullscreen`);
   assert.match(html, /body\.fullscreen-mode \.vignette \{ opacity:\.8; \}/,

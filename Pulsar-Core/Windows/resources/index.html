@@ -200,6 +200,9 @@
     to { transform: translate(calc(var(--slice-dx, 0%) - 8%), calc(var(--slice-dy, 0%) - 4%)) rotate(5deg) scale(1.16); }
   }
 
+  .fullscreen-cover-blur { position:fixed;inset:-16%;z-index:0;display:none;overflow:hidden;pointer-events:none; }
+  .fullscreen-cover-blur::before { content:"";position:absolute;inset:0;background-image:var(--fullscreen-artwork,none);background-position:center;background-size:cover;filter:blur(10px);opacity:.76;transform:scale(1.18); }
+  body.fullscreen-mode .fullscreen-cover-blur { display:block; }
   .vignette {
     position: fixed; inset: 0; z-index: -3; pointer-events: none;
     background:
@@ -2389,6 +2392,7 @@
   </div>
   <div class="bg-grain" aria-hidden="true"></div>
   <canvas class="ambient-3d-canvas" id="ambient3dCanvas" aria-hidden="true"></canvas>
+  <div class="fullscreen-cover-blur" aria-hidden="true"></div>
   <div class="vignette"></div>
 
   <aside class="dash-sidebar" id="dashSidebar" aria-label="Nawigacja biblioteki">
@@ -6028,6 +6032,8 @@
     const artist=track?txArtist(track.artist||''):t('Choose a track from your library');
     const art=track?(activeOnlineTrack?activeOnlineTrack.coverUrl:coverUrlOf(track)):DEFAULT_COVER;
     titleEl.textContent=title;artistEl.textContent=artist;coverEl.src=art;
+    const fullscreenArtwork='url("'+String(art||'').replace(/["\\\r\n]/g,'')+'")';
+    document.body.style.setProperty('--fullscreen-artwork',fullscreenArtwork);
     const isFav=!!(track&&!activeOnlineTrack&&track.fav);
     if(favBtn){favBtn.textContent=isFav?'♥':'♡';favBtn.classList.toggle('active',isFav);favBtn.disabled=!track||!!activeOnlineTrack;}
     const stageTitle=document.getElementById('dashStageTrackTitle'),stageArtist=document.getElementById('dashStageTrackArtist'),stageCover=document.getElementById('dashStageCover');
