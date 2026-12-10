@@ -1,2 +1,2 @@
-cb1a0029722d7890b7ce43c109ae56f9cd57d63acc97b9811ec25cfcdbf63f02  Pulsar-Desktop.zip
-928831c11efbb1b293940bcf6ab3db179bee94768f8504b19a11808f422c2518  Pulsar-Linux.zip
+825b0d270d266ee737254b1cdb6de85e34c2fb01ff3f0231a72cbb35b14d42e3  Pulsar-Desktop.zip
+92fb24d386f316e84c0b1cebd8c37afeaf65c46c1ed5dc33f6995d4c7c3f01e0  Pulsar-Linux.zip
