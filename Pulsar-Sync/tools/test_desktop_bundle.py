@@ -144,6 +144,14 @@ def audit(platform: str, archive: Path) -> None:
           and "body.fullscreen-mode:not(.lyrics-focus-mode).fullscreen-controls-idle .center-seek-row { opacity:0;transform:translateY(10px);pointer-events:none; }" in html
           and "fullscreenControlsTimer=setTimeout(function()" in html,
           "shared toolbar/art size/background and microphone toggles lyrics without leaving fullscreen")
+    check(f"[{platform}] classic player microphone shows lyrics below the cover",
+          "function togglePlayerLyrics()" in html
+          and "if(document.body.classList.contains('retro-mode'))" in html
+          and "lyricsOn=!lyricsOn;" in html
+          and "if(lyricsOn)refreshLyrics();" in html
+          and "body.retro-mode .cover-display-stack > #lyricsBox[hidden] { display:none !important; }" in html
+          and "fsLyricsBtnEl.addEventListener('click', function(e){e.stopPropagation();togglePlayerLyrics();});" in html,
+          "classic cover stays in place and lyrics appear in the stacked panel below it")
     check(f"[{platform}] More Library exposes only For You, Web, and Listening",
           'id="dashSidebarMore" type="button" data-library-view="net"' in html
           and "libraryPanel.classList.toggle('discovery-mode',legacyView.id==='dashSidebarMore')" in html

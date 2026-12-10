@@ -192,8 +192,12 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: the GPU background is layered above the page background in every view`);
   assert.match(html, /body\.dashboard-shell\.three-d-mode:not\(\.fullscreen-mode\) \.player \{ background:linear-gradient/,
     `${platform}: dashboard surfaces let the active 3D background show through`);
-  assert.match(html, /id="lyricsBtn"[\s\S]*?setDashboardLyricsFocus\(!document\.body\.classList\.contains\('lyrics-focus-mode'\)\)/,
-    `${platform}: the microphone lyrics control opens the center stage instead of toggling the legacy lyrics pane`);
+  assert.match(html, /function togglePlayerLyrics\(\)\{\s*if\(document\.body\.classList\.contains\('retro-mode'\)\)\{[\s\S]*?lyricsOn=!lyricsOn;[\s\S]*?lyricsSetBox\(\);[\s\S]*?if\(lyricsOn\)refreshLyrics\(\);[\s\S]*?return;\s*\}[\s\S]*?setDashboardLyricsFocus\(!document\.body\.classList\.contains\('lyrics-focus-mode'\)\);\s*\}/,
+    `${platform}: classic player microphone toggles inline lyrics while other modes keep the focused lyrics stage`);
+  assert.match(html, /body\.retro-mode \.cover-display-stack > #lyricsBox[^}]*order:1[^}]*max-height:min\(25vh,220px\)/,
+    `${platform}: classic player lyrics render in a scrollable area immediately below the cover`);
+  assert.match(html, /fsLyricsBtnEl\.addEventListener\('click',[^\n]*togglePlayerLyrics\(\)/,
+    `${platform}: the cover microphone keeps the classic player in place while showing lyrics`);
   assert.match(html, /\.dash-lyrics-preview[^}]*overflow:auto/,
     `${platform}: the right-side lyrics preview can scroll through the full song`);
   assert.match(html, /\.dash-preview-line\.active[^}]*color:#fff/,

@@ -11518,18 +11518,29 @@
   const lyricsBtnEl = document.getElementById('lyricsBtn');
   const fsLyricsBtnEl = document.getElementById('fsLyricsBtn');
   function lyricsSyncButtons(){
-    const focused=document.body.classList.contains('lyrics-focus-mode');
-    [lyricsBtnEl,fsLyricsBtnEl].forEach(function(button){if(button){button.classList.toggle('active',focused);button.setAttribute('aria-pressed',focused?'true':'false');}});
+    const active=document.body.classList.contains('retro-mode')?lyricsOn:document.body.classList.contains('lyrics-focus-mode');
+    [lyricsBtnEl,fsLyricsBtnEl].forEach(function(button){if(button){button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');}});
+  }
+  function togglePlayerLyrics(){
+    if(document.body.classList.contains('retro-mode')){
+      lyricsOn=!lyricsOn;
+      try { localStorage.setItem('playerLyricsOn',lyricsOn?'1':'0'); } catch(e){}
+      lyricsSetBox();
+      lyricsSyncButtons();
+      if(lyricsOn)refreshLyrics();
+      return;
+    }
+    setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'));
   }
   if (fsLyricsBtnEl){
     fsLyricsBtnEl.classList.remove('active');
     fsLyricsBtnEl.setAttribute('aria-pressed','false');
-    fsLyricsBtnEl.addEventListener('click', function(e){e.stopPropagation();setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'));});
+    fsLyricsBtnEl.addEventListener('click', function(e){e.stopPropagation();togglePlayerLyrics();});
   }
   if (lyricsBtnEl){
     lyricsBtnEl.classList.remove('active');
     lyricsBtnEl.setAttribute('aria-pressed','false');
-    lyricsBtnEl.addEventListener('click', function(e){e.stopPropagation();setDashboardLyricsFocus(!document.body.classList.contains('lyrics-focus-mode'));});
+    lyricsBtnEl.addEventListener('click', function(e){e.stopPropagation();togglePlayerLyrics();});
   }
 
   function updateAmbientMotion(timestamp){
