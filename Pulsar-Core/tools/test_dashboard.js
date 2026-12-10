@@ -172,18 +172,10 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: old cover fades away smoothly after the new one loads`);
   assert.match(html, /\.fullscreen-track-label-in \{ animation:fullscreenTrackLabelIn \.58s/,
     `${platform}: title and artist transition duration matches the artwork`);
-  assert.match(html, /class="fullscreen-cover-blur" aria-hidden="true"/,
-    `${platform}: one shared artwork blur layer is present for fullscreen modes`);
-  assert.match(html, /\.fullscreen-cover-blur::before \{[^}]*background-image:var\(--fullscreen-artwork,none\)[^}]*filter:blur\(50px\) brightness\(\.47\) saturate\(1\.12\)/,
-    `${platform}: fullscreen uses a deep, subdued album-art blur instead of a pale color wash`);
+  assert.doesNotMatch(html, /fullscreen-cover-blur|--fullscreen-artwork|--lyrics-artwork|dash-lyrics-stage::before/,
+    `${platform}: fullscreen artwork blur layers are completely removed`);
   assert.match(html, /body\.fullscreen-mode\.three-d-mode \.ambient-3d-canvas \{ opacity:\.18; \}/,
-    `${platform}: the palette-reactive canvas stays subtle beneath the fullscreen blur`);
-  assert.match(html, /body\.fullscreen-mode \.fullscreen-cover-blur \{ display:block; \}/,
-    `${platform}: the shared blur layer is visible in fullscreen with and without lyrics`);
-  assert.match(html, /document\.body\.style\.setProperty\('--fullscreen-artwork',fullscreenArtwork\)/,
-    `${platform}: the shared blur layer follows the current track artwork`);
-  assert.match(html, /body\.fullscreen-mode \.dash-lyrics-stage \{ background:transparent; \}[\s\S]*?body\.fullscreen-mode \.dash-lyrics-stage::before \{ display:none; \}/,
-    `${platform}: lyrics stage reveals the same shared ambient blur as fullscreen without lyrics`);
+    `${platform}: the palette-reactive canvas stays subtle in fullscreen`);
   assert.match(html, /body\.fullscreen-mode \.cover-controls \{ gap:clamp\(8px,2vw,22px\);opacity:1; \}[\s\S]*?body\.fullscreen-mode \.cover-control\.play-cover \{ width:52px;height:52px; \}/,
     `${platform}: standard fullscreen transport matches the lyrics-stage control row`);
   assert.match(html, /body\.fullscreen-mode \.cover-wrap > \.fullscreen-btn,body\.fullscreen-mode \.cover-wrap > \.cover-add-btn \{ display:none !important; \}/,
