@@ -1054,6 +1054,15 @@
   .swap-anim { animation: swapIn .46s cubic-bezier(.22,.8,.3,1) both; }
   @keyframes coverIn { 0% { opacity: 0; transform: scale(.965) translateY(8px); filter: blur(5px) saturate(.78); } 58% { opacity: .86; } 100% { opacity: 1; transform: none; filter: blur(0) saturate(1); } }
   .cover-swap-anim { animation: coverIn .62s cubic-bezier(.22,.8,.3,1) both; }
+  @keyframes fullscreenTrackLabelIn {
+    0% { opacity:0; transform:translateY(10px); filter:blur(7px); }
+    65% { opacity:.82; filter:blur(1px); }
+    100% { opacity:1; transform:none; filter:none; }
+  }
+  .fullscreen-track-label-in { animation:fullscreenTrackLabelIn .58s cubic-bezier(.22,.8,.3,1) both; }
+  .fullscreen-art-outgoing { position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none; }
+  .fullscreen-art-outgoing.leaving { animation:fullscreenArtOut .58s ease both; }
+  @keyframes fullscreenArtOut { to { opacity:0;transform:scale(1.025);filter:blur(5px); } }
   @keyframes menuIn { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
   .menu-in { animation: menuIn .26s cubic-bezier(.22,.8,.3,1) both; transform-origin: top right; }
   @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -5285,6 +5294,7 @@
 
   coverImg.addEventListener('load', function(){
     coverImg.style.opacity = 1;
+    finishFullscreenArtworkSwap(coverImg);
     bbThumb.style.opacity = 1;
     animSwap(coverImg, 'cover-swap-anim');
     animSwap(bbThumb, 'cover-swap-anim');
@@ -5293,6 +5303,7 @@
   });
   coverImg.addEventListener('error', function(){
     coverImg.style.opacity = 1;
+    finishFullscreenArtworkSwap(coverImg);
     bbThumb.style.opacity = 1;
   });
 
@@ -5966,6 +5977,54 @@
       scanPlaylistDurations(album);
     }
   }
+  const fullscreenOutgoingArtwork = new WeakMap();
+  function prepareFullscreenArtworkSwap(img){
+    if(!img||!document.body.classList.contains('fullscreen-mode')||!img.complete||!img.naturalWidth)return;
+    const parent=img.parentElement;
+    if(!parent)return;
+    parent.querySelectorAll('.fullscreen-art-outgoing').forEach(function(node){node.remove();});
+    const outgoing=img.cloneNode(false);
+    outgoing.removeAttribute('id');outgoing.removeAttribute('class');outgoing.removeAttribute('style');
+    outgoing.className='fullscreen-art-outgoing';outgoing.alt='';outgoing.setAttribute('aria-hidden','true');
+    outgoing.src=img.currentSrc||img.src;
+    parent.appendChild(outgoing);
+    fullscreenOutgoingArtwork.set(img,outgoing);
+  }
+  function finishFullscreenArtworkSwap(img){
+    const outgoing=img&&fullscreenOutgoingArtwork.get(img);
+    if(!outgoing)return;
+    fullscreenOutgoingArtwork.delete(img);
+    const remove=function(){outgoing.remove();};
+    outgoing.addEventListener('animationend',remove,{once:true});
+    outgoing.classList.add('leaving');
+    setTimeout(remove,750);
+  }
+  function setDashboardArtwork(img,url){
+    if(!img||!url)return;
+    const next=String(url),current=img.getAttribute('src')||'';
+    if(current===next)return;
+    const animate=document.body.classList.contains('fullscreen-mode')&&img.complete&&img.naturalWidth>0;
+    if(animate){
+      prepareFullscreenArtworkSwap(img);
+      img.style.opacity='0';
+      let done=false;
+      const reveal=function(){
+        if(done)return;done=true;
+        img.removeEventListener('load',reveal);img.removeEventListener('error',reveal);
+        img.style.opacity='1';animSwap(img,'cover-swap-anim');finishFullscreenArtworkSwap(img);
+      };
+      img.addEventListener('load',reveal);img.addEventListener('error',reveal);
+      img.src=next;
+      if(img.complete&&img.naturalWidth>0)reveal();
+    }else img.src=next;
+  }
+  function setDashboardTrackLabel(el,value){
+    if(!el)return;
+    const next=String(value==null?'':value);
+    if(el.textContent===next)return;
+    el.textContent=next;
+    if(document.body.classList.contains('fullscreen-mode'))animSwap(el,'fullscreen-track-label-in');
+  }
   function syncDashboardNowPlaying(){
     const titleEl=document.getElementById('dashNowTitle'),artistEl=document.getElementById('dashNowArtist'),coverEl=document.getElementById('dashNowCover'),favBtn=document.getElementById('dashNowFav');
     if(!titleEl||!coverEl)return;
@@ -5981,9 +6040,9 @@
     const isFav=!!(track&&!activeOnlineTrack&&track.fav);
     if(favBtn){favBtn.textContent=isFav?'♥':'♡';favBtn.classList.toggle('active',isFav);favBtn.disabled=!track||!!activeOnlineTrack;}
     const stageTitle=document.getElementById('dashStageTrackTitle'),stageArtist=document.getElementById('dashStageTrackArtist'),stageCover=document.getElementById('dashStageCover');
-    if(stageTitle)stageTitle.textContent=title;
-    if(stageArtist)stageArtist.textContent=artist;
-    if(stageCover)stageCover.src=art;
+    setDashboardTrackLabel(stageTitle,title);
+    setDashboardTrackLabel(stageArtist,artist);
+    setDashboardArtwork(stageCover,art);
     renderDashboardLyricsPreview();
     if(document.body.classList.contains('lyrics-focus-mode'))renderDashboardLyricsStage();
   }
@@ -6086,9 +6145,9 @@
     const track=activeOnlineTrack||(currentIndex>-1?tracks[currentIndex]:null);
     const cover=document.getElementById('dashStageCover');
     const title=document.getElementById('dashStageTrackTitle'),artist=document.getElementById('dashStageTrackArtist');
-    if(cover)cover.src=track?(activeOnlineTrack?activeOnlineTrack.coverUrl:coverUrlOf(track)):DEFAULT_COVER;
-    if(title)title.textContent=track?(track.title||track.name||''):'Choose a track';
-    if(artist)artist.textContent=track?(track.artist||''):' ';
+    setDashboardArtwork(cover,track?(activeOnlineTrack?activeOnlineTrack.coverUrl:coverUrlOf(track)):DEFAULT_COVER);
+    setDashboardTrackLabel(title,track?(track.title||track.name||''):'Choose a track');
+    setDashboardTrackLabel(artist,track?(track.artist||''):' ');
     syncLyricsStageTransport();
     if(!lyricsData){host.innerHTML='<p>'+escapeHtml(t(track?'Szukam tekstu…':'Choose a track from your library'))+'</p>';host.dataset.activeIndex='';return;}
     const lines=dashboardLyricTimeline();
@@ -7201,8 +7260,12 @@
     const albumName = activeOnlineTrack ? 'YouTube' : currentAlbumName();
     const sub = artist + (albumName ? ' • ♫ ' + albumName : '');
     if (trackTitleEl.textContent !== title){
-      trackTitleEl.textContent = title; trackArtistEl.textContent = sub;
-      animSwap(trackTitleEl, 'swap-anim'); animSwap(trackArtistEl, 'swap-anim');
+      trackTitleEl.textContent = title;
+      animSwap(trackTitleEl, document.body.classList.contains('fullscreen-mode') ? 'fullscreen-track-label-in' : 'swap-anim');
+    }
+    if (trackArtistEl.textContent !== sub){
+      trackArtistEl.textContent = sub;
+      animSwap(trackArtistEl, document.body.classList.contains('fullscreen-mode') ? 'fullscreen-track-label-in' : 'swap-anim');
     }
     if (bbTitle.textContent !== title){
       bbTitle.textContent = title; bbArtist.textContent = sub;
@@ -7284,7 +7347,8 @@
     const current = coverImg.getAttribute('src') || '';
     const changed = current !== url;
     if (changed){
-      // Najpierw wygaszamy poprzednią okładkę; animację wejścia uruchamia dopiero load nowego obrazu.
+      // Keep the previous fullscreen frame above the incoming cover until its fade completes.
+      prepareFullscreenArtworkSwap(coverImg);
       coverImg.style.opacity = 0;
       bbThumb.style.opacity = 0;
       coverImg.classList.remove('cover-swap-anim');

@@ -164,6 +164,14 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: fullscreen controls auto-hide after inactivity even while paused`);
   assert.match(html, /body\.fullscreen-mode \.cover-wrap \{ width:var\(--fullscreen-art-size\);height:var\(--fullscreen-art-size\); \}[\s\S]*?body\.fullscreen-mode \.dash-stage-art \{ width:var\(--fullscreen-art-size\); \}/,
     `${platform}: fullscreen artwork has the same dimensions in both modes`);
+  assert.match(html, /function prepareFullscreenArtworkSwap\(img\)[\s\S]*?function finishFullscreenArtworkSwap\(img\)[\s\S]*?function setDashboardArtwork\(img,url\)[\s\S]*?finishFullscreenArtworkSwap\(img\)/,
+    `${platform}: fullscreen artwork crossfades old and new covers without a blank frame`);
+  assert.match(html, /function setDashboardTrackLabel\(el,value\)[\s\S]*?fullscreen-track-label-in/,
+    `${platform}: fullscreen track title and artist animate with the cover change`);
+  assert.match(html, /\.fullscreen-art-outgoing\.leaving \{ animation:fullscreenArtOut \.58s ease both; \}/,
+    `${platform}: old cover fades away smoothly after the new one loads`);
+  assert.match(html, /\.fullscreen-track-label-in \{ animation:fullscreenTrackLabelIn \.58s/,
+    `${platform}: title and artist transition duration matches the artwork`);
   assert.match(html, /class="fullscreen-cover-blur" aria-hidden="true"/,
     `${platform}: one shared artwork blur layer is present for fullscreen modes`);
   assert.match(html, /\.fullscreen-cover-blur::before \{[^}]*background-image:var\(--fullscreen-artwork,none\)[^}]*filter:blur\(128px\) brightness\(\.44\) saturate\(1\.12\)/,

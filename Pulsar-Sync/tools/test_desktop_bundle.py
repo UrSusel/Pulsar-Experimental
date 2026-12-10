@@ -145,6 +145,14 @@ def audit(platform: str, archive: Path) -> None:
           and "body.fullscreen-mode:not(.lyrics-focus-mode).fullscreen-controls-idle .center-seek-row { opacity:0;transform:translateY(10px);pointer-events:none; }" in html
           and "fullscreenControlsTimer=setTimeout(function()" in html,
           "shared toolbar/art size/background and microphone toggles lyrics without leaving fullscreen")
+    check(f"[{platform}] fullscreen track changes transition title and artwork smoothly",
+          "function prepareFullscreenArtworkSwap(img)" in html
+          and "function finishFullscreenArtworkSwap(img)" in html
+          and "function setDashboardArtwork(img,url)" in html
+          and "function setDashboardTrackLabel(el,value)" in html
+          and ".fullscreen-art-outgoing.leaving { animation:fullscreenArtOut .58s ease both; }" in html
+          and ".fullscreen-track-label-in { animation:fullscreenTrackLabelIn .58s cubic-bezier(.22,.8,.3,1) both; }" in html,
+          "outgoing artwork crossfades while the next cover, title, and artist enter together")
     check(f"[{platform}] classic player microphone shows lyrics below the cover",
           "function togglePlayerLyrics()" in html
           and "if(document.body.classList.contains('retro-mode'))" in html
