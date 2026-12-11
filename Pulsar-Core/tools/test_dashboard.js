@@ -243,6 +243,8 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: final line highlight lasts through the remaining track duration`);
   assert.match(html, /function dashboardLyricsLineClass\(line,lineIndex\)[\s\S]*?has-line-timing/,
     `${platform}: unsynced lines use a distinct line-level highlight mode`);
+  assert.match(html, /preview\._lyricsDuration!==mediaDuration/,
+    `${platform}: preview rebuilds line timing when audio duration becomes available`);
   assert.match(html, /dash-preview-line.*?dashboardLyricsWordMarkup\(line,index\)/,
     `${platform}: right-rail lyrics render individual timestamped word spans`);
   assert.match(html, /dash-stage-line.*?dashboardLyricsWordMarkup\(line,index\)/,

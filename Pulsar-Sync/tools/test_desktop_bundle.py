@@ -102,6 +102,7 @@ def audit(platform: str, archive: Path) -> None:
           and "has-line-timing" in html
           and "linear-gradient(180deg" in html
           and "--line-progress" in html
+          and "preview._lyricsDuration!==mediaDuration" in html
           and "weights[index]/total" not in html,
           "line progress fills top-to-bottom; word-by-word fill is reserved for synced lyrics")
     check(f"[{platform}] fullscreen transport matches artwork control layout",

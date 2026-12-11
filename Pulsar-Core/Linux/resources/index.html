@@ -6113,13 +6113,14 @@
     const preview=document.getElementById('dashLyricsPreview');
     if(!preview)return;
     const track=activeOnlineTrack||(currentIndex>-1?tracks[currentIndex]:null);
-    if(!track){preview.innerHTML='<p class="lyrics-empty">'+escapeHtml(t('Choose a track from your library'))+'</p>';preview._lyricsData=null;return;}
-    if(!lyricsData){preview.innerHTML='<p class="lyrics-empty">'+escapeHtml(t('Szukam tekstu…'))+'</p>';preview._lyricsData=null;return;}
-    if(preview._lyricsData!==lyricsData){
+    if(!track){preview.innerHTML='<p class="lyrics-empty">'+escapeHtml(t('Choose a track from your library'))+'</p>';preview._lyricsData=null;preview._lyricsDuration=0;return;}
+    if(!lyricsData){preview.innerHTML='<p class="lyrics-empty">'+escapeHtml(t('Szukam tekstu…'))+'</p>';preview._lyricsData=null;preview._lyricsDuration=0;return;}
+    const mediaDuration=Number(audio&&audio.duration)||0;
+    if(preview._lyricsData!==lyricsData||preview._lyricsDuration!==mediaDuration){
       const lines=dashboardLyricTimeline();
       if(!lines.length)preview.innerHTML='<p class="lyrics-empty">'+escapeHtml(t('Brak tekstu dla tego utworu'))+'</p>';
       else preview.innerHTML=lines.map(function(line,index){return '<p class="dash-preview-line'+dashboardLyricsLineClass(line,index)+'" data-preview-index="'+index+'">'+dashboardLyricsWordMarkup(line,index)+'</p>';}).join('');
-      preview._lyricsData=lyricsData;preview._activeIndex='';
+      preview._lyricsData=lyricsData;preview._lyricsDuration=mediaDuration;preview._activeIndex='';
       preview.querySelectorAll('.dash-preview-line[data-preview-index]').forEach(function(el){el.addEventListener('click',function(){const idx=Number(el.dataset.previewIndex);const line=dashboardLyricTimeline()[idx];if(line&&typeof line!=='string'){const offset=typeof lyricsOffset==='function'?Number(lyricsOffset())||0:0;audio.currentTime=Math.max(0,(Number(line.t)||0)+offset);updateDashboardLyricsProgress();}});});
     }
     if(dashboardLyricTimeline().length&&typeof dashboardLyricTimeline()[0]!=='string'){
