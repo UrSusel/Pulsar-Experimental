@@ -97,11 +97,13 @@ def audit(platform: str, archive: Path) -> None:
           and "updateDashboardLyricsWordProgress()" in html
           and ".dash-lyric-word.sung" in html,
           "requestAnimationFrame timing plus per-word fill style")
-    check(f"[{platform}] line-only lyrics get estimated word timing",
-          "function dashboardLyricsWordsForLine(line,lineIndex)" in html
-          and "const untilNext=nextLine" in html
-          and "weights[index]/total" in html,
-          "word timings span the verse interval, weighted by token length")
+    check(f"[{platform}] unsynced lyrics highlight as whole lines",
+          "function dashboardLyricsLineDuration(lineIndex)" in html
+          and "has-line-timing" in html
+          and "linear-gradient(180deg" in html
+          and "--line-progress" in html
+          and "weights[index]/total" not in html,
+          "line progress fills top-to-bottom; word-by-word fill is reserved for synced lyrics")
     check(f"[{platform}] fullscreen transport matches artwork control layout",
           'class="dash-stage-art"><img class="dash-stage-cover"' in html
           and 'id="dashStageShuffle"' in html and 'id="dashStageRepeat"' in html
