@@ -163,6 +163,9 @@ def audit(platform: str, archive: Path) -> None:
     check(f"[{platform}] classic player microphone shows lyrics below the cover",
           "function togglePlayerLyrics()" in html
           and "if(document.body.classList.contains('retro-mode'))" in html
+          and "const migrateInlineLyrics=entering&&!document.body.classList.contains('retro-mode')&&lyricsOn;" in html
+          and "if(migrateInlineLyrics)setDashboardLyricsFocus(true);" in html
+          and "function clearClassicLyricsState()" in html
           and "lyricsOn=!lyricsOn;" in html
           and "if(lyricsOn)refreshLyrics();" in html
           and "body.retro-mode .cover-display-stack > #lyricsBox[hidden] { display:none !important; }" in html

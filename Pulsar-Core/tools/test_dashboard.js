@@ -210,6 +210,10 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: dashboard surfaces let the active 3D background show through`);
   assert.match(html, /function togglePlayerLyrics\(\)\{\s*if\(document\.body\.classList\.contains\('retro-mode'\)\)\{[\s\S]*?lyricsOn=!lyricsOn;[\s\S]*?lyricsSetBox\(\);[\s\S]*?if\(lyricsOn\)refreshLyrics\(\);[\s\S]*?return;\s*\}[\s\S]*?if\(document\.body\.classList\.contains\('lyrics-focus-mode'\)\)\{\s*setDashboardLyricsFocus\(false\);[\s\S]*?setFullscreen\(true\);[\s\S]*?\}else\{\s*setFullscreen\(true\);\s*setDashboardLyricsFocus\(true\);\s*\}/,
     `${platform}: standard microphone switches between lyrics focus and fullscreen without lyrics; retro microphone stays inline`);
+  assert.match(html, /const migrateInlineLyrics=entering&&!document\.body\.classList\.contains\('retro-mode'\)&&lyricsOn;[\s\S]*?if\(migrateInlineLyrics\)clearClassicLyricsState\(\);[\s\S]*?if\(migrateInlineLyrics\)setDashboardLyricsFocus\(true\)/,
+    `${platform}: entering fullscreen migrates active classic lyrics to the proper lyrics stage`);
+  assert.match(html, /function clearClassicLyricsState\(\)[\s\S]*?lyricsOn=false;[\s\S]*?setItem\('playerLyricsOn','0'\);[\s\S]*?lyricsSetBox\(\);/,
+    `${platform}: migrated lyrics clear the legacy overlay so toggling lyrics off stays off`);
   assert.match(html, /body\.lyrics-side \.lyrics-box \{\s*position: fixed; right: clamp\(24px, 5vw, 96px\); left: auto;/,
     `${platform}: standard player places lyrics on the right and leaves artwork on the left`);
   assert.match(html, /body\.retro-mode \.cover-display-stack > #lyricsBox[^}]*order:4[^}]*max-height:min\(25vh,220px\)[^}]*border:0[^}]*background:transparent/,

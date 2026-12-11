@@ -11264,7 +11264,10 @@
       document.body.classList.remove('three-d-mode');
       if (reactiveToggle) reactiveToggle.checked = false;
     }
+    const migrateInlineLyrics=entering&&!document.body.classList.contains('retro-mode')&&lyricsOn;
+    if(migrateInlineLyrics)clearClassicLyricsState();
     document.body.classList.toggle('fullscreen-mode', !!on);
+    if(migrateInlineLyrics)setDashboardLyricsFocus(true);
     const de = document.documentElement;
     if (on){ if (de.requestFullscreen) de.requestFullscreen().catch(() => {}); }
     else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
@@ -11439,6 +11442,12 @@
     lyricsBox.hidden = !lyricsOn;
     if (html !== undefined) lyricsBox.innerHTML = html;
     if (document.body.classList) document.body.classList.toggle('lyrics-side', !!lyricsOn);
+  }
+  function clearClassicLyricsState(){
+    if(!lyricsOn)return;
+    lyricsOn=false;
+    try { localStorage.setItem('playerLyricsOn','0'); } catch(e){}
+    lyricsSetBox();
   }
   function renderLyricsState(msg){
     lyricsSetBox('');
