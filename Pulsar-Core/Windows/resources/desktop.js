@@ -40,7 +40,9 @@
     if (tmpDir) return tmpDir;
     try {
       const t = await Neutralino.os.getEnv('TEMP');
-      tmpDir = (t && t.trim()) ? t.trim().replace(/[\\/]+$/, '') : joinPath(APP_DIR, 'tmp');
+      // Do not scan the entire Windows TEMP directory after a download: it can
+      // contain unrelated/inaccessible entries. Keep Pulsar's files isolated.
+      tmpDir = (t && t.trim()) ? joinPath(t.trim().replace(/[\\/]+$/, ''), 'Pulsar') : joinPath(APP_DIR, 'tmp');
     } catch (e){ tmpDir = joinPath(APP_DIR, 'tmp'); }
     try { await Neutralino.filesystem.createDirectory(tmpDir); } catch (e){}
     return tmpDir;

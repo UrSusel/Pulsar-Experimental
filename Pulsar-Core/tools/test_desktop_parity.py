@@ -65,6 +65,9 @@ def main() -> None:
                 and "execute yt-dlp" in desktop
                 and "scan temporary directory" in desktop,
                 f"{platform}: output paths/formats are handled and yt-dlp failures are reported with a stage")
+        if platform == "Windows":
+            require("joinPath(t.trim().replace(/[\\\\/]+$/, ''), 'Pulsar')" in desktop,
+                    "Windows: yt-dlp scans only Pulsar's isolated temp directory, not the system TEMP root")
         require("netLastError = String(data.error || data.message || body)" in html
                 and "netLastError ? ' ' + netLastError" in html,
                 f"{platform}: the UI displays the actual download error instead of a generic failure")
