@@ -7434,9 +7434,17 @@
       document.head.appendChild(script);
     });
   }
+  const YT_BRIDGE_AUDIO_TIMEOUT = 330000; // yt-dlp itself may take 5 min; leave time to transfer/read the completed file
+  function isYtBridgeAudioUrl(url){
+    try {
+      const u = new URL(url, location.href);
+      return u.protocol === 'http:' && (u.hostname === '127.0.0.1' || u.hostname === 'localhost')
+        && u.port === '8765' && (u.pathname === '/audio' || u.pathname === '/mp3');
+    } catch(e){ return false; }
+  }
   async function netBlob(url, mime){
     if (!netEnabled) return null;
-    const ctl = netTimeout(25000);
+    const ctl = netTimeout(isYtBridgeAudioUrl(url) ? YT_BRIDGE_AUDIO_TIMEOUT : 25000);
     try {
       const r = await fetch(url, { signal: ctl.signal });
       if (!r || !r.ok) return null;
@@ -8256,7 +8264,7 @@
         onlinePlaybackCanPlayHandler=null;onlinePlaybackReadyTimer=0;
         onlinePlaybackLoading=false;onlinePlaybackWantPlay=false;audio.autoplay=false;audio.loop=false;
         releaseOnlinePlaybackGate(true);netSetHintAction(bridgeHintHtml());showToast(t('Nie udało się odtworzyć strumienia — spróbuj zapisać plik.'));
-      },20000);
+      },isYtBridgeAudioUrl(resolved.url)?YT_BRIDGE_AUDIO_TIMEOUT:20000);
     }catch(e){if(token===onlinePlaybackToken){onlinePlaybackLoading=false;onlinePlaybackWantPlay=false;releaseOnlinePlaybackGate(true);netSetHintAction(bridgeHintHtml());showToast(t('Nie udało się odtworzyć strumienia — spróbuj zapisać plik.'));}}
     finally{if(button&&token===onlinePlaybackToken){button.disabled=false;netRenderPlayStates();}}
   }

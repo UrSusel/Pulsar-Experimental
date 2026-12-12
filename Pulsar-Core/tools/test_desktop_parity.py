@@ -54,6 +54,11 @@ def main() -> None:
                 f"{platform}: manual, daily, and failure-recovery yt-dlp updates are wired")
         require("--embed-metadata --embed-thumbnail" in desktop,
                 f"{platform}: MP3 download embeds metadata and artwork when FFmpeg is available")
+        require("const YT_BRIDGE_AUDIO_TIMEOUT = 330000" in html
+                and "netTimeout(isYtBridgeAudioUrl(url) ? YT_BRIDGE_AUDIO_TIMEOUT : 25000)" in html,
+                f"{platform}: local yt-dlp audio downloads get enough time to finish")
+        require("isYtBridgeAudioUrl(resolved.url)?YT_BRIDGE_AUDIO_TIMEOUT:20000" in html,
+                f"{platform}: YouTube playback does not time out while yt-dlp prepares the complete audio file")
         tags = (resources / "tags.js").read_text(encoding="utf-8")
         require("extractMp4Metadata" in tags and "'album'" in tags and "'year'" in tags and "'genre'" in tags,
                 f"{platform}: M4A/MP4 album, year, and genre tags can be read and written")
