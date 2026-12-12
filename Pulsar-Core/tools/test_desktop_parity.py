@@ -59,6 +59,10 @@ def main() -> None:
                 f"{platform}: local yt-dlp audio downloads get enough time to finish")
         require("isYtBridgeAudioUrl(resolved.url)?YT_BRIDGE_AUDIO_TIMEOUT:20000" in html,
                 f"{platform}: YouTube playback does not time out while yt-dlp prepares the complete audio file")
+        require("mp4|webm|weba|opus|ogg" in desktop and "yt-dlp returned no audio file" in desktop,
+                f"{platform}: downloaded audio formats are recognized and yt-dlp failures are reported")
+        require("netLastError = String(data.error || body)" in html and "netLastError ? ' ' + netLastError" in html,
+                f"{platform}: the UI displays yt-dlp's download error instead of a generic failure")
         tags = (resources / "tags.js").read_text(encoding="utf-8")
         require("extractMp4Metadata" in tags and "'album'" in tags and "'year'" in tags and "'genre'" in tags,
                 f"{platform}: M4A/MP4 album, year, and genre tags can be read and written")

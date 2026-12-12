@@ -169,21 +169,24 @@
       args = '-f bestaudio[ext=m4a]/bestaudio/best --no-playlist -o ' + q(base + '.%(ext)s');
     }
     args += ' ' + q('https://www.youtube.com/watch?v=' + id);
-    await run(q(YTDLP) + ' ' + args, 300000);
+    const result = execOut(await run(q(YTDLP) + ' ' + args + ' --no-warnings', 300000));
     const stem = base.split('/').pop().split('\\').pop();
     const entries = await Neutralino.filesystem.readDirectory(tmp);
     // Neutralino v6: DirectoryEntry = { entry: 'nazwa.plik', type: 'FILE'|'DIRECTORY' } (pole „name” nie istnieje)
     const fname = function (f){ return String((f && (f.entry != null ? f.entry : f.name)) || ''); };
     const hit = (entries || []).find(f => f && f.type === 'FILE' &&
-      fname(f).indexOf(stem) === 0 && /\.(mp3|m4a|webm|opus|ogg)$/i.test(fname(f)));
-    if (!hit) throw new Error('download failed');
+      fname(f).indexOf(stem) === 0 && /\.(mp3|m4a|mp4|webm|weba|opus|ogg)$/i.test(fname(f)));
+    if (!hit){
+      const detail = [result.stderr, result.raw].join('\n').split(/\r?\n/).map(function (line){ return line.trim(); }).filter(Boolean).slice(-4).join(' ').slice(0, 500);
+      throw new Error(detail || ('yt-dlp returned no audio file (exit code ' + result.exitCode + ')'));
+    }
     const ext = (fname(hit).match(/\.([a-z0-9]+)$/i) || [])[1].toLowerCase();
     return { path: joinPath(tmp, fname(hit)), ext: ext };
   }
 
   async function fileBlob(path, ext){
     const buf = await Neutralino.filesystem.readBinaryFile(path);
-    const mime = ext === 'mp3' ? 'audio/mpeg' : ext === 'webm' ? 'audio/webm' :
+    const mime = ext === 'mp3' ? 'audio/mpeg' : (ext === 'webm' || ext === 'weba') ? 'audio/webm' :
       ext === 'opus' ? 'audio/ogg' : ext === 'ogg' ? 'audio/ogg' : 'audio/mp4';
     try { await Neutralino.filesystem.remove(path); } catch (e){}
     return new Blob([buf], { type: mime });
@@ -269,7 +272,9 @@
         const blob = await fileBlob(dl.path, dl.ext);
         return new Response(blob, { status: 200, headers: { 'Content-Type': blob.type } });
       } catch (e){
-        return new Response('desktop download failed: ' + String((e && e.message) || e), { status: 502 });
+        const message = String((e && e.message) || e);
+        dToast(dTr('Pobieranie z YouTube nie powiodło się: ') + message);
+        return new Response('desktop download failed: ' + message, { status: 502 });
       }
     }
     if (p === '/mp3save'){

@@ -7447,7 +7447,15 @@
     const ctl = netTimeout(isYtBridgeAudioUrl(url) ? YT_BRIDGE_AUDIO_TIMEOUT : 25000);
     try {
       const r = await fetch(url, { signal: ctl.signal });
-      if (!r || !r.ok) return null;
+      if (!r || !r.ok){
+        if (r && isYtBridgeAudioUrl(url)){
+          let body = '';
+          try { body = await r.text(); } catch(e){}
+          try { const data = JSON.parse(body); netLastError = String(data.error || body).slice(0, 500); }
+          catch(e){ netLastError = body.slice(0, 500); }
+        }
+        return null;
+      }
       const b = await r.blob();
       return new Blob([b], { type: mime || (b && b.type) || 'application/octet-stream' });
     } catch(e){ return null; } finally { ctl.done(); }
@@ -8389,6 +8397,7 @@
   async function netImport(i, btnEl, overrideResult){
     const r = overrideResult || netResults[i];
     if (!r || (!r.stream && !r.ytStream)) return;
+    netLastError = '';
     // Duplikat sprawdzamy NAJPIERW — bez zbędnego pobierania i konwersji
     const dupNetId = r.provider + ':' + r.id;
     if (tracks.some(function(t){ return (t.netId && t.netId === dupNetId) || (normTitle(t.title) === normTitle(r.title) && normTitle(t.artist) === normTitle(r.artist) && r.artist); })){
@@ -8411,7 +8420,7 @@
       r.stream = streamUrl; r.ytExt = ytExt;
     }
     const blob = await netBlob(streamUrl);
-    if (!blob || !blob.size){ if (btnEl){ btnEl.disabled = false; btnEl.textContent = r.isFull ? t('Zapisz') : t('Dodaj'); } netSetHint(t('Pobieranie nie powiodło się.')); return; }
+    if (!blob || !blob.size){ if (btnEl){ btnEl.disabled = false; btnEl.textContent = r.isFull ? t('Zapisz') : t('Dodaj'); } netSetHint(t('Pobieranie nie powiodło się.') + (netLastError ? ' ' + netLastError : '')); return; }
       const streamPath = String(streamUrl || '').split('?')[0].split('#')[0];
       const streamExt = (streamPath.match(/\.([a-z0-9]{2,5})$/i) || [])[1] || ytExt;
       const mime = String(blob.type || '').split(';')[0].trim().toLowerCase();
