@@ -159,31 +159,42 @@
     }
   }
   async function downloadAudioOnce(id, mode){
-    const tmp = await getTmp();
-    const base = joinPath(tmp, uuid());
-    const ff = await hasFfmpeg();
-    let args = '-f bestaudio/best --no-playlist -o ' + q(base + '.%(ext)s');
-    if (mode === 'mp3' && ff){
-      args += ' -x --audio-format mp3 --audio-quality 192K --embed-metadata --embed-thumbnail --ffmpeg-location ' + q(FFMPEG);
-    } else if (mode === 'save' && !ff){
-      args = '-f bestaudio[ext=m4a]/bestaudio/best --no-playlist -o ' + q(base + '.%(ext)s');
+    let stage = 'resolve yt-dlp';
+    try {
+      const tmp = await getTmp();
+      if (typeof tmp !== 'string' || !tmp.trim()) throw new Error('temporary directory path is empty');
+      stage = 'check ffmpeg';
+      const base = joinPath(tmp, uuid());
+      const ff = await hasFfmpeg();
+      let args = '-f bestaudio/best --no-playlist -o ' + q(base + '.%(ext)s');
+      if (mode === 'mp3' && ff){
+        args += ' -x --audio-format mp3 --audio-quality 192K --embed-metadata --embed-thumbnail --ffmpeg-location ' + q(FFMPEG);
+      } else if (mode === 'save' && !ff){
+        args = '-f bestaudio[ext=m4a]/bestaudio/best --no-playlist -o ' + q(base + '.%(ext)s');
+      }
+      args += ' ' + q('https://www.youtube.com/watch?v=' + id);
+      stage = 'execute yt-dlp';
+      const result = execOut(await run(q(YTDLP) + ' ' + args + ' --no-warnings', 300000));
+      const stem = base.split('/').pop().split('\\').pop();
+      stage = 'scan temporary directory';
+      const entries = await Neutralino.filesystem.readDirectory(tmp);
+      // Neutralino v6: DirectoryEntry = { entry: 'nazwa.plik', type: 'FILE'|'DIRECTORY' } (pole „name” nie istnieje)
+      const fname = function (f){ return String((f && (f.entry != null ? f.entry : f.name)) || ''); };
+      const hit = (entries || []).find(f => f && f.type === 'FILE' &&
+        fname(f).indexOf(stem) === 0 && /\.(mp3|m4a|mp4|webm|weba|opus|ogg)$/i.test(fname(f)));
+      if (!hit){
+        const detail = [result.stderr, result.raw].join('\n').split(/\r?\n/).map(function (line){ return line.trim(); }).filter(Boolean).slice(-4).join(' ').slice(0, 500);
+        throw new Error(detail || ('yt-dlp returned no audio file (exit code ' + result.exitCode + ')'));
+      }
+      const ext = (fname(hit).match(/\.([a-z0-9]+)$/i) || [])[1].toLowerCase();
+      const outputPath = String(hit.path || joinPath(tmp, fname(hit))).trim();
+      if (!outputPath) throw new Error('yt-dlp output entry has no usable path');
+      return { path: outputPath, ext: ext };
+    } catch (error){
+      const message = String(error && error.message || error);
+      const code = error && error.code ? ' [' + error.code + ']' : '';
+      throw new Error(stage + ': ' + message + code);
     }
-    args += ' ' + q('https://www.youtube.com/watch?v=' + id);
-    const result = execOut(await run(q(YTDLP) + ' ' + args + ' --no-warnings', 300000));
-    const stem = base.split('/').pop().split('\\').pop();
-    const entries = await Neutralino.filesystem.readDirectory(tmp);
-    // Neutralino v6: DirectoryEntry = { entry: 'nazwa.plik', type: 'FILE'|'DIRECTORY' } (pole „name” nie istnieje)
-    const fname = function (f){ return String((f && (f.entry != null ? f.entry : f.name)) || ''); };
-    const hit = (entries || []).find(f => f && f.type === 'FILE' &&
-      fname(f).indexOf(stem) === 0 && /\.(mp3|m4a|mp4|webm|weba|opus|ogg)$/i.test(fname(f)));
-    if (!hit){
-      const detail = [result.stderr, result.raw].join('\n').split(/\r?\n/).map(function (line){ return line.trim(); }).filter(Boolean).slice(-4).join(' ').slice(0, 500);
-      throw new Error(detail || ('yt-dlp returned no audio file (exit code ' + result.exitCode + ')'));
-    }
-    const ext = (fname(hit).match(/\.([a-z0-9]+)$/i) || [])[1].toLowerCase();
-    const outputPath = String(hit.path || joinPath(tmp, fname(hit))).trim();
-    if (!outputPath) throw new Error('yt-dlp output entry has no usable path');
-    return { path: outputPath, ext: ext };
   }
 
   async function fileBlob(path, ext){

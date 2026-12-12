@@ -61,7 +61,9 @@ def main() -> None:
                 f"{platform}: YouTube playback does not time out while yt-dlp prepares the complete audio file")
         require("mp4|webm|weba|opus|ogg" in desktop and "yt-dlp returned no audio file" in desktop
                 and "hit.path || joinPath(tmp" in desktop
-                and "reading downloaded audio file" in desktop,
+                and "reading downloaded audio file" in desktop
+                and "execute yt-dlp" in desktop
+                and "scan temporary directory" in desktop,
                 f"{platform}: output paths/formats are handled and yt-dlp failures are reported with a stage")
         require("netLastError = String(data.error || data.message || body)" in html
                 and "netLastError ? ' ' + netLastError" in html,
