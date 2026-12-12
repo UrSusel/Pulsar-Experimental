@@ -185,15 +185,27 @@ def build(archive: Path, out_dir: Path, bridge: Path, drive_sync: Path) -> None:
             "  async function ytBridgePing(force){\n    // true → zawsze odśwież; bez force: dodatni cache wiarygodny, ujemny wygasa po 15 s (mostek mógł właśnie wystartować)",
             "  async function ytBridgePing(force){\n    if (window.__pulsarAndroid){ ytBridgeOk = false; ytBridgeFfmpeg = false; ytBridgeAt = Date.now(); return false; }\n    // true → zawsze odśwież; bez force: dodatni cache wiarygodny, ujemny wygasa po 15 s (mostek mógł właśnie wystartować)",
         ),
-        (
-            "  function bridgeHintHtml(r){\n    const cmd = 'node ytdl-bridge.mjs';",
-            "  function bridgeHintHtml(r){\n    if (window.__pulsarAndroid) return t('Nie znaleziono strumienia audio. Wbudowany ekstraktor Androida i publiczne źródła nie udostępniły audio dla tego filmu. Spróbuj ponownie później.') + (ytAndroidExtractError ? ' — ' + ytAndroidExtractError : '');\n    const cmd = 'node ytdl-bridge.mjs';",
-        ),
     ]
     for old, new in android_network_replacements:
         if html.count(old) != 1:
             raise ValueError(f"expected exactly one Android network source fragment: {old[:100]!r}")
         html = html.replace(old, new, 1)
+
+    bridge_hint_variants = [
+        (
+            "  function bridgeHintHtml(r){\n    const per = r ? ytDlpCmd(r.link || ('https://youtu.be/' + (r.ytId || r.id))) : YTDLP_CMD;",
+            "  function bridgeHintHtml(r){\n    if (window.__pulsarAndroid) return t('Nie znaleziono strumienia audio. Wbudowany ekstraktor Androida i publiczne źródła nie udostępniły audio dla tego filmu. Spróbuj ponownie później.') + (ytAndroidExtractError ? ' — ' + ytAndroidExtractError : '');\n    const per = r ? ytDlpCmd(r.link || ('https://youtu.be/' + (r.ytId || r.id))) : YTDLP_CMD;",
+        ),
+        (
+            "  function bridgeHintHtml(r){\n    const cmd = 'node ytdl-bridge.mjs';",
+            "  function bridgeHintHtml(r){\n    if (window.__pulsarAndroid) return t('Nie znaleziono strumienia audio. Wbudowany ekstraktor Androida i publiczne źródła nie udostępniły audio dla tego filmu. Spróbuj ponownie później.') + (ytAndroidExtractError ? ' — ' + ytAndroidExtractError : '');\n    const cmd = 'node ytdl-bridge.mjs';",
+        ),
+    ]
+    bridge_hint_matches = [(old, new) for old, new in bridge_hint_variants if html.count(old) == 1]
+    if len(bridge_hint_matches) != 1:
+        raise ValueError("expected exactly one supported desktop bridge hint fragment")
+    old, new = bridge_hint_matches[0]
+    html = html.replace(old, new, 1)
 
     # --- Cloud sync ---------------------------------------------------------
     # Persisting netId/album metadata, announcing library changes and exposing
@@ -634,6 +646,20 @@ def build(archive: Path, out_dir: Path, bridge: Path, drive_sync: Path) -> None:
         "{ en: 'No audio stream was found. The built-in Android extractor and public providers did not return audio for this video. Please try again later.', "
         "es: 'No se encontró ningún flujo de audio. El extractor integrado de Android y los proveedores públicos no devolvieron audio para este vídeo. Inténtalo de nuevo más tarde.' },\n"
     )
+    old_youtube_error_translation = (
+        "    'Nie udało się pobrać audio z YouTube — publiczne API (Piped/Cobalt) są dziś blokowane lub wymagają kapczy. Najpewniej działa lokalny mostek yt-dlp: ': "
+        "{ en: 'Could not fetch audio from YouTube — public APIs (Piped/Cobalt) are blocked or captcha-walled today. Your local yt-dlp bridge most likely works: ', "
+        "es: 'No se pudo obtener el audio de YouTube — las API públicas (Piped/Cobalt) hoy están bloqueadas o piden captcha. Lo más probable es que tu puente local yt-dlp funcione: ' },"
+    )
+    new_youtube_error_translation = (
+        "    'Nie udało się pobrać audio z YouTube. Lokalny yt-dlp ani dostępne źródła zapasowe nie zwróciły strumienia. Polecenie dla tego utworu: ': "
+        "{ en: 'Could not fetch audio from YouTube. Neither local yt-dlp nor the available fallback sources returned a stream. Command for this track: ', "
+        "es: 'No se pudo obtener el audio de YouTube. Ni yt-dlp local ni las fuentes alternativas disponibles devolvieron un flujo. Comando para esta pista: ' },"
+    )
+    if html.count(old_youtube_error_translation) == 1:
+        html = html.replace(old_youtube_error_translation, new_youtube_error_translation, 1)
+    elif html.count(new_youtube_error_translation) != 1:
+        raise ValueError("could not update YouTube stream error translations")
     if html.count(dictionary) != 1:
         raise ValueError("could not find the app translation dictionary")
     html = html.replace(dictionary, dictionary + mobile_hint_translation + android_hint_translation + android_stream_error_translation, 1)

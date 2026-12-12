@@ -61,8 +61,16 @@ def main() -> None:
                 f"{platform}: YouTube playback does not time out while yt-dlp prepares the complete audio file")
         require("mp4|webm|weba|opus|ogg" in desktop and "yt-dlp returned no audio file" in desktop,
                 f"{platform}: downloaded audio formats are recognized and yt-dlp failures are reported")
-        require("netLastError = String(data.error || body)" in html and "netLastError ? ' ' + netLastError" in html,
-                f"{platform}: the UI displays yt-dlp's download error instead of a generic failure")
+        require("netLastError = String(data.error || data.message || body)" in html
+                and "netLastError ? ' ' + netLastError" in html,
+                f"{platform}: the UI displays the actual download error instead of a generic failure")
+        require("async function netYtExternalStream(ytId)" in html
+                and "const bridgeBlob = await netBlob(resolved.url)" in html
+                and "fallback = await netYtExternalStream(r.ytId || r.id)" in html,
+                f"{platform}: playback and downloads retry external audio providers if the local bridge fails")
+        hint = html[html.index("function bridgeHintHtml(r)"):html.index("async function netItunes", html.index("function bridgeHintHtml(r)"))]
+        require("node ytdl-bridge.mjs" not in hint,
+                f"{platform}: the error hint no longer recommends a nonexistent Node bridge script")
         tags = (resources / "tags.js").read_text(encoding="utf-8")
         require("extractMp4Metadata" in tags and "'album'" in tags and "'year'" in tags and "'genre'" in tags,
                 f"{platform}: M4A/MP4 album, year, and genre tags can be read and written")

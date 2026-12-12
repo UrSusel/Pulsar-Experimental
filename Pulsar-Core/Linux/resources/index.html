@@ -3216,7 +3216,7 @@
     'Zapis z sieci: ': { en: 'Web save folder: ', es: 'Carpeta de descargas: ' },
     '/<źródło>': { en: '/<source>', es: '/<fuente>' },
     'Status lokalnego mostka yt-dlp': { en: 'Local yt-dlp bridge status', es: 'Estado del puente local yt-dlp' },
-    'Nie udało się pobrać audio z YouTube — publiczne API (Piped/Cobalt) są dziś blokowane lub wymagają kapczy. Najpewniej działa lokalny mostek yt-dlp: ': { en: 'Could not fetch audio from YouTube — public APIs (Piped/Cobalt) are blocked or captcha-walled today. Your local yt-dlp bridge most likely works: ', es: 'No se pudo obtener el audio de YouTube — las API públicas (Piped/Cobalt) hoy están bloqueadas o piden captcha. Lo más probable es que tu puente local yt-dlp funcione: ' },
+    'Nie udało się pobrać audio z YouTube. Lokalny yt-dlp ani dostępne źródła zapasowe nie zwróciły strumienia. Polecenie dla tego utworu: ': { en: 'Could not fetch audio from YouTube. Neither local yt-dlp nor the available fallback sources returned a stream. Command for this track: ', es: 'No se pudo obtener el audio de YouTube. Ni yt-dlp local ni las fuentes alternativas disponibles devolvieron un flujo. Comando para esta pista: ' },
     'YouTube: wklej link w pole wyszukiwania albo szukaj frazą. Podgląd i „Zapisz” (MP3) wymagają lokalnego mostka yt-dlp — status w górnym pasku („● yt-dlp”). Linki do playlist wklej w to samo pole. iTunes i Deezer udostępniają 30-sekundowe podglądy. Audius, Internet Archive i Wikimedia Commons mogą udostępniać pełne pliki.': { en: 'YouTube: paste a link into the search box or search by phrase. Preview and “Save” (MP3) need the local yt-dlp bridge — status in the top bar (“● yt-dlp”). Paste playlist links into the same box. iTunes and Deezer serve 30-second previews. Audius, Internet Archive and Wikimedia Commons may serve full files.', es: 'YouTube: pega un enlace en el cuadro de búsqueda o busca por frase. La vista previa y «Guardar» (MP3) necesitan el puente local yt-dlp — estado en la barra superior («● yt-dlp»). Los enlaces a listas se pegan en el mismo cuadro. iTunes y Deezer ofrecen vistas previas de 30 s. Audius, Internet Archive y Wikimedia Commons pueden ofrecer archivos completos.' },
     ' — publiczne API są dziś blokowane przez YouTube. Mostek to 2 kroki:': { en: ' — public APIs are blocked by YouTube today. The bridge is 2 steps:', es: ' — las API públicas hoy están bloqueadas por YouTube. El puente son 2 pasos:' },
     '— publiczne API są dziś blokowane przez YouTube. Mostek to 2 kroki:': { en: '— public APIs are blocked by YouTube today. The bridge is 2 steps:', es: '— las API públicas hoy están bloqueadas por YouTube. El puente son 2 pasos:' },
@@ -7446,17 +7446,16 @@
     try {
       const r = await fetch(url, { signal: ctl.signal });
       if (!r || !r.ok){
-        if (r && isYtBridgeAudioUrl(url)){
-          let body = '';
-          try { body = await r.text(); } catch(e){}
-          try { const data = JSON.parse(body); netLastError = String(data.error || body).slice(0, 500); }
-          catch(e){ netLastError = body.slice(0, 500); }
-        }
+        let body = '';
+        if (r) try { body = await r.text(); } catch(e){}
+        try { const data = JSON.parse(body); netLastError = String(data.error || data.message || body).slice(0, 500); }
+        catch(e){ netLastError = body.slice(0, 500) || ('HTTP ' + (r && r.status || 'request failed')); }
         return null;
       }
       const b = await r.blob();
+      if (!b || !b.size){ netLastError = 'The audio response was empty.'; return null; }
       return new Blob([b], { type: mime || (b && b.type) || 'application/octet-stream' });
-    } catch(e){ return null; } finally { ctl.done(); }
+    } catch(e){ netLastError = String(e && e.message || e || 'Audio request failed').slice(0, 500); return null; } finally { ctl.done(); }
   }
   function normTitle(s){ return String(s || '').toLowerCase().replace(/\(.*?\)|\[.*?\]/g, ' ').replace(/feat\.?[^,]*/g, ' ').replace(/[^a-z0-9ąćęłńóśźż]+/g, ' ').trim(); }
   function fmtMmSs(ms){ const s = Math.round((ms || 0) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
@@ -7484,10 +7483,8 @@
     });
   });
   function bridgeHintHtml(r){
-    const cmd = 'node ytdl-bridge.mjs';
     const per = r ? ytDlpCmd(r.link || ('https://youtu.be/' + (r.ytId || r.id))) : YTDLP_CMD;
-    return YT_FAIL_HINT + '<code class="copyable" data-copy="' + cmd + '" title="' + t('Kliknij, aby skopiować') + '">' + cmd + '</code>' +
-      t(' (wymaga yt-dlp; plik ytdl-bridge.mjs leży obok muzyka.html). Dla tego jednego utworu możesz skopiować komendę: ') + '<code class="copyable" data-copy="' + per.replace(/"/g, '&quot;') + '" title="' + t('Kliknij, aby skopiować') + '">yt-dlp -x --audio-format mp3 …</code>, ' + t('a gotowy MP3 upuść na okno odtwarzacza.');
+    return YT_FAIL_HINT + '<code class="copyable" data-copy="' + per.replace(/"/g, '&quot;') + '" title="' + t('Kliknij, aby skopiować') + '">yt-dlp -x --audio-format mp3 …</code>';
   }
 
   async function netItunes(term, limit){
@@ -7803,16 +7800,18 @@
   }
   scheduleRecommendationRefresh();
 
-  const YT_FAIL_HINT = t('Nie udało się pobrać audio z YouTube — publiczne API (Piped/Cobalt) są dziś blokowane lub wymagają kapczy. Najpewniej działa lokalny mostek yt-dlp: ');
+  const YT_FAIL_HINT = t('Nie udało się pobrać audio z YouTube. Lokalny yt-dlp ani dostępne źródła zapasowe nie zwróciły strumienia. Polecenie dla tego utworu: ');
   function ytDlpCmd(ytUrl){ return 'yt-dlp -x --audio-format mp3 --embed-thumbnail --add-metadata "' + ytUrl + '"'; }
   async function netYtStream(ytId){
-    // Kaskada: 1) mostek yt-dlp (jedyna w pełni działająca metoda), 2) Cobalt (gdy trafi się instancja bez kapczy), 3) Piped streams (ostatnia deska)
     if (await ytBridgePing()){
       return { url: BRIDGE_BASE + '/audio?id=' + encodeURIComponent(ytId), ext: 'm4a', via: 'bridge' };
     }
+    return await netYtExternalStream(ytId);
+  }
+  // Retry without the local bridge when its ping succeeds but the actual media request fails.
+  async function netYtExternalStream(ytId){
     const cb = await netYtCobalt(ytId);
     if (cb) return cb;
-    // ostatnia deska: Piped ma CORS i bywa, że audioStreams wracają (dziś zwykle 0, ale koszt mały — CORS-clean)
     for (const base of [ytLastGood.piped, 'https://api.piped.private.coffee']){
       if (!base) continue;
       const d = await netJson(base + '/streams/' + encodeURIComponent(ytId), 9000);
@@ -8220,12 +8219,22 @@
       if(audioNet&&!audioNet.paused)netStopPreview();
       if(xf.active)cancelCrossfade();
       gaplessReset();
+      netLastError = '';
       let resolved=null;
       if(activeOnlineTrack&&String(activeOnlineTrack.ytId)===id&&activeOnlineTrack.streamUrl)resolved={url:activeOnlineTrack.streamUrl,ext:activeOnlineTrack.ytExt||'m4a'};
       else if(item.stream)resolved={url:item.stream,ext:item.ytExt||'m4a'};
       else resolved=await netYtStream(id);
+      if (resolved && isYtBridgeAudioUrl(resolved.url)){
+        const bridgeBlob = await netBlob(resolved.url);
+        if (bridgeBlob && bridgeBlob.size) resolved = Object.assign({}, resolved, { url: URL.createObjectURL(bridgeBlob), via: 'bridge-blob' });
+        else {
+          const bridgeError = netLastError;
+          resolved = await netYtExternalStream(id);
+          if (!resolved && bridgeError) netLastError = 'yt-dlp: ' + bridgeError;
+        }
+      }
       if(token!==onlinePlaybackToken)return;
-      if(!resolved||!resolved.url){onlinePlaybackLoading=false;onlinePlaybackWantPlay=false;releaseOnlinePlaybackGate(true);netSetHintAction(bridgeHintHtml());showToast(t('Nie udało się odtworzyć strumienia — spróbuj zapisać plik.'));return;}
+      if(!resolved||!resolved.url){onlinePlaybackLoading=false;onlinePlaybackWantPlay=false;releaseOnlinePlaybackGate(true);netSetHintAction(bridgeHintHtml());showToast(t('Nie udało się odtworzyć strumienia — spróbuj zapisać plik.')+(netLastError?' '+netLastError:''));return;}
       const art=String(item.art||ytThumbUrl(id));
       activeOnlineTrack={id:'youtube:'+id,ytId:id,provider:'youtube',title:String(item.title||t('Utwór z YouTube')),artist:String(item.artist||'YouTube'),album:'YouTube',art:art,coverUrl:art,streamUrl:resolved.url,ytExt:resolved.ext||'',durMs:Number(item.durMs||0),netLink:item.link||('https://www.youtube.com/watch?v='+encodeURIComponent(id))};
       lyricsData=null;lyricsRequestToken++;
@@ -8417,7 +8426,17 @@
       }
       r.stream = streamUrl; r.ytExt = ytExt;
     }
-    const blob = await netBlob(streamUrl);
+    let blob = await netBlob(streamUrl);
+    if ((!blob || !blob.size) && r.provider === 'youtube' && isYtBridgeAudioUrl(streamUrl)){
+      const bridgeError = netLastError;
+      const fallback = await netYtExternalStream(r.ytId || r.id);
+      if (fallback && fallback.url){
+        streamUrl = fallback.url; ytExt = fallback.ext || ytExt; r.stream = streamUrl; r.ytExt = ytExt;
+        netLastError = '';
+        blob = await netBlob(streamUrl);
+      }
+      if (!blob || !blob.size) netLastError = bridgeError ? 'yt-dlp: ' + bridgeError : (netLastError || 'No audio data returned by the yt-dlp bridge or fallback sources.');
+    }
     if (!blob || !blob.size){ if (btnEl){ btnEl.disabled = false; btnEl.textContent = r.isFull ? t('Zapisz') : t('Dodaj'); } netSetHint(t('Pobieranie nie powiodło się.') + (netLastError ? ' ' + netLastError : '')); return; }
       const streamPath = String(streamUrl || '').split('?')[0].split('#')[0];
       const streamExt = (streamPath.match(/\.([a-z0-9]{2,5})$/i) || [])[1] || ytExt;
