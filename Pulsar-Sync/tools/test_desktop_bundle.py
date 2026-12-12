@@ -195,11 +195,10 @@ def audit(platform: str, archive: Path) -> None:
     check(f"[{platform}] bundled sticky header does not expose scrolled content",
           "background:linear-gradient(rgba(14,20,29,.98),rgba(14,20,29,.96))" in html,
           "opaque sticky header background")
-    check(f"[{platform}] bundled center scrollbar track is transparent",
-          "home-dashboard::-webkit-scrollbar-track" in html
-          and "scrollbar-color:rgba(235,243,255,.22) transparent" in html
-          and "background-color:transparent !important;box-shadow:none !important" in html,
-          "transparent WebKit and native scrollbar tracks")
+    check(f"[{platform}] bundled dashboard scrollbar is hidden without disabling scroll",
+          "body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .home-dashboard { display:block; width:100%;height:100%;min-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none; }" in html
+          and "body.dashboard-shell:not(.retro-mode):not(.fullscreen-mode) .home-dashboard::-webkit-scrollbar { display:none;width:0;height:0; }" in html,
+          "native scrollbar hidden while the dashboard remains vertically scrollable")
     adapter_tag = '<script src="cloud-sync.js"></script>'
     engine_tag = '<script src="drive-sync.js"></script>'
     check(f"[{platform}] index.html wczytuje oba pliki warstwy",
