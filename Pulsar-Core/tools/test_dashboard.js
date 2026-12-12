@@ -18,6 +18,41 @@ for (const platform of ['Linux', 'Windows']) {
     `${platform}: library changes refresh dashboard cards`);
   const dashboard = html.match(/function renderDashboard\(\)\{([\s\S]*?)\n  function syncDashboardNowPlaying\(/);
   assert.ok(dashboard, `${platform}: dashboard rendering is implemented`);
+  const dashboardTranslations = [
+    ['Twoja muzyka, Twój wszechświat', 'Your sound, your universe', 'Tu sonido, tu universo'],
+    ['Dom dla każdego utworu w Twojej kolekcji.', 'A home for every track in your collection.', 'Un hogar para cada canción de tu colección.'],
+    ['OSTATNIO DODANE', 'RECENTLY ADDED', 'AÑADIDO RECIENTEMENTE'],
+    ['KONTYNUUJ TAM, GDZIE PRZERWAŁEŚ', 'PICK UP WHERE YOU LEFT OFF', 'CONTINÚA DONDE LO DEJASTE'],
+    ['Ostatnio dodane', 'Recently added', 'Añadido recientemente'],
+    ['TWOJA KOLEKCJA', 'YOUR COLLECTION', 'TU COLECCIÓN'],
+    ['Albumy i playlisty', 'Albums & playlists', 'Álbumes y listas'],
+    ['Zobacz wszystko', 'See all', 'Ver todo'],
+    ['TERAZ ODTWARZANE', 'NOW PLAYING', 'REPRODUCIENDO'],
+    ['AKTUALNY UTWÓR', 'CURRENT TRACK', 'CANCIÓN ACTUAL'],
+    ['Teksty utworów', 'Lyrics', 'Letras'],
+    ['BIBLIOTEKA LOKALNA', 'LOCAL LIBRARY', 'BIBLIOTECA LOCAL'],
+    ['Przeglądaj bibliotekę', 'Browse your library', 'Explorar tu biblioteca'],
+    ['PULSAR · DLA TWOJEJ MUZYKI', 'PULSAR · MADE FOR YOUR MUSIC', 'PULSAR · HECHO PARA TU MÚSICA'],
+  ];
+  for (const [pl, en, es] of dashboardTranslations) {
+    assert.ok(html.includes(`data-i18n="${pl}"`),
+      `${platform}: dashboard markup uses the Polish source string ${pl}`);
+    assert.ok(html.includes(`'${pl}': { en: '${en}', es: '${es}' }`),
+      `${platform}: dashboard has complete PL/EN/ES translations for ${pl}`);
+  }
+  for (const [pl, en, es] of [
+    ['Dodaj pierwsze utwory', 'Add your first tracks', 'Añade tus primeras canciones'],
+    ['Twoja muzyka pojawi się tutaj.', 'Your music will show up here.', 'Tu música aparecerá aquí.'],
+    ['Wybierz utwór z biblioteki', 'Choose a track from your library', 'Elige una canción de tu biblioteca'],
+    ['Na razie nic nie jest odtwarzane', 'Nothing playing yet', 'Aún no se reproduce nada'],
+  ]) {
+    assert.ok(html.includes(`'${pl}': { en: '${en}', es: '${es}' }`),
+      `${platform}: dynamic dashboard text has complete PL/EN/ES translations for ${pl}`);
+    assert.ok(html.includes(`t('${pl}')`),
+      `${platform}: dynamic dashboard text is rendered through localization for ${pl}`);
+  }
+  assert.match(html, /data-i18n="Zacznij od swojej muzyki"/,
+    `${platform}: the empty dashboard state uses the Polish source text`);
   assert.match(dashboard[1], /recentTrackEntries\(\)/,
     `${platform}: recent-track cards follow persisted recently-added ordering`);
   assert.match(dashboard[1], /t\('Twoja muzyka'\).*pluralTracks\(tracks\.length\)/,
