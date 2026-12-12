@@ -181,10 +181,13 @@
       throw new Error(detail || ('yt-dlp returned no audio file (exit code ' + result.exitCode + ')'));
     }
     const ext = (fname(hit).match(/\.([a-z0-9]+)$/i) || [])[1].toLowerCase();
-    return { path: joinPath(tmp, fname(hit)), ext: ext };
+    const outputPath = String(hit.path || joinPath(tmp, fname(hit))).trim();
+    if (!outputPath) throw new Error('yt-dlp output entry has no usable path');
+    return { path: outputPath, ext: ext };
   }
 
   async function fileBlob(path, ext){
+    if (typeof path !== 'string' || !path.trim()) throw new Error('download result did not contain a file path');
     const buf = await Neutralino.filesystem.readBinaryFile(path);
     const mime = ext === 'mp3' ? 'audio/mpeg' : (ext === 'webm' || ext === 'weba') ? 'audio/webm' :
       ext === 'opus' ? 'audio/ogg' : ext === 'ogg' ? 'audio/ogg' : 'audio/mp4';
@@ -267,12 +270,15 @@
     }
     if (p === '/audio' || p === '/mp3'){
       const id = x.searchParams.get('id') || '';
+      let stage = 'running yt-dlp';
       try {
         const dl = await downloadAudio(id, p === '/mp3' ? 'mp3' : 'play');
+        if (!dl || !dl.path) throw new Error('yt-dlp returned no output path');
+        stage = 'reading downloaded audio file';
         const blob = await fileBlob(dl.path, dl.ext);
         return new Response(blob, { status: 200, headers: { 'Content-Type': blob.type } });
       } catch (e){
-        const message = String((e && e.message) || e);
+        const message = stage + ': ' + String((e && e.message) || e);
         dToast(dTr('Pobieranie z YouTube nie powiodło się: ') + message);
         return new Response('desktop download failed: ' + message, { status: 502 });
       }

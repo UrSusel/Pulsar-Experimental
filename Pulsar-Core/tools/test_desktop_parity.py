@@ -59,8 +59,10 @@ def main() -> None:
                 f"{platform}: local yt-dlp audio downloads get enough time to finish")
         require("isYtBridgeAudioUrl(resolved.url)?YT_BRIDGE_AUDIO_TIMEOUT:20000" in html,
                 f"{platform}: YouTube playback does not time out while yt-dlp prepares the complete audio file")
-        require("mp4|webm|weba|opus|ogg" in desktop and "yt-dlp returned no audio file" in desktop,
-                f"{platform}: downloaded audio formats are recognized and yt-dlp failures are reported")
+        require("mp4|webm|weba|opus|ogg" in desktop and "yt-dlp returned no audio file" in desktop
+                and "hit.path || joinPath(tmp" in desktop
+                and "reading downloaded audio file" in desktop,
+                f"{platform}: output paths/formats are handled and yt-dlp failures are reported with a stage")
         require("netLastError = String(data.error || data.message || body)" in html
                 and "netLastError ? ' ' + netLastError" in html,
                 f"{platform}: the UI displays the actual download error instead of a generic failure")
