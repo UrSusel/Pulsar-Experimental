@@ -4,6 +4,8 @@ Release date: 2026-10-25
 
 ## Highlights
 
+- **Complete main-interface redesign** — Pulsar now opens to a Spotify-inspired home dashboard with left-side library and playlist navigation, a central home/library view, and a right-side now-playing and lyrics panel. The refreshed interface uses translucent glass surfaces and updated controls; the classic and compact Retro player layouts remain available.
+- **Classic player lyrics layout** — lyrics appear below the track title and artist instead of between the cover and metadata. The surrounding frame is removed, while individual lyric lines keep a subtle translucent backdrop for readability.
 - **Fullscreen lyrics transition** — active classic-player lyrics move into the fullscreen lyrics stage instead of appearing as a duplicate overlay. The microphone control still toggles lyrics on and off.
 - **Clearer lyric progress** — unsynchronized lyrics fill smoothly from the top of each line to the bottom, while real word timings remain word-by-word. The lyric preview refreshes when audio duration becomes available.
 - **Refined fullscreen visuals** — track artwork and labels transition smoothly; the 3D ambient scene stays prominent, with a restrained artwork glow and lighter vignette.
