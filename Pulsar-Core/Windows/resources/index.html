@@ -6249,7 +6249,7 @@
     const playAll=event.target.closest('#dashCenterPlayAll');
     if(playAll){
       if(dashboardView==='album'){const album=dashboardAlbumId===LIKED_ID?likedAlbum():albumById(dashboardAlbumId);if(album)playAlbumFrom(album,false);}
-      else {const entries=recentTrackEntries();if(entries.length){activeAlbumId=null;queue=entries.map(function(item){return item.index;});loadTrack(queue[0],{autoplay:true});}}
+      else {const entries=recentTrackEntries();if(entries.length){activeAlbumId=null;saveActiveAlbum();shuffleOn=false;savePlayerMode();if(autoDjOn)setAutoDj(false);updateModeButtons();queue=entries.map(function(item){return item.index;});loadTrack(queue[0],{autoplay:true});}}
       return;
     }
     const play=event.target.closest('[data-track-index]');
@@ -6643,7 +6643,11 @@
   function playAlbumFrom(album, withShuffle){
     const idxs = albumIndices(album);
     if (!idxs.length) return;
-    if (withShuffle){ shuffleOn = true; savePlayerMode(); }
+    // Explicit album play controls define the intended order. Auto-DJ is a
+    // separate mode and can otherwise pick arbitrary tracks from this queue.
+    shuffleOn = !!withShuffle;
+    savePlayerMode();
+    if (autoDjOn) setAutoDj(false);
     activeAlbumId = album.id;
     saveActiveAlbum();
     queue = withShuffle ? shuffleIndices(idxs) : idxs.slice();

@@ -12,6 +12,8 @@ Release date: 2026-10-25
 - **Roomier dashboard header** — the dashboard scrollbar is visually hidden without disabling scrolling, allowing the sticky top bar to span the full available width.
 - **Updated product screenshots** — the website now shows fullscreen ambient mode, fullscreen lyrics, and the playlist dashboard, with the original screenshot aspect ratios preserved.
 - **Dashboard localization completed** — dashboard headings, library labels, lyrics controls, and empty states are available in Polish, English, and Spanish.
+- **Predictable playlist playback** — Play Album and Play All follow the visible order; shuffle is only enabled by the explicit shuffle action, and Auto-DJ no longer silently overrides ordered playback.
+- **More useful YouTube download diagnostics** — errors identify the failing stage, and Windows temporary output is isolated in a Pulsar-specific folder.
 - **Version metadata synchronized** — desktop, Android, website, and release documentation identify this build as 0.25.0.
 
 ## Downloads

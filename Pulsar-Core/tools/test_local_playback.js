@@ -9,6 +9,12 @@ for (const platform of ['Linux', 'Windows']) {
   const html = fs.readFileSync(path.join(__dirname, '..', platform, 'resources', 'index.html'), 'utf8');
   const loadTrack = html.match(/async function loadTrack\(index, opts\)\{([\s\S]*?)\n  function nextTrack/);
   assert.ok(loadTrack, `${platform}: local track loader exists`);
+  const orderedAlbumPlay = html.match(/function playAlbumFrom\(album, withShuffle\)\{([\s\S]*?)\n  \}/);
+  assert.ok(orderedAlbumPlay, `${platform}: playlist playback entrypoint exists`);
+  assert.match(orderedAlbumPlay[1], /shuffleOn = !!withShuffle;[\s\S]*?if \(autoDjOn\) setAutoDj\(false\);[\s\S]*?queue = withShuffle \? shuffleIndices\(idxs\) : idxs\.slice\(\)/,
+    `${platform}: playlist Play preserves displayed order, shuffle is explicit, and Auto-DJ cannot reorder it unexpectedly`);
+  assert.match(html, /activeAlbumId=null;saveActiveAlbum\(\);shuffleOn=false;savePlayerMode\(\);if\(autoDjOn\)setAutoDj\(false\);updateModeButtons\(\);queue=entries\.map/,
+    `${platform}: Play All starts the library in displayed order with shuffle and Auto-DJ disabled`);
   const playAt = loadTrack[1].indexOf('if (opts.autoplay) tryPlayWithGesture();');
   const metadataAt = loadTrack[1].indexOf('await ensureTrackMeta(track)');
   assert.ok(playAt >= 0 && metadataAt > playAt,
