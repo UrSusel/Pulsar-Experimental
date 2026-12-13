@@ -8,7 +8,8 @@ Release date: 2026-10-25
 - **Clearer lyric progress** — unsynchronized lyrics fill smoothly from the top of each line to the bottom, while real word timings remain word-by-word. The lyric preview refreshes when audio duration becomes available.
 - **Refined fullscreen visuals** — track artwork and labels transition smoothly; the 3D ambient scene stays prominent, with a restrained artwork glow and lighter vignette.
 - **Roomier dashboard header** — the dashboard scrollbar is visually hidden without disabling scrolling, allowing the sticky top bar to span the full available width.
-- **Updated product screenshots** — the website now shows fullscreen ambient mode, fullscreen lyrics, and the playlist dashboard.
+- **Updated product screenshots** — the website now shows fullscreen ambient mode, fullscreen lyrics, and the playlist dashboard, with the original screenshot aspect ratios preserved.
+- **Dashboard localization completed** — dashboard headings, library labels, lyrics controls, and empty states are available in Polish, English, and Spanish.
 - **Version metadata synchronized** — desktop, Android, website, and release documentation identify this build as 0.25.0.
 
 ## Downloads
